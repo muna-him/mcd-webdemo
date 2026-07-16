@@ -1,6 +1,6 @@
 import type { FetchCreateContextFnOptions } from "@trpc/server/adapters/fetch";
 import type { User } from "@db/schema";
-import { authenticateRequest } from "./kimi/auth";
+import { authenticateRequestOrCreate } from "./kimi/auth";
 
 export type TrpcContext = {
   req: Request;
@@ -24,7 +24,7 @@ export async function createContext(
   }
 
   try {
-    ctx.user = await authenticateRequest(opts.req.headers);
+    ctx.user = await authenticateRequestOrCreate(opts.req.headers);
   } catch {
     // Auth failed — user stays undefined (normal for unauthenticated requests)
   }

@@ -2,6 +2,7 @@ import { createTRPCReact } from "@trpc/react-query";
 import { httpBatchLink } from "@trpc/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import superjson from "superjson";
+import { supabase } from "@/lib/supabase";
 import type { AppRouter } from "../../api/router";
 import type { ReactNode } from "react";
 
@@ -21,14 +22,18 @@ const trpcClient = trpc.createClient({
     httpBatchLink({
       url: "/api/trpc",
       transformer: superjson,
-      fetch(input, init) {
+      async fetch(input, init) {
+        const { data } = await supabase.auth.getSession();
+        const token = data.session?.access_token;
+        const existingHeaders = new Headers(init?.headers as HeadersInit);
+        if (token) {
+          existingHeaders.set("cookie", `sb-access-token=${token}`);
+        }
+        existingHeaders.set("x-requested-with", "fetch");
         return globalThis.fetch(input, {
           ...(init ?? {}),
           credentials: "include",
-          headers: {
-            ...((init?.headers as Record<string, string>) ?? {}),
-            "x-requested-with": "fetch",
-          },
+          headers: existingHeaders,
         });
       },
     }),
