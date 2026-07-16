@@ -25,25 +25,37 @@ export async function authenticateRequest(headers: Headers) {
 export async function authenticateRequestOrCreate(headers: Headers) {
   const token = extractToken(headers);
   if (!token) {
+    logger.warn("auth", "No token found in request");
     return undefined;
   }
 
   const claim = await verifySupabaseToken(token);
   if (!claim) {
+    logger.warn("auth", "JWT verification failed");
     return undefined;
   }
 
-  const user = await findUserByUnionId(claim.sub);
-  if (!user) {
-    await upsertUser({
-      unionId: claim.sub,
-      email: claim.email ?? null,
-      name: claim.email?.split("@")[0] ?? null,
-      lastSignInAt: new Date(),
-    });
-    return findUserByUnionId(claim.sub);
+  try {
+    const user = await findUserByUnionId(claim.sub);
+    if (!user) {
+      logger.info("auth", `User not found for sub=${claim.sub}, creating...`);
+      await upsertUser({
+        unionId: claim.sub,
+        email: claim.email ?? null,
+        name: claim.email?.split("@")[0] ?? null,
+        lastSignInAt: new Date(),
+      });
+      const created = await findUserByUnionId(claim.sub);
+      if (!created) {
+        logger.error("auth", `Failed to find user after upsert for sub=${claim.sub}`);
+      }
+      return created;
+    }
+    return user;
+  } catch (err: any) {
+    logger.error("auth", `DB error for sub=${claim.sub}: ${err.message}`, err);
+    throw err;
   }
-  return user;
 }
 
 function extractToken(headers: Headers): string | null {

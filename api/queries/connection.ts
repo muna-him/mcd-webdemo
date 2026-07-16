@@ -12,7 +12,7 @@ export function getDb() {
   if (!instance) {
     const pool = new Pool({
       connectionString: env.databaseUrl,
-      ssl: env.isProduction ? { rejectUnauthorized: false } : undefined,
+      ssl: { rejectUnauthorized: false },
     });
     instance = drizzle(pool, { schema: fullSchema });
   }
