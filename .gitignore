@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# macOS metadata
+._*
+.DS_Store
+
+# Windows
+Thumbs.db
+*.swp
+*.bak
+
+# IDE
+.vscode/
+.idea/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Build outputs
+dist/
+build/
+netlify/functions/*.js
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Logs
+*.log
+
+# Uploads (user-generated content)
+uploads/
+
+# Drizzle migrations (generated files — track via drizzle-kit, not git)
+# db/migrations/*.sql  <-- REMOVED: migrations should be committed
