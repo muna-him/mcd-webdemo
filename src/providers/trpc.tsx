@@ -27,7 +27,7 @@ const trpcClient = trpc.createClient({
         const token = data.session?.access_token;
         const existingHeaders = new Headers(init?.headers as HeadersInit);
         if (token) {
-          existingHeaders.set("cookie", `sb-access-token=${token}`);
+          existingHeaders.set("Authorization", `Bearer ${token}`);
         }
         existingHeaders.set("x-requested-with", "fetch");
         return globalThis.fetch(input, {

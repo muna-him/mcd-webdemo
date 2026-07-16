@@ -5,8 +5,7 @@ import { Errors } from "@contracts/errors";
 import { logger } from "../lib/logger";
 
 export async function authenticateRequest(headers: Headers) {
-  const cookieHeader = headers.get("cookie") || "";
-  const token = extractSupabaseToken(cookieHeader);
+  const token = extractToken(headers);
   if (!token) {
     throw Errors.forbidden("Invalid authentication token.");
   }
@@ -24,8 +23,7 @@ export async function authenticateRequest(headers: Headers) {
 }
 
 export async function authenticateRequestOrCreate(headers: Headers) {
-  const cookieHeader = headers.get("cookie") || "";
-  const token = extractSupabaseToken(cookieHeader);
+  const token = extractToken(headers);
   if (!token) {
     return undefined;
   }
@@ -48,7 +46,14 @@ export async function authenticateRequestOrCreate(headers: Headers) {
   return user;
 }
 
-function extractSupabaseToken(cookieHeader: string): string | null {
+function extractToken(headers: Headers): string | null {
+  // 1. Try Authorization header first (frontend sends Bearer token)
+  const authHeader = headers.get("authorization");
+  if (authHeader?.startsWith("Bearer ")) {
+    return authHeader.slice(7);
+  }
+  // 2. Fallback: sb-access-token cookie
+  const cookieHeader = headers.get("cookie") || "";
   const match = cookieHeader.match(/sb-access-token=([^;]+)/);
   return match ? match[1] : null;
 }
