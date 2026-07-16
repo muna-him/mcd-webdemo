@@ -31,7 +31,7 @@ export default function Login() {
         return;
       }
 
-      window.location.href = "/";
+      window.location.href = "/admin";
     } catch {
       toast.error("Something went wrong. Please try again.");
     } finally {
