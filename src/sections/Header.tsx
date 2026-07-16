@@ -47,12 +47,9 @@ export default function Header() {
         className="flex items-center no-underline"
       >
         <img
-          src="/images/MCD_Logo_nobg.png"
+          src="/images/MCD_Logo.png"
           alt="Mcdavidson Technologies"
-          className={cn(
-            "h-[50px] w-[120px] object-contain transition-[filter] duration-400",
-            isLight ? "" : "brightness-0 invert"
-          )}
+          className="h-[65px] w-[140px] object-contain"
         />
       </Link>
 
@@ -79,17 +76,17 @@ export default function Header() {
       >
         <span className={cn(
           "w-6 h-[2px] transition-all duration-300",
-          isLight ? "bg-[#0a1628]" : "bg-white",
+          isLight ? "bg-[#06152D]" : "bg-white",
           menuOpen ? "rotate-45 translate-x-[5px] translate-y-[5px]" : ""
         )} />
         <span className={cn(
           "w-6 h-[2px] transition-all duration-300",
-          isLight ? "bg-[#0a1628]" : "bg-white",
+          isLight ? "bg-[#06152D]" : "bg-white",
           menuOpen ? "opacity-0" : "opacity-100"
         )} />
         <span className={cn(
           "w-6 h-[2px] transition-all duration-300",
-          isLight ? "bg-[#0a1628]" : "bg-white",
+          isLight ? "bg-[#06152D]" : "bg-white",
           menuOpen ? "-rotate-45 translate-x-[5px] -translate-y-[5px]" : ""
         )} />
       </button>
@@ -113,7 +110,7 @@ export default function Header() {
               onClick={() => setMenuOpen(false)}
               className={cn(
                 "text-2xl font-normal tracking-[-0.01em] no-underline py-4 border-b border-neutral-200",
-                location.pathname === item.path ? "text-[#e67e22]" : "text-[#0a1628]"
+                location.pathname === item.path ? "text-[#e67e22]" : "text-[#06152D]"
               )}
             >
               {item.label}

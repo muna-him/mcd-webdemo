@@ -102,7 +102,7 @@ export default function Projects() {
         <meta property="og:type" content="website" />
       </Helmet>
       {/* Page Hero */}
-      <section className="relative w-full min-h-[40vh] bg-[#0a1628] flex items-center pt-[120px] pb-16 px-[clamp(20px,4vw,60px)]">
+      <section className="relative w-full min-h-[40vh] bg-[#06152D] flex items-center pt-[120px] pb-16 px-[clamp(20px,4vw,60px)]">
         <div className="absolute inset-0 bg-[url(/images/hero-bg.jpg)] bg-cover bg-center opacity-20" />
         <div className="max-w-[1400px] mx-auto relative z-10">
           <p className="text-[11px] tracking-[0.24em] text-[#e67e22] uppercase mb-[18px]">Portfolio</p>
@@ -162,7 +162,7 @@ export default function Projects() {
           <button
             onClick={() => { setSelectedType('All'); setSelectedLocation('All Locations'); setSelectedPrice(0); setSearchQuery('') }}
             aria-label="Reset all filters"
-            className="py-2.5 px-5 text-[13px] border border-[#0a1628] bg-transparent cursor-pointer font-[inherit] tracking-[0.06em] uppercase text-[#0a1628]"
+            className="py-2.5 px-5 text-[13px] border border-[#06152D] bg-transparent cursor-pointer font-[inherit] tracking-[0.06em] uppercase text-[#06152D]"
           >
             Reset
           </button>
@@ -194,7 +194,7 @@ export default function Projects() {
             </div>
           ) : filteredProperties.length === 0 ? (
             <div className="text-center py-[80px] px-5">
-              <p className="text-xl text-[#0a1628] mb-3">No properties found</p>
+              <p className="text-xl text-[#06152D] mb-3">No properties found</p>
               <p className="text-sm text-neutral-500">Try adjusting your filters or search query.</p>
             </div>
           ) : (
@@ -242,10 +242,10 @@ function PropertyCard({ property }: { property: { id: number; title: string; slu
           </div>
         </div>
         <div className="p-6">
-          <h3 className="text-lg font-medium text-[#0a1628] mb-2 tracking-[-0.01em]">{property.title}</h3>
+          <h3 className="text-lg font-medium text-[#06152D] mb-2 tracking-[-0.01em]">{property.title}</h3>
           <p className="text-[13px] text-neutral-500 mb-4">{property.city}, {property.state}</p>
           <div className="flex justify-between items-center border-t border-neutral-200 pt-4">
-            <p className="text-xl font-semibold text-[#0a1628]">{formatPrice(property.price)}</p>
+            <p className="text-xl font-semibold text-[#06152D]">{formatPrice(property.price)}</p>
             <div className="flex gap-4 text-[13px] text-neutral-500">
               {(property.bedrooms ?? 0) > 0 && <span>{property.bedrooms} Beds</span>}
               {formatSize(property) && <span>{formatSize(property)}</span>}

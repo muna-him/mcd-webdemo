@@ -42,7 +42,7 @@ export default function FAQ() {
         <meta property="og:title" content="FAQ | Mcdavidson Technologies" />
         <meta property="og:type" content="website" />
       </Helmet>
-      <section className="relative w-full min-h-[40vh] bg-[#0a1628] flex items-center pt-[120px] px-[clamp(20px,4vw,60px)] pb-[60px]">
+      <section className="relative w-full min-h-[40vh] bg-[#06152D] flex items-center pt-[120px] px-[clamp(20px,4vw,60px)] pb-[60px]">
         <div className="max-w-[1400px] mx-auto">
           <p className="text-[11px] tracking-[0.24em] text-[#e67e22] uppercase mb-[18px]">Help Center</p>
           <h1 className="text-[clamp(36px,5vw,72px)] font-normal tracking-[-0.03em] leading-[1.05] text-white">
@@ -66,13 +66,13 @@ export default function FAQ() {
             ))
           ) : faqs.length === 0 ? (
             <div className="text-center py-20 px-5">
-              <p className="text-xl text-[#0a1628] mb-3">No FAQs available</p>
+              <p className="text-xl text-[#06152D] mb-3">No FAQs available</p>
               <p className="text-sm text-neutral-500">Check back later for answers to common questions.</p>
             </div>
           ) : (
             faqs.map((category) => (
               <div key={category.category} className="mb-12">
-                <h2 className="text-xl font-medium text-[#0a1628] mb-6 pb-3 border-b-2 border-[#e67e22] inline-block">
+                <h2 className="text-xl font-medium text-[#06152D] mb-6 pb-3 border-b-2 border-[#e67e22] inline-block">
                   {category.category}
                 </h2>
                 <div className="flex flex-col gap-2">
@@ -90,7 +90,7 @@ export default function FAQ() {
                             isOpen ? 'bg-neutral-100' : 'bg-white'
                           )}
                         >
-                          <span className="text-base font-medium text-[#0a1628]">{item.q}</span>
+                          <span className="text-base font-medium text-[#06152D]">{item.q}</span>
                           <span className="text-xl text-[#e67e22] shrink-0 ml-4">{isOpen ? '−' : '+'}</span>
                         </button>
                         {isOpen && (
@@ -107,7 +107,7 @@ export default function FAQ() {
           )}
 
           <div className="text-center p-10 bg-neutral-100 mt-10">
-            <p className="text-lg text-[#0a1628] mb-3">Still have questions?</p>
+            <p className="text-lg text-[#06152D] mb-3">Still have questions?</p>
             <p className="text-sm text-neutral-500 mb-6">Our team is happy to help you with any inquiries.</p>
             <Link to="/contact" className="text-[13px] font-medium tracking-[0.14em] text-white bg-[#e67e22] py-3.5 px-8 uppercase no-underline inline-block">
               Contact Us

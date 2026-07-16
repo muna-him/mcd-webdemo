@@ -8,7 +8,7 @@ export const BRAND = {
 };
 
 export const COLORS = {
-  primary: "#0a1628",      // Dark navy blue
+  primary: "#06152D",      // Dark navy blue
   primaryLight: "#1a2d4a", // Lighter navy
   accent: "#e67e22",       // Orange
   accentHover: "#d35400",  // Darker orange

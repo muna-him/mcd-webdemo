@@ -166,7 +166,7 @@ export default function Services() {
         <meta property="og:type" content="website" />
       </Helmet>
       {/* Page Hero */}
-      <section style={{ position: 'relative', width: '100%', minHeight: '50vh', backgroundColor: '#0a1628', display: 'flex', alignItems: 'center', padding: '120px clamp(20px, 4vw, 60px) 80px' }}>
+      <section style={{ position: 'relative', width: '100%', minHeight: '50vh', backgroundColor: '#06152D', display: 'flex', alignItems: 'center', padding: '120px clamp(20px, 4vw, 60px) 80px' }}>
         <div style={{ position: 'absolute', inset: 0, backgroundImage: 'url(/images/construction.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', opacity: 0.2 }} />
         <div style={{ maxWidth: '1400px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
           <p style={{ fontSize: '11px', letterSpacing: '0.24em', color: '#e67e22', textTransform: 'uppercase', marginBottom: '18px' }}>What We Do</p>
@@ -196,7 +196,7 @@ export default function Services() {
               >
                 <div style={{ order: index % 2 === 0 ? 0 : 1 }}>
                   <span style={{ fontSize: '48px', display: 'block', marginBottom: '20px' }}>{service.icon}</span>
-                  <h2 style={{ fontSize: 'clamp(24px, 3vw, 36px)', fontWeight: 400, letterSpacing: '-0.02em', lineHeight: 1.15, color: '#0a1628', marginBottom: '16px' }}>
+                  <h2 style={{ fontSize: 'clamp(24px, 3vw, 36px)', fontWeight: 400, letterSpacing: '-0.02em', lineHeight: 1.15, color: '#06152D', marginBottom: '16px' }}>
                     {service.title}
                   </h2>
                   <p style={{ fontSize: '16px', lineHeight: 1.8, color: '#444444', marginBottom: '24px' }}>
@@ -231,7 +231,7 @@ export default function Services() {
       </section>
 
       {/* CTA */}
-      <section style={{ backgroundColor: '#0a1628', padding: '80px clamp(20px, 4vw, 60px)' }}>
+      <section style={{ backgroundColor: '#06152D', padding: '80px clamp(20px, 4vw, 60px)' }}>
         <div className="reveal-service" style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center' }}>
           <h2 style={{ fontSize: 'clamp(28px, 3.5vw, 44px)', fontWeight: 400, letterSpacing: '-0.02em', lineHeight: 1.15, color: '#ffffff', marginBottom: '20px' }}>
             Need a Custom Solution?
@@ -241,7 +241,7 @@ export default function Services() {
           </p>
           <Link
             to="/contact"
-            style={{ fontSize: '13px', fontWeight: 500, letterSpacing: '0.14em', color: '#0a1628', backgroundColor: '#e67e22', padding: '16px 36px', textTransform: 'uppercase', textDecoration: 'none', display: 'inline-block' }}
+            style={{ fontSize: '13px', fontWeight: 500, letterSpacing: '0.14em', color: '#06152D', backgroundColor: '#e67e22', padding: '16px 36px', textTransform: 'uppercase', textDecoration: 'none', display: 'inline-block' }}
           >
             Contact Us
           </Link>

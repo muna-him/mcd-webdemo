@@ -43,7 +43,7 @@ export default function Testimonials() {
         <meta property="og:title" content="Testimonials | Mcdavidson Technologies" />
         <meta property="og:type" content="website" />
       </Helmet>
-      <section className="relative w-full min-h-[40vh] bg-[#0a1628] flex items-center pt-[120px] px-[clamp(20px,4vw,60px)] pb-[60px]">
+      <section className="relative w-full min-h-[40vh] bg-[#06152D] flex items-center pt-[120px] px-[clamp(20px,4vw,60px)] pb-[60px]">
         <div className="max-w-[1400px] mx-auto">
           <p className="text-[11px] tracking-[0.24em] text-[#e67e22] uppercase mb-[18px]">Client Stories</p>
           <h1 className="text-[clamp(36px,5vw,72px)] font-normal tracking-[-0.03em] leading-[1.05] text-white">
@@ -77,7 +77,7 @@ export default function Testimonials() {
             ))
           ) : !testimonials || testimonials.length === 0 ? (
             <div className="col-span-full text-center py-20 px-5">
-              <p className="text-xl text-[#0a1628] mb-3">No testimonials yet</p>
+              <p className="text-xl text-[#06152D] mb-3">No testimonials yet</p>
               <p className="text-sm text-neutral-500">Check back later for client stories.</p>
             </div>
           ) : (
@@ -95,11 +95,11 @@ export default function Testimonials() {
                   "{t.content}"
                 </p>
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-[#0a1628] flex items-center justify-center text-[#e67e22] text-lg font-semibold">
+                  <div className="w-12 h-12 rounded-full bg-[#06152D] flex items-center justify-center text-[#e67e22] text-lg font-semibold">
                     {t.name.split(' ').map(n => n[0]).join('')}
                   </div>
                   <div>
-                    <p className="text-base font-medium text-[#0a1628]">{t.name}</p>
+                    <p className="text-base font-medium text-[#06152D]">{t.name}</p>
                     <p className="text-[13px] text-neutral-500">{[t.role, t.company].filter(Boolean).join(' · ')}</p>
                   </div>
                 </div>
@@ -111,7 +111,7 @@ export default function Testimonials() {
 
       <section className="bg-white px-[clamp(20px,4vw,60px)] py-20">
         <div className="max-w-[600px] mx-auto text-center">
-          <h2 className="text-[clamp(24px,3vw,36px)] font-normal tracking-[-0.02em] text-[#0a1628] mb-4">
+          <h2 className="text-[clamp(24px,3vw,36px)] font-normal tracking-[-0.02em] text-[#06152D] mb-4">
             Share Your Experience
           </h2>
           <p className="text-base text-neutral-500 leading-7 mb-8">

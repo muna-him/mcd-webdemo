@@ -20,7 +20,7 @@ export default function Careers() {
         <meta property="og:title" content="Careers | Mcdavidson Technologies" />
         <meta property="og:type" content="website" />
       </Helmet>
-      <section className="relative w-full min-h-[40vh] bg-[#0a1628] flex items-center pt-[120px] px-[clamp(20px,4vw,60px)] pb-[60px]">
+      <section className="relative w-full min-h-[40vh] bg-[#06152D] flex items-center pt-[120px] px-[clamp(20px,4vw,60px)] pb-[60px]">
         <div className="max-w-[1400px] mx-auto">
           <p className="text-[11px] tracking-[0.24em] text-[#e67e22] uppercase mb-[18px]">Join Our Team</p>
           <h1 className="text-[clamp(36px,5vw,72px)] font-normal tracking-[-0.03em] leading-[1.05] text-white">
@@ -35,7 +35,7 @@ export default function Careers() {
       <section className="bg-white px-[clamp(20px,4vw,60px)] py-20">
         <div className="max-w-[1000px] mx-auto">
           <div className="mb-12 p-8 bg-neutral-100">
-            <h2 className="text-[22px] font-medium text-[#0a1628] mb-3">Why Work With Us?</h2>
+            <h2 className="text-[22px] font-medium text-[#06152D] mb-3">Why Work With Us?</h2>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-5 mt-5">
               {['Competitive Salary', 'Career Growth', 'Health Insurance', 'Professional Training', 'Performance Bonuses', 'Supportive Team'].map((benefit) => (
                 <div key={benefit} className="flex items-center gap-2">
@@ -46,7 +46,7 @@ export default function Careers() {
             </div>
           </div>
 
-          <h2 className="text-2xl font-normal tracking-[-0.02em] text-[#0a1628] mb-8">
+          <h2 className="text-2xl font-normal tracking-[-0.02em] text-[#06152D] mb-8">
             Open Positions {isLoading ? '' : `(${jobs.length})`}
           </h2>
 
@@ -77,7 +77,7 @@ export default function Careers() {
               ))
             ) : jobs.length === 0 ? (
               <div className="text-center py-20 px-5">
-                <p className="text-xl text-[#0a1628] mb-3">No open positions</p>
+                <p className="text-xl text-[#06152D] mb-3">No open positions</p>
                 <p className="text-sm text-neutral-500">Check back later for new opportunities.</p>
               </div>
             ) : (
@@ -85,7 +85,7 @@ export default function Careers() {
                 <div key={job.id} className="border border-neutral-200 py-7 px-8 transition-shadow duration-300 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
                   <div className="flex justify-between items-start flex-wrap gap-4 mb-3">
                     <div>
-                      <h3 className="text-xl font-medium text-[#0a1628] mb-2">{job.title}</h3>
+                      <h3 className="text-xl font-medium text-[#06152D] mb-2">{job.title}</h3>
                       <div className="flex gap-4 flex-wrap">
                         {job.department && <span className="text-xs text-[#e67e22] tracking-[0.1em] uppercase">{job.department}</span>}
                         {job.location && <span className="text-xs text-neutral-500">{job.location}</span>}
@@ -120,9 +120,9 @@ export default function Careers() {
           )}
 
           <div className="text-center mt-12 p-10 bg-neutral-100">
-            <p className="text-base text-[#0a1628] mb-2">Don't see a role that fits?</p>
+            <p className="text-base text-[#06152D] mb-2">Don't see a role that fits?</p>
             <p className="text-sm text-neutral-500 mb-5">We're always looking for talented individuals. Send us your CV.</p>
-            <Link to="/contact" className="text-[13px] font-medium tracking-[0.14em] text-[#0a1628] border border-[#0a1628] py-3.5 px-8 uppercase no-underline inline-block">
+            <Link to="/contact" className="text-[13px] font-medium tracking-[0.14em] text-[#06152D] border border-[#06152D] py-3.5 px-8 uppercase no-underline inline-block">
               Send Your CV
             </Link>
           </div>

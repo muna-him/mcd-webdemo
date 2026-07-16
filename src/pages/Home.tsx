@@ -83,7 +83,7 @@ export default function Home() {
       {/* Hero Section */}
       <section
         ref={heroRef}
-        className="relative w-full h-screen min-h-[640px] overflow-hidden bg-[#0a1628]"
+        className="relative w-full h-screen min-h-[640px] overflow-hidden bg-[#06152D]"
       >
         <video
           ref={videoRef}
@@ -105,7 +105,7 @@ export default function Home() {
             <br />
             <span className="text-[#e67e22]">Property</span> Awaits
           </h1>
-          <p className="text-[clamp(15px,1.2vw,18px)] font-light leading-[1.65] text-white/88 max-w-[520px]">
+          <p className="text-[clamp(15px,1.2vw,18px)] font-light leading-[1.65] text-white max-w-[520px]">
             Mcdavidson Technologies Limited — Enugu's most trusted name in real estate, construction, and property development. Verified listings, transparent pricing, exceptional service.
           </p>
           <div className="flex gap-4 mt-3 flex-wrap">
@@ -115,7 +115,7 @@ export default function Home() {
               onMouseLeave={() => setHoveredBtn(false)}
               className={cn(
                 "text-[13px] font-medium tracking-[0.14em] uppercase no-underline py-4 px-9 border border-[#e67e22] cursor-pointer transition-all duration-300 font-['Helvetica_Neue',sans-serif]",
-                hoveredBtn ? "text-[#0a1628] bg-[#e67e22]" : "text-white bg-transparent"
+                hoveredBtn ? "text-[#06152D] bg-[#e67e22]" : "text-white bg-transparent"
               )}
             >
               Browse Properties
@@ -131,7 +131,7 @@ export default function Home() {
       </section>
 
       {/* Stats Bar */}
-      <section className="bg-[#0a1628] border-t border-white/10 py-10 px-[clamp(20px,4vw,60px)]">
+      <section className="bg-[#06152D] border-t border-white/10 py-10 px-[clamp(20px,4vw,60px)]">
         <div className="reveal-section max-w-[1400px] mx-auto grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-10">
           {stats.map((stat) => (
             <div key={stat.label} className="text-center">
@@ -147,7 +147,7 @@ export default function Home() {
         <div className="reveal-section max-w-[1400px] mx-auto grid grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] gap-20 items-center">
           <div>
             <p className="text-[11px] tracking-[0.24em] text-[#e67e22] uppercase mb-[18px]">About Us</p>
-            <h2 className="text-[clamp(32px,4vw,52px)] font-normal tracking-[-0.03em] leading-[1.1] text-[#0a1628] mb-6">
+            <h2 className="text-[clamp(32px,4vw,52px)] font-normal tracking-[-0.03em] leading-[1.1] text-[#06152D] mb-6">
               Building Africa's Future, One Property at a Time
             </h2>
             <p className="text-base leading-[1.8] text-[#444444] mb-5">
@@ -156,7 +156,7 @@ export default function Home() {
             <p className="text-base leading-[1.8] text-[#444444] mb-8">
               Our commitment to integrity, quality construction, and timely delivery has made us the trusted choice for families, investors, and businesses across Enugu, Abuja, and Lagos.
             </p>
-            <Link to="/about" className="text-[13px] font-medium tracking-[0.14em] text-[#0a1628] no-underline uppercase border-b-2 border-[#e67e22] pb-1">
+            <Link to="/about" className="text-[13px] font-medium tracking-[0.14em] text-[#06152D] no-underline uppercase border-b-2 border-[#e67e22] pb-1">
               Learn More About Us →
             </Link>
           </div>
@@ -180,7 +180,7 @@ export default function Home() {
               </h2>
               <p className="text-sm text-neutral-500 mt-2">Handpicked listings in Enugu's best locations</p>
             </div>
-            <Link to="/projects" className="text-[13px] tracking-[0.14em] text-[#0a1628] uppercase no-underline font-medium">
+            <Link to="/projects" className="text-[13px] tracking-[0.14em] text-[#06152D] uppercase no-underline font-medium">
               View All →
             </Link>
           </div>
@@ -221,7 +221,7 @@ export default function Home() {
       </section>
 
       {/* Services Preview */}
-      <section className="bg-[#0a1628] py-[120px] px-[clamp(20px,4vw,60px)]">
+      <section className="bg-[#06152D] py-[120px] px-[clamp(20px,4vw,60px)]">
         <div className="max-w-[1400px] mx-auto">
           <div className="reveal-section text-center mb-[60px]">
             <p className="text-[11px] tracking-[0.24em] text-[#e67e22] uppercase mb-[18px]">What We Do</p>
@@ -252,7 +252,7 @@ export default function Home() {
         <div className="max-w-[1400px] mx-auto">
           <div className="reveal-section text-center mb-[60px]">
             <p className="text-[11px] tracking-[0.24em] text-[#e67e22] uppercase mb-[18px]">Why Us</p>
-            <h2 className="text-[clamp(36px,5vw,64px)] font-normal tracking-[-0.03em] leading-none text-[#0a1628]">
+            <h2 className="text-[clamp(36px,5vw,64px)] font-normal tracking-[-0.03em] leading-none text-[#06152D]">
               Why Choose Mcdavidson
             </h2>
           </div>
@@ -293,7 +293,7 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-[#0a1628] py-[100px] px-[clamp(20px,4vw,60px)] relative overflow-hidden">
+      <section className="bg-[#06152D] py-[100px] px-[clamp(20px,4vw,60px)] relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('/images/hero-bg.jpg')] bg-cover bg-center opacity-15" />
         <div className="reveal-section max-w-[800px] mx-auto text-center relative z-[1]">
           <h2 className="text-[clamp(32px,4vw,56px)] font-normal tracking-[-0.03em] leading-[1.1] text-white mb-6">
@@ -305,7 +305,7 @@ export default function Home() {
           <div className="flex gap-4 justify-center flex-wrap">
             <Link
               to="/contact"
-              className="text-[13px] font-medium tracking-[0.14em] text-[#0a1628] bg-[#e67e22] py-4 px-9 uppercase no-underline transition-all duration-300 hover:bg-[#d35400]"
+              className="text-[13px] font-medium tracking-[0.14em] text-[#06152D] bg-[#e67e22] py-4 px-9 uppercase no-underline transition-all duration-300 hover:bg-[#d35400]"
             >
               Get In Touch
             </Link>
@@ -352,10 +352,10 @@ function PropertyCard({ property }: { property: DbProperty }) {
         </div>
         <div className="p-6">
           <p className="text-[11px] text-[#e67e22] tracking-[0.14em] uppercase mb-2">{formatPropertyType(property.propertyType)}</p>
-          <h3 className="text-lg font-medium text-[#0a1628] mb-2 tracking-tight">{property.title}</h3>
+          <h3 className="text-lg font-medium text-[#06152D] mb-2 tracking-tight">{property.title}</h3>
           <p className="text-sm text-neutral-500 mb-4">{property.city}, {property.state}</p>
           <div className="flex justify-between items-center border-t border-neutral-200 pt-4">
-            <p className="text-xl font-semibold text-[#0a1628]">{formatPrice(property.price)}</p>
+            <p className="text-xl font-semibold text-[#06152D]">{formatPrice(property.price)}</p>
             <div className="flex gap-4 text-sm text-neutral-500">
               {(property.bedrooms ?? 0) > 0 && <span>{property.bedrooms} Beds</span>}
               {formatSize(property) && <span>{formatSize(property)}</span>}
@@ -382,7 +382,7 @@ function WhyCard({ number, title, desc }: { number: string; title: string; desc:
   return (
     <div className="py-8 border-t-2 border-[#e67e22]">
       <span className="text-[11px] text-[#e67e22] tracking-[0.14em] font-medium">{number}</span>
-      <h3 className="text-xl font-medium text-[#0a1628] my-3 tracking-tight">{title}</h3>
+      <h3 className="text-xl font-medium text-[#06152D] my-3 tracking-tight">{title}</h3>
       <p className="text-[15px] text-[#444444] leading-[1.65]">{desc}</p>
     </div>
   )

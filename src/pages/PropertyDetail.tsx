@@ -99,8 +99,8 @@ export default function PropertyDetail() {
   if (!property) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-white flex-col gap-5 p-10">
-        <p className="text-xl text-[#0a1628]">Property not found.</p>
-        <Link to="/projects" className="text-[13px] tracking-[0.14em] py-[14px] px-8 border border-[#0a1628] text-[#0a1628] no-underline uppercase">
+        <p className="text-xl text-[#06152D]">Property not found.</p>
+        <Link to="/projects" className="text-[13px] tracking-[0.14em] py-[14px] px-8 border border-[#06152D] text-[#06152D] no-underline uppercase">
           ← Back to Projects
         </Link>
       </div>
@@ -117,7 +117,7 @@ export default function PropertyDetail() {
         <meta name="description" content={property?.description?.slice(0, 160) ?? 'Property details from Mcdavidson Technologies.'} />
       </Helmet>
       {/* Hero Image */}
-      <div className="relative w-full h-[clamp(400px,70vh,720px)] overflow-hidden bg-[#0a1628]">
+      <div className="relative w-full h-[clamp(400px,70vh,720px)] overflow-hidden bg-[#06152D]">
         <img src={property.mainImage} alt={`${property.title} - property gallery image`} className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,22,40,0.3)_0%,rgba(10,22,40,0)_40%,rgba(10,22,40,0.6)_100%)]" />
         <Link to="/projects" className="absolute top-[clamp(100px,14vh,140px)] left-[clamp(24px,4vw,60px)] text-[12px] tracking-[0.16em] py-3 px-6 border border-white bg-[rgba(10,22,40,0.5)] text-white no-underline uppercase backdrop-blur-[6px]">
@@ -147,7 +147,7 @@ export default function PropertyDetail() {
 
           {/* Key Details */}
           <div className="mt-12 p-8 bg-neutral-100">
-            <p className="text-[11px] tracking-[0.22em] text-[#0a1628] uppercase mb-5 font-medium">Property Details</p>
+            <p className="text-[11px] tracking-[0.22em] text-[#06152D] uppercase mb-5 font-medium">Property Details</p>
             <div className="grid grid-cols-2 gap-4">
               <DetailRow label="Property Type" value={formatPropertyType(property.propertyType)} />
               <DetailRow label="Status" value={formatStatus(property.listingStatus)} />
@@ -161,7 +161,7 @@ export default function PropertyDetail() {
           {/* Features */}
           {property.features && property.features.length > 0 && (
             <div className="mt-12 pt-8 border-t border-neutral-200">
-              <p className="text-[11px] tracking-[0.22em] text-[#0a1628] uppercase mb-7 font-medium">Features & Amenities</p>
+              <p className="text-[11px] tracking-[0.22em] text-[#06152D] uppercase mb-7 font-medium">Features & Amenities</p>
               <ul className="list-none p-0 m-0 grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-[14px_40px]">
                 {property.features.map((f: string) => (
                   <li key={f} className="text-[15px] leading-[1.6] text-neutral-600 pl-5 relative">
@@ -177,7 +177,7 @@ export default function PropertyDetail() {
         {/* Right: enquiry panel */}
         <aside className="sticky top-[100px] border border-neutral-200 p-8 bg-white">
           <p className="text-[11px] tracking-[0.22em] uppercase text-neutral-500 mb-3">Price</p>
-          <p className="text-[clamp(28px,3vw,40px)] font-semibold tracking-[-0.03em] leading-none text-[#0a1628] mb-6">
+          <p className="text-[clamp(28px,3vw,40px)] font-semibold tracking-[-0.03em] leading-none text-[#06152D] mb-6">
             {formatPrice(property.price)}
           </p>
 
@@ -193,7 +193,7 @@ export default function PropertyDetail() {
                 href={`https://wa.me/234${CONTACT.whatsapp[0].replace(/^0/, '')}?text=I'm interested in ${property.title} (${property.slug})`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full block text-center text-[13px] font-medium tracking-[0.16em] text-[#0a1628] bg-white border border-[#0a1628] py-4 px-6 cursor-pointer uppercase no-underline font-['Helvetica_Neue',sans-serif] transition-all duration-[250ms] hover:bg-[#0a1628] hover:text-white"
+                className="w-full block text-center text-[13px] font-medium tracking-[0.16em] text-[#06152D] bg-white border border-[#06152D] py-4 px-6 cursor-pointer uppercase no-underline font-['Helvetica_Neue',sans-serif] transition-all duration-[250ms] hover:bg-[#06152D] hover:text-white"
               >
                 WhatsApp Us
               </a>
@@ -224,9 +224,9 @@ export default function PropertyDetail() {
           <div className="mt-6 pt-6 border-t border-neutral-200">
             <p className="text-[11px] tracking-[0.14em] text-neutral-500 uppercase mb-3">Contact Directly</p>
             {CONTACT.phones.map((phone) => (
-              <a key={phone} href={`tel:+234${phone}`} className="block text-sm text-[#0a1628] no-underline mb-1.5">+234 {phone}</a>
+              <a key={phone} href={`tel:+234${phone}`} className="block text-sm text-[#06152D] no-underline mb-1.5">+234 {phone}</a>
             ))}
-            <a href={`mailto:${CONTACT.email}`} className="block text-sm text-[#0a1628] no-underline mt-2">{CONTACT.email}</a>
+            <a href={`mailto:${CONTACT.email}`} className="block text-sm text-[#06152D] no-underline mt-2">{CONTACT.email}</a>
           </div>
         </aside>
       </div>
@@ -238,7 +238,7 @@ function DetailRow({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <p className="text-xs text-neutral-500 mb-1">{label}</p>
-      <p className="text-[15px] font-medium text-[#0a1628]">{value}</p>
+      <p className="text-[15px] font-medium text-[#06152D]">{value}</p>
     </div>
   )
 }
@@ -248,7 +248,7 @@ function Field({ label, type, name, placeholder, value, onChange }: { label: str
   return (
     <label htmlFor={id} className="block">
       <span className="text-[11px] tracking-[0.16em] text-neutral-500 uppercase mb-1 block">{label}</span>
-      <input id={id} type={type} name={name} placeholder={placeholder} value={value} onChange={onChange} aria-label={label.replace(' *', '')} className="w-full py-3 text-[14px] bg-transparent text-[#0a1628] border-b border-neutral-200 outline-none font-[inherit]" />
+      <input id={id} type={type} name={name} placeholder={placeholder} value={value} onChange={onChange} aria-label={label.replace(' *', '')} className="w-full py-3 text-[14px] bg-transparent text-[#06152D] border-b border-neutral-200 outline-none font-[inherit]" />
     </label>
   )
 }
@@ -258,7 +258,7 @@ function TextareaField({ label, name, placeholder, value, onChange }: { label: s
   return (
     <label htmlFor={id} className="block">
       <span className="text-[11px] tracking-[0.16em] text-neutral-500 uppercase mb-1 block">{label}</span>
-      <textarea id={id} name={name} placeholder={placeholder} rows={3} value={value} onChange={onChange} aria-label={label} className="w-full py-3 text-[14px] bg-transparent text-[#0a1628] border-b border-neutral-200 outline-none font-[inherit] resize-y" />
+      <textarea id={id} name={name} placeholder={placeholder} rows={3} value={value} onChange={onChange} aria-label={label} className="w-full py-3 text-[14px] bg-transparent text-[#06152D] border-b border-neutral-200 outline-none font-[inherit] resize-y" />
     </label>
   )
 }

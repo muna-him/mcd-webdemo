@@ -52,7 +52,7 @@ export default function Blog() {
         <meta property="og:title" content="Blog | Mcdavidson Technologies" />
         <meta property="og:type" content="website" />
       </Helmet>
-      <section className="relative w-full min-h-[40vh] bg-[#0a1628] flex items-center pt-[120px] px-[clamp(20px,4vw,60px)] pb-[60px]">
+      <section className="relative w-full min-h-[40vh] bg-[#06152D] flex items-center pt-[120px] px-[clamp(20px,4vw,60px)] pb-[60px]">
         <div className="max-w-[1400px] mx-auto">
           <p className="text-[11px] tracking-[0.24em] text-[#e67e22] uppercase mb-[18px]">Insights</p>
           <h1 className="text-[clamp(36px,5vw,72px)] font-normal tracking-[-0.03em] leading-[1.05] text-white">
@@ -81,7 +81,7 @@ export default function Blog() {
                   'px-5 py-2 text-[13px] tracking-[0.08em] uppercase cursor-pointer font-[inherit] transition-all duration-[0.25s]',
                   selectedCategory === cat
                     ? 'border border-[#e67e22] bg-[#e67e22] text-white'
-                    : 'border border-neutral-200 bg-transparent text-[#0a1628]'
+                    : 'border border-neutral-200 bg-transparent text-[#06152D]'
                 )}
               >
                 {cat}
@@ -110,7 +110,7 @@ export default function Blog() {
             ))
           ) : filteredPosts.length === 0 ? (
             <div className="col-span-full text-center py-20 px-5">
-              <p className="text-xl text-[#0a1628] mb-3">No blog posts found</p>
+              <p className="text-xl text-[#06152D] mb-3">No blog posts found</p>
               <p className="text-sm text-neutral-500">Check back later for new content.</p>
             </div>
           ) : (
@@ -129,7 +129,7 @@ export default function Blog() {
                       {post.category && <span className="text-[11px] text-[#e67e22] tracking-[0.1em] uppercase font-medium">{post.category}</span>}
                       <span className="text-[11px] text-neutral-400">{new Date(post.publishedAt).toISOString().split('T')[0]}</span>
                     </div>
-                    <h3 className="text-lg font-medium text-[#0a1628] leading-[1.4] tracking-[-0.01em]">{post.title}</h3>
+                    <h3 className="text-lg font-medium text-[#06152D] leading-[1.4] tracking-[-0.01em]">{post.title}</h3>
                     {post.excerpt && <p className="text-sm text-neutral-500 leading-relaxed mt-3">{post.excerpt}</p>}
                   </div>
                 </div>

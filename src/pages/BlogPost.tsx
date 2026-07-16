@@ -44,8 +44,8 @@ export default function BlogPost() {
   if (!post) {
     return (
       <div className="min-h-screen flex items-center justify-center flex-col gap-5">
-        <p className="text-xl text-[#0a1628]">Article not found.</p>
-        <Link to="/blog" className="text-[13px] tracking-[0.14em] py-[14px] px-8 border border-[#0a1628] text-[#0a1628] no-underline uppercase">
+        <p className="text-xl text-[#06152D]">Article not found.</p>
+        <Link to="/blog" className="text-[13px] tracking-[0.14em] py-[14px] px-8 border border-[#06152D] text-[#06152D] no-underline uppercase">
           ← Back to Blog
         </Link>
       </div>
@@ -68,7 +68,7 @@ export default function BlogPost() {
           {post.category && <span className="text-xs text-[#e67e22] tracking-[0.1em] uppercase font-medium">{post.category}</span>}
           <span className="text-xs text-[#999999]">{new Date(post.publishedAt).toISOString().split('T')[0]}</span>
         </div>
-        <h1 className="text-[clamp(28px,4vw,48px)] font-normal tracking-[-0.03em] leading-[1.1] text-[#0a1628] mb-10">
+        <h1 className="text-[clamp(28px,4vw,48px)] font-normal tracking-[-0.03em] leading-[1.1] text-[#06152D] mb-10">
           {post.title}
         </h1>
         <div className="flex flex-col gap-5">
