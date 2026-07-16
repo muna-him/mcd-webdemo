@@ -48,13 +48,14 @@ export async function authenticateRequestOrCreate(headers: Headers) {
       const created = await findUserByUnionId(claim.sub);
       if (!created) {
         logger.error("auth", `Failed to find user after upsert for sub=${claim.sub}`);
+        return undefined;
       }
       return created;
     }
     return user;
   } catch (err: any) {
     logger.error("auth", `DB error for sub=${claim.sub}: ${err.message}`, err);
-    throw err;
+    return undefined;
   }
 }
 

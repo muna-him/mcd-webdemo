@@ -1,39 +1,58 @@
-import { eq } from "drizzle-orm";
-import * as schema from "@db/schema";
-import type { InsertUser } from "@db/schema";
-import { getDb } from "./connection";
+import { supabaseAdmin } from "../lib/supabase";
 import { env } from "../lib/env";
 
-export async function findUserByUnionId(unionId: string) {
-  const rows = await getDb()
-    .select()
-    .from(schema.users)
-    .where(eq(schema.users.unionId, unionId))
-    .limit(1);
-  return rows.at(0);
+interface DbUser {
+  id: number;
+  unionId: string;
+  name: string | null;
+  email: string | null;
+  avatar: string | null;
+  role: "user" | "admin";
+  createdAt: string;
+  updatedAt: string;
+  lastSignInAt: string | null;
 }
 
-export async function upsertUser(data: InsertUser) {
-  const values = { ...data };
-  const updateSet: Partial<InsertUser> = {
-    lastSignInAt: new Date(),
-    ...data,
-  };
+export async function findUserByUnionId(unionId: string): Promise<DbUser | undefined> {
+  const { data, error } = await supabaseAdmin
+    .from("users")
+    .select("*")
+    .eq("unionId", unionId)
+    .limit(1)
+    .single();
 
-  if (
-    values.role === undefined &&
-    values.unionId &&
-    values.unionId === env.ownerUnionId
-  ) {
-    values.role = "admin";
-    updateSet.role = "admin";
+  if (error || !data) return undefined;
+  return data as DbUser;
+}
+
+export async function upsertUser(data: {
+  unionId: string;
+  email?: string | null;
+  name?: string | null;
+  avatar?: string | null;
+  lastSignInAt?: Date | null;
+}) {
+  let role: "user" | "admin" = "user";
+  if (data.unionId === env.ownerUnionId) {
+    role = "admin";
   }
 
-  await getDb()
-    .insert(schema.users)
-    .values(values)
-    .onConflictDoUpdate({
-      target: schema.users.unionId,
-      set: updateSet,
-    });
+  const now = new Date().toISOString();
+  const upsertData = {
+    unionId: data.unionId,
+    email: data.email ?? null,
+    name: data.name ?? null,
+    avatar: data.avatar ?? null,
+    role,
+    lastSignInAt: data.lastSignInAt?.toISOString() ?? now,
+    updatedAt: now,
+  };
+
+  const { error } = await supabaseAdmin
+    .from("users")
+    .upsert(upsertData, { onConflict: "unionId" });
+
+  if (error) {
+    throw error;
+  }
 }
