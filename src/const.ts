@@ -21,10 +21,10 @@ export const COLORS = {
 };
 
 export const CONTACT = {
-  phones: ["08037077366", "08037100561", "08037529210"],
+  phones: ["8037077366", "8037100561", "8037529210"],
   email: "mcdavidson2000@gmail.com",
   address: "38/39 Ozormichael Drive, Independence Layout, Enugu State",
-  whatsapp: ["08037077366", "08037100561", "08037529210"],
+  whatsapp: ["8037077366", "8037100561", "8037529210"],
   facebook: "https://web.facebook.com/mcdavidsontech1",
   instagram: "https://www.instagram.com/mcdavidsontechnologies",
 };

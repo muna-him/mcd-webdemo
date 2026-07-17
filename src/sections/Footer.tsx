@@ -63,15 +63,12 @@ export default function Footer() {
                   Phone
                 </p>
                 <div className="flex flex-col gap-1">
-                  {CONTACT.phones.map((phone) => {
-                    const digits = phone.replace(/[^0-9+]/g, '');
-                    return (
-                      <a key={phone} href={`tel:${digits}`} className="flex items-center gap-2 text-sm text-white/75 no-underline hover:text-[#e67e22] transition-colors duration-250">
+                  {CONTACT.phones.map((phone) => (
+                      <a key={phone} href={`tel:+234${phone}`} className="flex items-center gap-2 text-sm text-white/75 no-underline hover:text-[#e67e22] transition-colors duration-250">
                         <Phone className="h-3.5 w-3.5 text-white/35 shrink-0" />
-                        {phone}
+                        +234 {phone}
                       </a>
-                    );
-                  })}
+                  ))}
                 </div>
               </div>
               <div>

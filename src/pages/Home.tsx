@@ -43,7 +43,7 @@ const stats = [
   { value: '17+', label: 'Years Experience' },
   { value: '500+', label: 'Projects Completed' },
   { value: '1000+', label: 'Happy Clients' },
-  { value: '3', label: 'States Covered' },
+  { value: '4', label: 'States Covered' },
 ]
 
 export default function Home() {
@@ -154,7 +154,7 @@ export default function Home() {
               Since {BRAND.founded}, Mcdavidson Technologies Limited has been at the forefront of real estate development in Nigeria. From luxury residential estates to commercial complexes, we deliver projects that stand the test of time.
             </p>
             <p className="text-base leading-[1.8] text-[#444444] mb-8">
-              Our commitment to integrity, quality construction, and timely delivery has made us the trusted choice for families, investors, and businesses across Enugu, Abuja, and Lagos.
+              Our commitment to integrity, quality construction, and timely delivery has made us the trusted choice for families, investors, and businesses across Enugu, Delta, Abuja, and Lagos.
             </p>
             <Link to="/about" className="text-[13px] font-medium tracking-[0.14em] text-[#06152D] no-underline uppercase border-b-2 border-[#e67e22] pb-1">
               Learn More About Us →
@@ -178,7 +178,7 @@ export default function Home() {
               <h2 className="text-[clamp(36px,5vw,64px)] font-normal tracking-[-0.03em] leading-none text-black">
                 Featured Properties
               </h2>
-              <p className="text-sm text-neutral-500 mt-2">Handpicked listings in Enugu's best locations</p>
+              <p className="text-sm text-neutral-500 mt-2">Handpicked listings in across our major locations</p>
             </div>
             <Link to="/projects" className="text-[13px] tracking-[0.14em] text-[#06152D] uppercase no-underline font-medium">
               View All →
@@ -286,7 +286,7 @@ export default function Home() {
             <WhyCard
               number="06"
               title="Local Expertise"
-              desc="With deep roots in Enugu, Abuja, and Lagos, we know every neighborhood and can guide you to the perfect location."
+              desc="With deep roots in Enugu, Delta, Abuja, and Lagos, we know every neighborhood and can guide you to the perfect location."
             />
           </div>
         </div>

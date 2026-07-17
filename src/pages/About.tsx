@@ -20,7 +20,7 @@ const stats = [
   { value: '17+', label: 'Years of Excellence' },
   { value: '500+', label: 'Projects Delivered' },
   { value: '1000+', label: 'Satisfied Clients' },
-  { value: '3', label: 'States in Nigeria' },
+  { value: '4', label: 'States in Nigeria' },
 ]
 
 export default function About() {
@@ -72,7 +72,7 @@ export default function About() {
               What started as a small construction firm in Enugu has grown into a multi-faceted industrial empire spanning real estate development, construction, manufacturing, agriculture, and logistics. Our journey has been guided by our founding principle — <em className="text-[#e67e22]">"We ain't smarter, It's all God's Grace."</em>
             </p>
             <p className="text-base leading-[1.8] text-neutral-600">
-              Today, we are proud to be one of the most trusted names in Nigerian real estate, with a portfolio that includes luxury residential estates, commercial complexes, and industrial facilities across Enugu, Abuja, and Lagos.
+              Today, we are proud to be one of the most trusted names in Nigerian real estate, with a portfolio that includes luxury residential estates, commercial complexes, and industrial facilities across Enugu, Delta, Abuja, and Lagos.
             </p>
           </div>
           <div>
@@ -144,8 +144,8 @@ export default function About() {
 
           <div className="reveal-about grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-10">
             <TeamCard name="Engr. Makuachukwu Chidiebere" role="Founder & CEO" desc="With over 20 years of experience in construction and real estate, Engr. Makuachukwu leads the company's strategic vision." />
-            <TeamCard name="Dr. Makuachukwu Obiageli" role="Managing Director" desc="Oversees daily operations and ensures every project meets our exacting standards of quality." />
-            <TeamCard name="Engr. Makuachukwu Praise" role="Head of Real Estate" desc="Leading our property sales and acquisitions with deep market expertise across Enugu, Abuja, and Lagos." />
+            <TeamCard name="Dr. Makuachukwu Obiageli" role="Managing Director" desc="Oversees daily operations and ensures every project meets our existing standards of quality." />
+            <TeamCard name="Engr. Makuachukwu Praise" role="Head of Real Estate" desc="Leading our property sales and acquisitions with deep market expertise across Enugu, Abuja, Lagos and Asaba." />
           </div>
         </div>
       </section>
