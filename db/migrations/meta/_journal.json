@@ -8,6 +8,13 @@
       "when": 1784196386854,
       "tag": "0000_daily_owl",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1784409391166,
+      "tag": "0001_modern_supreme_intelligence",
+      "breakpoints": true
     }
   ]
 }

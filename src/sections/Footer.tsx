@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { BRAND, CONTACT } from '@/const'
-import { Hammer, Lightbulb, MapPin, Mail, Phone, Settings, Sprout, Truck, LayoutDashboard, Building2, BookOpen, MessageCircle, Home } from 'lucide-react'
+import { Hammer, Lightbulb, MapPin, Mail, Phone, Settings, Sprout, Truck, LayoutDashboard, Building2, BookOpen, MessageCircle, Home, Images } from 'lucide-react'
 
 export default function Footer() {
   return (
@@ -36,6 +36,7 @@ export default function Footer() {
               <FooterServiceLink to="/about" icon={<Building2 className="h-4 w-4" />}>About Us</FooterServiceLink>
               <FooterServiceLink to="/services" icon={<Settings className="h-4 w-4" />}>Services</FooterServiceLink>
               <FooterServiceLink to="/projects" icon={<Home className="h-4 w-4" />}>Projects</FooterServiceLink>
+              <FooterServiceLink to="/gallery" icon={<Images className="h-4 w-4" />}>Gallery</FooterServiceLink>
               <FooterServiceLink to="/blog" icon={<BookOpen className="h-4 w-4" />}>Blog</FooterServiceLink>
               <FooterServiceLink to="/contact" icon={<MessageCircle className="h-4 w-4" />}>Contact</FooterServiceLink>
             </div>

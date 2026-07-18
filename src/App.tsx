@@ -15,6 +15,7 @@ const BlogPost = lazy(() => import('@/pages/BlogPost'))
 const FAQ = lazy(() => import('@/pages/FAQ'))
 const Careers = lazy(() => import('@/pages/Careers'))
 const Testimonials = lazy(() => import('@/pages/Testimonials'))
+const Gallery = lazy(() => import('@/pages/Gallery'))
 const Login = lazy(() => import('@/pages/Login'))
 const NotFound = lazy(() => import('@/pages/NotFound'))
 const AdminDashboard = lazy(() => import('@/pages/admin/Dashboard'))
@@ -28,6 +29,7 @@ const AdminTestimonials = lazy(() => import('@/pages/admin/Testimonials'))
 const AdminFAQs = lazy(() => import('@/pages/admin/FAQs'))
 const AdminJobs = lazy(() => import('@/pages/admin/Jobs'))
 const AdminLeads = lazy(() => import('@/pages/admin/Leads'))
+const AdminGallery = lazy(() => import('@/pages/admin/GalleryAdmin'))
 
 function PageLoader() {
   return (
@@ -61,6 +63,7 @@ function App() {
         <Route path="/admin/faqs" element={<AdminRoute><AdminFAQs /></AdminRoute>} />
         <Route path="/admin/jobs" element={<AdminRoute><AdminJobs /></AdminRoute>} />
         <Route path="/admin/leads" element={<AdminRoute><AdminLeads /></AdminRoute>} />
+        <Route path="/admin/gallery" element={<AdminRoute><AdminGallery /></AdminRoute>} />
         <Route
           path="*"
           element={
@@ -78,6 +81,7 @@ function App() {
                   <Route path="/faq" element={<FAQ />} />
                   <Route path="/careers" element={<Careers />} />
                   <Route path="/testimonials" element={<Testimonials />} />
+                  <Route path="/gallery" element={<Gallery />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>

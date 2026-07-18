@@ -220,6 +220,27 @@ export const media = pgTable("media", {
   folderIdx: index("folder_idx").on(t.folder),
 }));
 
+// ─── Gallery ───
+export const galleryAlbums = pgTable("gallery_albums", {
+  id: serial("id").primaryKey(),
+  title: varchar("title", { length: 255 }).notNull(),
+  slug: varchar("slug", { length: 255 }).notNull().unique(),
+  description: text("description"),
+  coverImage: text("coverImage"),
+  category: varchar("category", { length: 100 }),
+  images: jsonb("images").$type<string[]>().default([]),
+  sortOrder: integer("sortOrder").default(0),
+  status: pageStatusEnum("pageStatus").default("draft").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt")
+    .defaultNow()
+    .notNull()
+    .$onUpdate(() => new Date()),
+}, (t) => ({
+  galleryCategoryIdx: index("gallery_category_idx").on(t.category),
+  galleryStatusIdx: index("gallery_status_idx").on(t.status),
+}));
+
 // ─── Activity Logs ───
 export const activityLogs = pgTable("activity_logs", {
   id: serial("id").primaryKey(),
@@ -275,3 +296,6 @@ export type InsertMedia = typeof media.$inferInsert;
 
 export type ActivityLog = typeof activityLogs.$inferSelect;
 export type InsertActivityLog = typeof activityLogs.$inferInsert;
+
+export type GalleryAlbum = typeof galleryAlbums.$inferSelect;
+export type InsertGalleryAlbum = typeof galleryAlbums.$inferInsert;

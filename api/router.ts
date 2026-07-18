@@ -9,6 +9,7 @@ import { userRouter } from "./user-router";
 import { activityLogRouter } from "./activity-log-router";
 import { pageRouter } from "./page-router";
 import { mediaRouter } from "./media-router";
+import { galleryRouter } from "./gallery-router";
 import { createRouter, publicQuery } from "./middleware";
 
 export const appRouter = createRouter({
@@ -24,6 +25,7 @@ export const appRouter = createRouter({
   activityLog: activityLogRouter,
   page: pageRouter,
   media: mediaRouter,
+  gallery: galleryRouter,
 });
 
 export type AppRouter = typeof appRouter;

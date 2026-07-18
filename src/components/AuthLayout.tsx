@@ -37,6 +37,7 @@ import {
   Briefcase,
   Handshake,
   Activity,
+  Images,
   type LucideIcon,
 } from "lucide-react";
 import { type ReactNode, useState } from "react";
@@ -61,6 +62,7 @@ const menuItems: MenuItem[] = [
   { icon: MessageSquareQuote, label: "Testimonials", path: "/admin/testimonials", group: "content" },
   { icon: HelpCircle, label: "FAQs", path: "/admin/faqs", group: "content" },
   { icon: Briefcase, label: "Jobs", path: "/admin/jobs", group: "content" },
+  { icon: Images, label: "Gallery", path: "/admin/gallery", group: "content" },
   { icon: Image, label: "Media", path: "/admin/media", group: "system" },
   { icon: Users, label: "Users", path: "/admin/users", group: "system" },
   { icon: Activity, label: "Activity Logs", path: "/admin/activity-logs", group: "system" },
