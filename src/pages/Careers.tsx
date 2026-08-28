@@ -2,11 +2,36 @@ import { Link } from 'react-router'
 import { Helmet } from 'react-helmet-async'
 import { trpc } from '@/providers/trpc'
 import { Skeleton } from '@/components/ui/skeleton'
+import {
+  Sparkles,
+  ArrowRight,
+  MapPin,
+  Briefcase,
+  Clock,
+  CheckCircle2,
+  Users,
+  GraduationCap,
+  Heart,
+  TrendingUp,
+  Award,
+  HandshakeIcon,
+  FileText,
+  Send,
+} from 'lucide-react'
 
 const formatJobType = (type: string) => {
   const map: Record<string, string> = { full_time: 'Full-time', part_time: 'Part-time', contract: 'Contract', internship: 'Internship' }
   return map[type] ?? type
 }
+
+const benefits = [
+  { label: 'Competitive Salary', icon: TrendingUp },
+  { label: 'Career Growth', icon: GraduationCap },
+  { label: 'Health Insurance', icon: Heart },
+  { label: 'Professional Training', icon: Award },
+  { label: 'Performance Bonuses', icon: TrendingUp },
+  { label: 'Supportive Team', icon: HandshakeIcon },
+]
 
 export default function Careers() {
   const { data, isLoading, isError } = trpc.job.list.useQuery()
@@ -15,116 +40,205 @@ export default function Careers() {
   return (
     <>
       <Helmet>
-        <title>Careers | Mcdavidson Technologies</title>
-        <meta name="description" content="Join our team at Mcdavidson Technologies. Explore career opportunities in real estate, construction, and more." />
+        <title>Careers & Open Positions | Mcdavidson Technologies Limited</title>
+        <meta
+          name="description"
+          content="Join our team at Mcdavidson Technologies. Explore career opportunities in real estate, construction, and more."
+        />
         <meta property="og:title" content="Careers | Mcdavidson Technologies" />
         <meta property="og:type" content="website" />
       </Helmet>
-      <section className="relative w-full min-h-[40vh] bg-[#06152D] flex items-center pt-[120px] px-[clamp(20px,4vw,60px)] pb-[60px]">
-        <div className="max-w-[1400px] mx-auto">
-          <p className="text-[11px] tracking-[0.24em] text-[#e67e22] uppercase mb-[18px]">Join Our Team</p>
-          <h1 className="text-[clamp(36px,5vw,72px)] font-normal tracking-[-0.03em] leading-[1.05] text-white">
-            Careers
+
+      {/* ─── Hero Header ─────────────────────────── */}
+      <section className="relative w-full min-h-[46vh] bg-obsidian flex items-center pt-[130px] px-4 sm:px-8 pb-[60px] overflow-hidden">
+        <div
+          aria-hidden
+          className="absolute -top-32 -right-32 w-[550px] h-[550px] rounded-full pointer-events-none"
+          style={{ background: "radial-gradient(circle, rgba(197,163,85,0.18) 0%, transparent 70%)" }}
+        />
+        <div
+          aria-hidden
+          className="absolute -bottom-32 -left-32 w-[550px] h-[550px] rounded-full pointer-events-none"
+          style={{ background: "radial-gradient(circle, rgba(37,99,235,0.12) 0%, transparent 70%)" }}
+        />
+
+        <div className="max-w-[1400px] mx-auto w-full relative z-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-[0.2em] border border-gold/40 text-gold bg-gold/10 mb-4">
+            <Sparkles className="w-3.5 h-3.5 text-gold" />
+            Join Our Team
+          </div>
+          <h1 className="text-[clamp(36px,5.5vw,76px)] font-bold tracking-[-0.04em] leading-[1.04] text-white max-w-3xl">
+            Build Your Future With <span className="gold-text">Mcdavidson</span>
           </h1>
-          <p className="text-base leading-7 text-white/75 max-w-[600px] mt-4">
-            Be part of a team that's building Africa's future. Explore current opportunities at Mcdavidson Technologies.
+          <p className="text-sm sm:text-base leading-relaxed text-white/70 max-w-2xl mt-4">
+            Be part of a team that's shaping Africa's infrastructure. Explore current opportunities across engineering, real estate, and corporate operations.
           </p>
         </div>
       </section>
 
-      <section className="bg-white px-[clamp(20px,4vw,60px)] py-20">
+      {/* ─── Benefits Strip ──────────────────────── */}
+      <section className="bg-white border-b border-border/60 px-4 sm:px-8 py-10">
         <div className="max-w-[1000px] mx-auto">
-          <div className="mb-12 p-8 bg-neutral-100">
-            <h2 className="text-[22px] font-medium text-[#06152D] mb-3">Why Work With Us?</h2>
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-5 mt-5">
-              {['Competitive Salary', 'Career Growth', 'Health Insurance', 'Professional Training', 'Performance Bonuses', 'Supportive Team'].map((benefit) => (
-                <div key={benefit} className="flex items-center gap-2">
-                  <span className="text-[#e67e22] text-base">✓</span>
-                  <span className="text-sm text-neutral-600">{benefit}</span>
-                </div>
-              ))}
+          <div className="flex items-center gap-3 mb-6">
+            <div
+              className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+              style={{ background: 'linear-gradient(135deg, #C5A355 0%, #F0D080 100%)' }}
+            >
+              <Users className="w-5 h-5 text-obsidian" />
+            </div>
+            <div>
+              <span className="badge-gold text-[10px] uppercase font-bold">Employee Benefits</span>
+              <h2 className="text-lg font-bold text-neutral-900 tracking-tight mt-0.5">Why Work With Us?</h2>
             </div>
           </div>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-4">
+            {benefits.map((benefit) => (
+              <div
+                key={benefit.label}
+                className="cms-card px-4 py-3.5 flex items-center gap-3 transition-all duration-300 hover:shadow-md hover:-translate-y-0.5"
+              >
+                <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200/60 flex items-center justify-center shrink-0">
+                  <benefit.icon className="w-4 h-4 text-emerald-600" />
+                </div>
+                <span className="text-sm font-semibold text-neutral-800">{benefit.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-          <h2 className="text-2xl font-normal tracking-[-0.02em] text-[#06152D] mb-8">
-            Open Positions {isLoading ? '' : `(${jobs.length})`}
-          </h2>
+      {/* ─── Open Positions ──────────────────────── */}
+      <section className="bg-[hsl(40,20%,98%)] px-4 sm:px-8 py-16 sm:py-24 min-h-[50vh]">
+        <div className="max-w-[1000px] mx-auto">
+          <div className="flex items-center justify-between mb-8">
+            <h2 className="text-2xl font-extrabold tracking-tight text-neutral-900">
+              Open Positions {!isLoading && <span className="text-gold">({jobs.length})</span>}
+            </h2>
+          </div>
 
           {isError ? (
-            <div className="min-h-[40vh] flex items-center justify-center">
-              <div className="text-center">
-                <p className="text-lg font-medium text-gray-900 mb-2">Unable to load content</p>
-                <p className="text-gray-600 mb-4">Please check your connection and try again.</p>
-                <button onClick={() => window.location.reload()} className="text-primary underline hover:no-underline">
-                  Retry
-                </button>
+            <div className="text-center cms-card p-10 max-w-md mx-auto space-y-4">
+              <div className="w-14 h-14 rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center mx-auto">
+                <FileText className="w-7 h-7" />
               </div>
+              <p className="text-lg font-bold text-neutral-900">Unable to Load Positions</p>
+              <p className="text-sm text-neutral-500">Please check your connection and try again.</p>
+              <button
+                onClick={() => window.location.reload()}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-obsidian bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow transition-transform hover:scale-105 cursor-pointer"
+              >
+                Retry
+              </button>
             </div>
           ) : (
-          <div className="flex flex-col gap-4">
-            {isLoading ? (
-              Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="border border-neutral-200 py-7 px-8">
-                  <Skeleton className="w-[60%] h-[22px] mb-3" />
-                  <div className="flex gap-4 mb-4">
-                    <Skeleton className="w-[60px] h-3.5" />
-                    <Skeleton className="w-[100px] h-3.5" />
-                    <Skeleton className="w-[60px] h-3.5" />
+            <div className="flex flex-col gap-5">
+              {isLoading ? (
+                Array.from({ length: 4 }).map((_, i) => (
+                  <div key={i} className="cms-card p-7">
+                    <Skeleton className="w-[60%] h-6 mb-3" />
+                    <div className="flex gap-3 mb-4">
+                      <Skeleton className="w-20 h-5 rounded-full" />
+                      <Skeleton className="w-24 h-5 rounded-full" />
+                      <Skeleton className="w-16 h-5 rounded-full" />
+                    </div>
+                    <Skeleton className="w-full h-4 mb-2" />
+                    <Skeleton className="w-[80%] h-4" />
                   </div>
-                  <Skeleton className="w-full h-3.5 mb-2" />
-                  <Skeleton className="w-[80%] h-3.5" />
+                ))
+              ) : jobs.length === 0 ? (
+                <div className="text-center py-24 px-5">
+                  <div className="w-16 h-16 rounded-2xl bg-neutral-100 border border-border/80 flex items-center justify-center mx-auto mb-5">
+                    <Briefcase className="w-8 h-8 text-neutral-400" />
+                  </div>
+                  <p className="text-xl font-bold text-neutral-900 mb-2">No Open Positions</p>
+                  <p className="text-sm text-neutral-500">Check back later for new career opportunities.</p>
                 </div>
-              ))
-            ) : jobs.length === 0 ? (
-              <div className="text-center py-20 px-5">
-                <p className="text-xl text-[#06152D] mb-3">No open positions</p>
-                <p className="text-sm text-neutral-500">Check back later for new opportunities.</p>
-              </div>
-            ) : (
-              jobs.map((job) => (
-                <div key={job.id} className="border border-neutral-200 py-7 px-8 transition-shadow duration-300 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
-                  <div className="flex justify-between items-start flex-wrap gap-4 mb-3">
-                    <div>
-                      <h3 className="text-xl font-medium text-[#06152D] mb-2">{job.title}</h3>
-                      <div className="flex gap-4 flex-wrap">
-                        {job.department && <span className="text-xs text-[#e67e22] tracking-[0.1em] uppercase">{job.department}</span>}
-                        {job.location && <span className="text-xs text-neutral-500">{job.location}</span>}
-                        <span className="text-xs text-neutral-500">{formatJobType(job.type)}</span>
+              ) : (
+                jobs.map((job) => (
+                  <div
+                    key={job.id}
+                    className="cms-card p-6 sm:p-8 transition-all duration-300 hover:shadow-luxury hover:-translate-y-0.5"
+                  >
+                    <div className="flex justify-between items-start flex-wrap gap-4 mb-4">
+                      <div className="space-y-2">
+                        <h3 className="text-lg sm:text-xl font-bold text-neutral-900 tracking-tight">
+                          {job.title}
+                        </h3>
+                        <div className="flex gap-2.5 flex-wrap">
+                          {job.department && (
+                            <span className="badge-gold text-[10px] uppercase font-bold">{job.department}</span>
+                          )}
+                          {job.location && (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200/60">
+                              <MapPin className="w-3 h-3" />
+                              {job.location}
+                            </span>
+                          )}
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-neutral-100 text-neutral-600 border border-neutral-200/60">
+                            <Clock className="w-3 h-3" />
+                            {formatJobType(job.type)}
+                          </span>
+                        </div>
                       </div>
+                      <Link
+                        to="/contact"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-obsidian bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow transition-transform hover:scale-105 no-underline shrink-0"
+                      >
+                        <span>Apply Now</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
                     </div>
-                    <Link
-                      to="/contact"
-                      className="text-xs font-medium tracking-[0.12em] text-white bg-[#e67e22] py-2.5 px-6 uppercase no-underline shrink-0"
-                    >
-                      Apply
-                    </Link>
+
+                    <p className="text-sm text-neutral-600 leading-relaxed mb-4">{job.description}</p>
+
+                    {job.requirements && job.requirements.length > 0 && (
+                      <div className="pt-4 border-t border-border/60">
+                        <p className="text-xs font-bold uppercase tracking-wider text-neutral-800 mb-3 flex items-center gap-1.5">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                          Key Requirements
+                        </p>
+                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          {job.requirements.map((req: string, i: number) => (
+                            <li key={i} className="flex items-start gap-2 text-xs sm:text-sm text-neutral-600 leading-snug">
+                              <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 mt-1.5" />
+                              <span>{req}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </div>
-                  <p className="text-[15px] text-neutral-600 leading-relaxed mb-4">{job.description}</p>
-                  {job.requirements && job.requirements.length > 0 && (
-                    <div>
-                      <p className="text-xs text-neutral-500 tracking-[0.1em] uppercase mb-2">Requirements:</p>
-                      <ul className="list-none p-0 m-0 flex flex-col gap-1.5">
-                        {job.requirements.map((req: string, i: number) => (
-                          <li key={i} className="text-sm text-neutral-600 pl-4 relative">
-                            <span className="absolute left-0 text-[#e67e22]">•</span>
-                            {req}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-              ))
-            )}
-          </div>
+                ))
+              )}
+            </div>
           )}
 
-          <div className="text-center mt-12 p-10 bg-neutral-100">
-            <p className="text-base text-[#06152D] mb-2">Don't see a role that fits?</p>
-            <p className="text-sm text-neutral-500 mb-5">We're always looking for talented individuals. Send us your CV.</p>
-            <Link to="/contact" className="text-[13px] font-medium tracking-[0.14em] text-[#06152D] border border-[#06152D] py-3.5 px-8 uppercase no-underline inline-block">
-              Send Your CV
-            </Link>
+          {/* ─── Bottom CTA ────────────────────────── */}
+          <div className="cms-card p-8 sm:p-10 text-center space-y-4 mt-12 bg-obsidian relative overflow-hidden rounded-3xl">
+            <div
+              aria-hidden
+              className="absolute inset-0 pointer-events-none"
+              style={{ background: 'radial-gradient(circle at 50% 120%, rgba(197,163,85,0.15) 0%, transparent 60%)' }}
+            />
+            <div className="relative z-10 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] border border-gold/30 text-gold bg-gold/8">
+                <Send className="w-3 h-3 text-gold" />
+                Open Applications
+              </div>
+              <p className="text-lg sm:text-xl font-bold text-white">
+                Don't See a Role That Fits?
+              </p>
+              <p className="text-sm text-white/60 max-w-md mx-auto">
+                We're always looking for talented individuals. Send us your CV and we'll keep you in mind for future opportunities.
+              </p>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-obsidian bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow transition-transform hover:scale-105 no-underline"
+              >
+                <Send className="w-4 h-4" />
+                <span>Send Your CV</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

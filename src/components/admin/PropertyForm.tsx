@@ -79,7 +79,8 @@ const formSchema = z.object({
   featured: z.coerce.number().optional(),
 });
 
-type FormValues = z.infer<typeof formSchema>;
+type FormInput = z.input<typeof formSchema>;
+type FormValues = z.output<typeof formSchema>;
 
 interface PropertyFormProps {
   data?: Property;
@@ -89,7 +90,7 @@ interface PropertyFormProps {
 export function PropertyForm({ data, onSuccess }: PropertyFormProps) {
   const utils = trpc.useUtils();
 
-  const form = useForm<FormValues>({
+  const form = useForm<FormInput, unknown, FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       title: "",
@@ -333,7 +334,7 @@ export function PropertyForm({ data, onSuccess }: PropertyFormProps) {
               <FormItem>
                 <FormLabel>Price</FormLabel>
                 <FormControl>
-                  <Input type="number" placeholder="0" {...field} />
+                  <Input type="number" placeholder="0" {...field} value={Number(field.value ?? 0)} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -352,7 +353,7 @@ export function PropertyForm({ data, onSuccess }: PropertyFormProps) {
                       type="number"
                       placeholder="0"
                       {...field}
-                      value={field.value ?? ""}
+                      value={String(field.value ?? "")}
                     />
                   </FormControl>
                   <FormMessage />
@@ -370,7 +371,7 @@ export function PropertyForm({ data, onSuccess }: PropertyFormProps) {
                       type="number"
                       placeholder="0"
                       {...field}
-                      value={field.value ?? ""}
+                      value={String(field.value ?? "")}
                     />
                   </FormControl>
                   <FormMessage />
@@ -388,7 +389,7 @@ export function PropertyForm({ data, onSuccess }: PropertyFormProps) {
                       type="number"
                       placeholder="0"
                       {...field}
-                      value={field.value ?? ""}
+                      value={String(field.value ?? "")}
                     />
                   </FormControl>
                   <FormMessage />

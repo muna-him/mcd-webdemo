@@ -17,4 +17,7 @@ export const env = {
   supabaseAnonKey: required("SUPABASE_ANON_KEY"),
   supabaseServiceRoleKey: required("SUPABASE_SERVICE_ROLE_KEY"),
   ownerUnionId: process.env.OWNER_UNION_ID ?? "",
+  appOrigin: process.env.APP_ORIGIN ?? "",
+  upstashRedisUrl: process.env.UPSTASH_REDIS_REST_URL ?? "",
+  upstashRedisToken: process.env.UPSTASH_REDIS_REST_TOKEN ?? "",
 };

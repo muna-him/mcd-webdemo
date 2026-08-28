@@ -6,7 +6,7 @@ export function initSentry() {
       dsn: import.meta.env.VITE_SENTRY_DSN,
       integrations: [
         Sentry.browserTracingIntegration(),
-        Sentry.replayIntegration({ maskAllText: false }),
+        Sentry.replayIntegration({ maskAllText: true }),
       ],
       tracesSampleRate: 0.2,
       replaysSessionSampleRate: 0.1,

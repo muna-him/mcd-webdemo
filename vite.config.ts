@@ -25,9 +25,17 @@ export default defineConfig(({ mode }) => ({
     emptyOutDir: true,
     rollupOptions: {
       output: {
-        manualChunks: {
-          vendor: ["react", "react-dom", "react-router"],
-          ui: ["@radix-ui/react-dialog", "@radix-ui/react-dropdown-menu", "@radix-ui/react-select"],
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return undefined
+          if (id.includes("gsap")) return "animation"
+          if (id.includes("lucide-react")) return "icons"
+          if (id.includes("@radix-ui") || id.includes("cmdk") || id.includes("vaul")) return "ui"
+          if (id.includes("@tanstack") || id.includes("@trpc") || id.includes("superjson")) return "data"
+          if (id.includes("@supabase")) return "supabase"
+          if (id.includes("zod")) return "validation"
+          if (id.includes("sonner")) return "notifications"
+          if (id.includes("react") || id.includes("react-dom")) return "vendor"
+          return undefined
         },
       },
     },

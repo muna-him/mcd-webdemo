@@ -1,16 +1,13 @@
-# Video Hotel Fullstack Template
+# Mcdavidson Technologies
 
-A fullstack landing page for a luxury seaside hotel named **LUNAMARE**. Full-viewport video hero, a rooms & residences gallery with per-room detail pages, a services section on a second video, and a split shader / booking-form finale. Fullstack-wired reservation flow, Kimi auth, and a relational database.
+Production website for Mcdavidson Technologies Limited, built with React, Vite, Hono, tRPC, PostgreSQL, Drizzle ORM, and Supabase authentication/storage.
 
 ## Features
 
-- Full-viewport video hero with left-aligned headline, subtitle, and CTAs; transparent nav overlays the video until scroll
-- Rooms & Residences gallery with 6 16:9 cards driven by a scroll-reactive canvas glitch effect
-- Per-room detail pages (`/room/:id`) rendered from `src/data/rooms.ts` with a sticky price & booking panel
-- Services section on a second video with a bullet grid of eight offerings
-- Bottom split section: a GLSL rainbow shader on the left (three.js) and an inquiry form on the right
-- Reservation requests (inquiry form + "Reserve This Room") persist to MySQL via tRPC
-- Kimi OAuth sign-in; reservations associate with the signed-in user when available
+- Public pages for company information, services, projects, properties, gallery, blog, FAQs, careers, testimonials, and contact enquiries
+- Admin dashboard with protected CRUD workflows for properties, content, media, leads, users, and gallery albums
+- Supabase authentication with database-backed user roles and Supabase media storage
+- tRPC API hosted by Hono through Netlify Functions
 
 ## Tech Stack
 
@@ -18,8 +15,8 @@ A fullstack landing page for a luxury seaside hotel named **LUNAMARE**. Full-vie
 - Tailwind CSS v3 + shadcn/ui
 - GSAP + ScrollTrigger for parallax and fade-ins
 - three.js for the bottom-section shader
-- tRPC 11 + Hono + Drizzle ORM + MySQL
-- Kimi OAuth 2.0
+- tRPC 11 + Hono + Drizzle ORM + PostgreSQL
+- Supabase Auth and Storage
 - React Router v7
 
 ## Quick Start
@@ -27,14 +24,38 @@ A fullstack landing page for a luxury seaside hotel named **LUNAMARE**. Full-vie
 1. Clone / extract this template
 2. Install dependencies: `npm install`
 3. Place the two background videos in `public/videos/` (see **Required Assets** below)
-4. Copy `.env.example` to `.env` and fill in `DATABASE_URL` and Kimi OAuth credentials
-5. Run database migrations: `npx drizzle-kit push`
+4. Copy `.env.example` to `.env` and fill in the Supabase and PostgreSQL credentials
+5. Run database migrations: `npm run db:migrate`
 6. Run the dev server: `npm run dev`
 7. Build for production: `npm run build`
 
+## Netlify Deployment
+
+Netlify builds the frontend with `vite build` and deploys the API through the function in `netlify/functions/api.ts`. Configure these variables in the Netlify site settings before deploying:
+
+- `APP_ID` and `APP_SECRET`
+- `DATABASE_URL`
+- `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY`
+- `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`
+- `OWNER_UNION_ID`
+- `APP_ORIGIN`, set to the public site origin such as `https://example.com`
+- `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` for shared production rate limiting
+
+Apply migrations against the production database with `npm run db:migrate` from a trusted environment. Do not commit `.env` files or expose `SUPABASE_SERVICE_ROLE_KEY` to the browser.
+
+## Production Launch Checks
+
+Before publishing, confirm that the production Supabase project is reachable, all committed migrations are applied, the `media` bucket exists, and the bucket policies match the intended public media behavior. Sign in with the owner account and verify that a normal user cannot open admin procedures or upload media. Submit a contact enquiry and verify it appears in the admin leads view.
+
+Confirm direct navigation works for every public route, including property and blog detail pages. Verify browser requests use the production `APP_ORIGIN`, and inspect Netlify function logs for startup, database, authentication, and storage errors.
+
+Verify `/api/health` returns `ok: true` after deployment. A production response reporting the `memory` rate-limit backend is not ready for launch.
+
+Run the complete post-deployment gate with `SMOKE_URL=https://example.com npm run smoke:production` from a shell that supports environment assignment. On Windows PowerShell, use `$env:SMOKE_URL="https://example.com"; npm run smoke:production`. The command requires `/api/health` to report an Upstash rate limiter and a ready database, then checks every public route returns HTML 200.
+
 ## Configuration
 
-This template does not use `src/config.ts`. Display content lives inline in sections and in `src/data/rooms.ts`; only reservation writes are persisted. Edit the following to re-skin for a different hotel:
+Display content is defined in the page and data modules. The server persists properties, enquiries, content, users, media metadata, and gallery albums through PostgreSQL and Supabase. Environment variables are documented in `.env.example`.
 
 - **`src/sections/Spatial.tsx`** — top hero: eyebrow, big title, subtitle, `Reserve Your Stay` / `Explore Rooms →` CTAs. Background: `/videos/sea-hotel.mp4`
 - **`src/sections/Header.tsx`** — brand wordmark (`LUNAMARE`) and nav (`Rooms`, `Experiences`, `Contact`)

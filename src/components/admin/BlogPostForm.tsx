@@ -28,7 +28,8 @@ const formSchema = z.object({
   tags: z.string().optional(),
 });
 
-type FormValues = z.infer<typeof formSchema>;
+type FormInput = z.input<typeof formSchema>;
+type FormValues = z.output<typeof formSchema>;
 
 interface BlogPostFormProps {
   data?: BlogPost;
@@ -38,7 +39,7 @@ interface BlogPostFormProps {
 export function BlogPostForm({ data, onSuccess }: BlogPostFormProps) {
   const utils = trpc.useUtils();
 
-  const form = useForm<FormValues>({
+  const form = useForm<FormInput, unknown, FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       title: "",

@@ -2,12 +2,11 @@ import { useState } from "react";
 import { trpc } from "@/providers/trpc";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyMedia } from "@/components/ui/empty";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DataTable, type DataTableColumn } from "@/components/DataTable";
 import { JobForm } from "@/components/admin/JobForm";
 import { DeleteConfirm } from "@/components/admin/DeleteConfirm";
-import { Briefcase, Plus, Pencil, Trash2 } from "lucide-react";
+import { Briefcase, Plus, Pencil, Trash2, MapPin } from "lucide-react";
 import { toast } from "sonner";
 import type { Job } from "@db/schema";
 
@@ -21,7 +20,7 @@ export default function AdminJobs() {
 
   const deleteMutation = trpc.job.delete.useMutation({
     onSuccess: () => {
-      toast.success("Job listing deleted");
+      toast.success("Job position removed");
       utils.job.list.invalidate();
       setDeleteId(null);
     },
@@ -31,29 +30,74 @@ export default function AdminJobs() {
   });
 
   const columns: DataTableColumn<Job>[] = [
-    { key: "title", header: "Title", className: "font-medium", render: (j) => j.title },
-    { key: "department", header: "Department", render: (j) => j.department || "-" },
-    { key: "type", header: "Type", render: (j) => <Badge variant="outline">{j.type.replace("_", " ")}</Badge> },
-    { key: "location", header: "Location", render: (j) => j.location || "-" },
-    { key: "salary", header: "Salary", render: (j) => j.salaryRange || "-" },
-    { key: "status", header: "Status", render: (j) => <Badge variant={j.isActive ? "default" : "secondary"}>{j.isActive ? "Active" : "Inactive"}</Badge> },
+    {
+      key: "title",
+      header: "Position Title",
+      className: "font-semibold",
+      render: (j) => (
+        <div className="space-y-0.5">
+          <p className="font-bold text-neutral-900 truncate">{j.title}</p>
+          <p className="text-[11px] text-neutral-400 flex items-center gap-1">
+            <MapPin className="w-3 h-3 text-gold shrink-0" /> {j.location || "Enugu, Nigeria"}
+          </p>
+        </div>
+      ),
+    },
+    {
+      key: "department",
+      header: "Department",
+      render: (j) => (
+        <span className="badge-blue capitalize">{j.department || "General"}</span>
+      ),
+    },
+    {
+      key: "type",
+      header: "Employment Type",
+      render: (j) => (
+        <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-neutral-100 text-neutral-700 capitalize">
+          {j.type.replace("_", " ")}
+        </span>
+      ),
+    },
+    {
+      key: "salary",
+      header: "Compensation",
+      render: (j) => (
+        <span className="text-xs font-bold text-neutral-800">
+          {j.salaryRange || "Competitive"}
+        </span>
+      ),
+    },
+    {
+      key: "status",
+      header: "Hiring Status",
+      render: (j) => (
+        <span className={j.isActive ? "badge-emerald" : "badge-obsidian opacity-70"}>
+          {j.isActive ? "Accepting Applications" : "Closed"}
+        </span>
+      ),
+    },
     {
       key: "actions",
       header: "Actions",
       className: "text-right",
       render: (j) => (
-        <div className="flex items-center justify-end gap-1">
+        <div className="flex items-center justify-end gap-1.5">
           <Button
             variant="ghost"
             size="icon-sm"
+            className="rounded-lg hover:bg-gold/10 hover:text-gold"
             onClick={() => { setEditingItem(j); setShowForm(true); }}
+            title="Edit position"
           >
             <Pencil className="size-4" />
           </Button>
           <Button
             variant="ghost"
             size="icon-sm"
+            className="rounded-lg hover:bg-rose-50 hover:text-rose-600"
             onClick={() => setDeleteId(j.id)}
+            title="Delete position"
           >
             <Trash2 className="size-4 text-destructive" />
           </Button>
@@ -63,29 +107,60 @@ export default function AdminJobs() {
   ];
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="space-y-6 animate-in fade-in duration-300">
+      {/* Page Header */}
+      <div className="admin-page-header">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Jobs</h1>
-          <p className="text-sm text-muted-foreground mt-1">Manage job listings and career opportunities.</p>
+          <div className="flex items-center gap-2">
+            <span className="badge-gold">Human Resources</span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 mt-1">
+            Career Opportunities & Jobs
+          </h1>
+          <p className="text-xs sm:text-sm text-neutral-500 mt-1">
+            Recruit top engineering, real estate, architectural, and operational talent for Mcdavidson.
+          </p>
         </div>
-        <Button onClick={() => { setEditingItem(null); setShowForm(true); }}>
-          <Plus className="size-4" />
-          Add New
+        <Button
+          onClick={() => { setEditingItem(null); setShowForm(true); }}
+          className="rounded-xl font-bold text-xs uppercase tracking-wider px-5 py-2.5 shadow-sm"
+        >
+          <Plus className="size-4 mr-1.5" />
+          Post New Vacancy
         </Button>
       </div>
 
       {isLoading ? (
-        <div className="space-y-3">{Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-12 w-full rounded-md" />)}</div>
+        <div className="space-y-3">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <Skeleton key={i} className="h-16 w-full rounded-2xl" />
+          ))}
+        </div>
       ) : !data?.items?.length ? (
-        <Empty><EmptyHeader><EmptyMedia variant="icon"><Briefcase className="h-6 w-6" /></EmptyMedia><EmptyTitle>No job listings yet</EmptyTitle><EmptyDescription>Post job openings to attract talent.</EmptyDescription></EmptyHeader></Empty>
+        <Empty className="cms-card py-16">
+          <EmptyHeader>
+            <EmptyMedia variant="icon" className="bg-cyan-500/10 text-cyan-600">
+              <Briefcase className="h-8 w-8" />
+            </EmptyMedia>
+            <EmptyTitle className="text-lg font-bold text-neutral-900 mt-2">No active job listings</EmptyTitle>
+            <EmptyDescription className="text-xs text-neutral-500">
+              Create a job opening to attract qualified professionals.
+            </EmptyDescription>
+          </EmptyHeader>
+        </Empty>
       ) : (
-        <DataTable data={data.items} columns={columns} mobileTitle={(j) => j.title} mobileSubtitle={(j) => j.department || undefined} keyExtractor={(j) => j.id} />
+        <DataTable
+          data={data.items}
+          columns={columns}
+          mobileTitle={(j) => j.title}
+          mobileSubtitle={(j) => `${j.department || "General"} · ${j.location || "Enugu"}`}
+          keyExtractor={(j) => j.id}
+        />
       )}
 
       {showForm && (
         <JobForm
-          data={editingItem}
+          data={editingItem ?? undefined}
           onSuccess={() => { setShowForm(false); setEditingItem(null); }}
         />
       )}
@@ -97,7 +172,7 @@ export default function AdminJobs() {
           if (deleteId) await deleteMutation.mutateAsync({ id: deleteId });
         }}
         title="Delete Job Listing"
-        description="This will permanently remove this job listing. This action cannot be undone."
+        description="This will remove this job vacancy from the careers portal."
       />
     </div>
   );

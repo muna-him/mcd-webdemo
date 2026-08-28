@@ -1,37 +1,52 @@
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Helmet } from 'react-helmet-async'
+import { Link } from 'react-router'
 import { BRAND } from '@/const'
+import {
+  Sparkles,
+  ShieldCheck,
+  Building2,
+  Award,
+  Users,
+  Target,
+  Compass,
+  CheckCircle2,
+  ArrowRight,
+  TrendingUp,
+  Globe2,
+} from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const coreValues = [
-  { title: 'Focus', desc: 'We concentrate our resources and expertise to deliver exceptional results in every project.' },
-  { title: 'Diligence', desc: 'Every detail matters. We approach each task with careful attention and thoroughness.' },
-  { title: 'Professionalism', desc: 'Our team maintains the highest standards of ethics and competence in all dealings.' },
-  { title: 'Dynamism', desc: 'We adapt to changing market conditions and client needs with agility and innovation.' },
-  { title: 'Integrity', desc: 'Honesty and transparency form the foundation of every relationship we build.' },
-  { title: 'Relationships', desc: 'We prioritize long-term partnerships with clients, partners, and communities.' },
-  { title: 'Quality', desc: 'We never compromise on the quality of our construction, materials, or service.' },
+  { title: 'Focus', desc: 'We concentrate our resources and technical expertise to deliver exceptional architectural results in every project.' },
+  { title: 'Diligence', desc: 'Every detail matters. We approach each structural and real estate task with rigorous precision and thoroughness.' },
+  { title: 'Professionalism', desc: 'Our team maintains international engineering codes of ethics, statutory compliance, and transparent advisory.' },
+  { title: 'Dynamism', desc: 'We adapt to evolving modern architectural trends and client needs with speed, modern software, and agile execution.' },
+  { title: 'Integrity', desc: 'Absolute honesty and legal clarity form the unshakable foundation of all land acquisitions and construction contracts.' },
+  { title: 'Relationships', desc: 'We prioritize lifelong multi-generational partnerships with homeowners, institutional investors, and communities.' },
+  { title: 'Quality', desc: 'We never compromise on the quality of our concrete grades, structural steel, European fixtures, or exterior finishes.' },
 ]
 
 const stats = [
-  { value: '17+', label: 'Years of Excellence' },
-  { value: '500+', label: 'Projects Delivered' },
-  { value: '1000+', label: 'Satisfied Clients' },
-  { value: '4', label: 'States in Nigeria' },
+  { value: '17+', label: 'Years of Excellence', sub: 'Established 2007' },
+  { value: '500+', label: 'Projects Delivered', sub: 'Commercial & Residential' },
+  { value: '1,000+', label: 'Satisfied Clients', sub: 'Nigeria & Diaspora' },
+  { value: '4', label: 'Key Regional Hubs', sub: 'Enugu · Abuja · Lagos · Asaba' },
 ]
 
 export default function About() {
-  const sectionRef = useRef<HTMLElement>(null)
-
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>('.reveal-about').forEach((el) => {
         gsap.from(el, {
-          y: 50, opacity: 0, duration: 0.9, ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 80%', once: true },
+          y: 35,
+          opacity: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' },
         })
       })
     })
@@ -41,111 +56,206 @@ export default function About() {
   return (
     <>
       <Helmet>
-        <title>About Us | Mcdavidson Technologies</title>
-        <meta name="description" content="Learn about Mcdavidson Technologies — 17+ years of excellence in real estate, construction, and property development across Nigeria." />
+        <title>About Us | Mcdavidson Technologies Limited</title>
+        <meta
+          name="description"
+          content="Learn about Mcdavidson Technologies — 17+ years of engineering excellence, verified real estate, and property development across Nigeria."
+        />
         <meta property="og:title" content="About Us | Mcdavidson Technologies" />
         <meta property="og:description" content="17+ years of excellence in real estate, construction, and property development." />
         <meta property="og:type" content="website" />
       </Helmet>
-      {/* Page Hero */}
-      <section className="relative w-full min-h-[50vh] bg-[#06152D] flex items-center pt-[120px] pb-20 px-[clamp(20px,4vw,60px)]">
-        <div className="absolute inset-0 bg-[url(/images/hero-bg.jpg)] bg-cover bg-center opacity-20" />
-        <div className="max-w-[1400px] mx-auto relative z-10">
-          <p className="text-[11px] tracking-[0.24em] text-[#e67e22] uppercase mb-[18px]">About Us</p>
-          <h1 className="text-[clamp(36px,5vw,72px)] font-normal tracking-[-0.03em] leading-[1.05] text-white max-w-[800px]">
-            {BRAND.fullName}
+
+      {/* ─── Hero Header ─────────────────────────── */}
+      <section className="relative w-full min-h-[46vh] bg-obsidian flex items-center pt-[130px] px-4 sm:px-8 pb-[60px] overflow-hidden">
+        {/* Ambient atmospheric glow orbs matching Projects & Gallery */}
+        <div
+          aria-hidden
+          className="absolute -top-32 -right-32 w-[550px] h-[550px] rounded-full pointer-events-none"
+          style={{ background: "radial-gradient(circle, rgba(197,163,85,0.18) 0%, transparent 70%)" }}
+        />
+        <div
+          aria-hidden
+          className="absolute -bottom-32 -left-32 w-[550px] h-[550px] rounded-full pointer-events-none"
+          style={{ background: "radial-gradient(circle, rgba(37,99,235,0.12) 0%, transparent 70%)" }}
+        />
+
+        <div className="max-w-[1400px] mx-auto w-full relative z-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-[0.2em] border border-gold/40 text-gold bg-gold/10 mb-4">
+            <Sparkles className="w-3.5 h-3.5 text-gold" />
+            Our Corporate Legacy
+          </div>
+          <h1 className="text-[clamp(36px,5.5vw,76px)] font-bold tracking-[-0.04em] leading-[1.04] text-white max-w-3xl">
+            Pioneering Luxury & <span className="gold-text">Engineering Excellence</span>
           </h1>
+          <p className="text-sm sm:text-base leading-relaxed text-white/70 max-w-2xl mt-4">
+            Since {BRAND.founded}, {BRAND.fullName} has evolved into an indigenous multi-sector powerhouse delivering verified property developments, sustainable agriculture, and state-of-the-art civil infrastructure.
+          </p>
         </div>
       </section>
 
-      {/* Story */}
-      <section className="bg-white py-[100px] px-[clamp(20px,4vw,60px)]">
-        <div className="reveal-about max-w-[1400px] mx-auto grid grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] gap-[80px] items-center">
-          <div>
-            <h2 className="text-[clamp(28px,3.5vw,44px)] font-normal tracking-[-0.03em] leading-[1.15] text-[#06152D] mb-[28px]">
-              Our Story
+      {/* ─── Stats Bar ────────────────────────────── */}
+      <section className="bg-white border-b border-border/80 py-10 px-4 sm:px-8">
+        <div className="max-w-[1400px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
+          {stats.map((stat) => (
+            <div key={stat.label} className="text-center p-2 space-y-1">
+              <p className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-neutral-900 tracking-tight gold-text">
+                {stat.value}
+              </p>
+              <p className="text-xs sm:text-sm font-bold text-neutral-800 tracking-wide">
+                {stat.label}
+              </p>
+              <p className="text-[11px] text-neutral-400 font-medium">
+                {stat.sub}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ─── Story Section ────────────────────────── */}
+      <section className="bg-[hsl(40,20%,98%)] py-16 sm:py-24 px-4 sm:px-8">
+        <div className="reveal-about max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="space-y-6">
+            <div className="inline-flex items-center gap-2">
+              <span className="badge-gold">Our Foundation</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-neutral-900 tracking-tight leading-tight">
+              From Humble Beginnings to National Impact
             </h2>
-            <p className="text-base leading-[1.8] text-neutral-600 mb-5">
-              Founded in {BRAND.founded}, Mcdavidson Technologies Limited began with a simple vision: to transform the real estate landscape in Nigeria through integrity, innovation, and unwavering commitment to quality.
+            <p className="text-sm sm:text-base leading-relaxed text-neutral-600">
+              Founded in {BRAND.founded}, Mcdavidson Technologies Limited began with a clear purpose: to transform Nigeria's real estate and construction industry through uncompromising structural integrity, transparent documentation, and authentic customer care.
             </p>
-            <p className="text-base leading-[1.8] text-neutral-600 mb-5">
-              What started as a small construction firm in Enugu has grown into a multi-faceted industrial empire spanning real estate development, construction, manufacturing, agriculture, and logistics. Our journey has been guided by our founding principle — <em className="text-[#e67e22]">"We ain't smarter, It's all God's Grace."</em>
+            <p className="text-sm sm:text-base leading-relaxed text-neutral-600">
+              What began as a focused engineering firm in Enugu has expanded into a diversified industrial group encompassing civil engineering, residential estate development, chemical manufacturing, commercial agriculture, and corporate logistics.
             </p>
-            <p className="text-base leading-[1.8] text-neutral-600">
-              Today, we are proud to be one of the most trusted names in Nigerian real estate, with a portfolio that includes luxury residential estates, commercial complexes, and industrial facilities across Enugu, Delta, Abuja, and Lagos.
-            </p>
+            <div className="p-5 rounded-2xl bg-white border border-border shadow-xs border-l-4 border-l-gold space-y-2">
+              <p className="text-xs font-bold uppercase tracking-wider text-gold">Our Guiding Principle</p>
+              <blockquote className="text-base font-bold text-neutral-900 italic">
+                "{BRAND.tagline}"
+              </blockquote>
+            </div>
           </div>
-          <div>
-            <img src="/images/team.jpg" alt="Our Team" loading="lazy" className="w-full h-auto block" />
+
+          <div className="relative">
+            <div className="overflow-hidden rounded-3xl border border-border shadow-luxury">
+              <img
+                src="/images/team.jpg"
+                alt="Mcdavidson Leadership and Team"
+                loading="lazy"
+                className="w-full h-auto object-cover transition-transform duration-700 hover:scale-105"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Mission & Vision */}
-      <section className="bg-neutral-100 py-[100px] px-[clamp(20px,4vw,60px)]">
-        <div className="reveal-about max-w-[1400px] mx-auto grid grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] gap-10">
-          <div className="bg-[#06152D] p-12">
-            <p className="text-[11px] tracking-[0.24em] text-[#e67e22] uppercase mb-5">Our Mission</p>
-            <p className="text-[clamp(18px,2vw,24px)] font-normal leading-[1.6] text-white">
-              To be the largest industrial empire in Africa through constructive innovation, real estate development and technology — eradicating poverty through job creation, customer satisfaction, and human development.
+      {/* ─── Mission & Vision Glass Cards ─────────── */}
+      <section className="bg-white py-16 sm:py-24 px-4 sm:px-8 border-y border-border/80">
+        <div className="reveal-about max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Mission */}
+          <div className="rounded-3xl bg-obsidian p-8 sm:p-10 text-white relative overflow-hidden shadow-luxury space-y-4">
+            <div
+              aria-hidden
+              className="absolute -right-20 -bottom-20 w-64 h-64 rounded-full pointer-events-none"
+              style={{ background: "radial-gradient(circle, rgba(197,163,85,0.2) 0%, transparent 70%)" }}
+            />
+            <div className="w-12 h-12 rounded-2xl bg-gold/20 border border-gold/40 flex items-center justify-center">
+              <Target className="w-6 h-6 text-gold" />
+            </div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Corporate Mission</p>
+            <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">
+              Constructive Innovation & Wealth Creation
+            </h3>
+            <p className="text-sm sm:text-base leading-relaxed text-white/75">
+              To be the largest industrial empire in Africa through constructive innovation, real estate development, and technology — eradicating poverty through job creation, unmatched customer satisfaction, and human capital development.
             </p>
           </div>
-          <div className="bg-white p-12 border-2 border-[#e67e22]">
-            <p className="text-[11px] tracking-[0.24em] text-[#e67e22] uppercase mb-5">Our Vision</p>
-            <p className="text-[clamp(18px,2vw,24px)] font-normal leading-[1.6] text-[#06152D]">
-              To attain and remain the greatest single industrial empire on earth, eradicating poverty in Africa through constructive innovation, job creation, customer satisfaction, and human development.
+
+          {/* Vision */}
+          <div className="rounded-3xl cms-card p-8 sm:p-10 border border-border shadow-luxury space-y-4">
+            <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center">
+              <Compass className="w-6 h-6 text-primary" />
+            </div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Strategic Vision</p>
+            <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 tracking-tight leading-snug">
+              Africa's Benchmark for Real Estate & Industry
+            </h3>
+            <p className="text-sm sm:text-base leading-relaxed text-neutral-600">
+              To attain and remain the greatest single industrial empire on earth, transforming lives across Africa through world-class building technologies, verified property investments, and long-term socio-economic growth.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Core Values */}
-      <section className="bg-white py-[100px] px-[clamp(20px,4vw,60px)]">
-        <div className="max-w-[1400px] mx-auto">
-          <div className="reveal-about text-center mb-[60px]">
-            <p className="text-[11px] tracking-[0.24em] text-[#e67e22] uppercase mb-[18px]">What Drives Us</p>
-            <h2 className="text-[clamp(36px,5vw,64px)] font-normal tracking-[-0.03em] leading-none text-[#06152D]">
-              Core Values
+      {/* ─── Core Values ──────────────────────────── */}
+      <section className="bg-[hsl(40,20%,98%)] py-16 sm:py-24 px-4 sm:px-8">
+        <div className="max-w-[1400px] mx-auto space-y-12">
+          <div className="reveal-about text-center max-w-2xl mx-auto space-y-3">
+            <div className="inline-flex items-center gap-2">
+              <span className="badge-gold">Guiding Philosophy</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-neutral-900 tracking-tight">
+              Our 7 Pillars of Excellence
             </h2>
+            <p className="text-xs sm:text-sm text-neutral-500">
+              The fundamental standards that direct every blueprint, negotiation, and construction site.
+            </p>
           </div>
 
-          <div className="reveal-about grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-8">
-            {coreValues.map((value) => (
-              <div key={value.title} className="p-8 bg-neutral-100 border-t-[3px] border-t-[#e67e22]">
-                <h3 className="text-xl font-medium text-[#06152D] mb-3">{value.title}</h3>
-                <p className="text-[15px] text-neutral-600 leading-[1.65]">{value.desc}</p>
+          <div className="reveal-about grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {coreValues.map((value, i) => (
+              <div
+                key={value.title}
+                className="cms-card p-7 space-y-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-luxury flex flex-col justify-between"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold font-mono text-gold bg-gold/10 px-2.5 py-0.5 rounded-full">
+                      0{i + 1}
+                    </span>
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                  </div>
+                  <h3 className="text-lg font-bold text-neutral-900 tracking-tight">{value.title}</h3>
+                  <p className="text-xs sm:text-sm text-neutral-500 leading-relaxed">{value.desc}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="bg-[#06152D] py-20 px-[clamp(20px,4vw,60px)]">
-        <div className="reveal-about max-w-[1400px] mx-auto grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-10">
-          {stats.map((stat) => (
-            <div key={stat.label} className="text-center">
-              <p className="text-[clamp(32px,4vw,48px)] font-semibold text-[#e67e22] tracking-[-0.02em] leading-none">{stat.value}</p>
-              <p className="text-[13px] text-white/60 tracking-[0.1em] uppercase mt-2">{stat.label}</p>
+      {/* ─── Leadership Team ──────────────────────── */}
+      <section className="bg-white py-16 sm:py-24 px-4 sm:px-8 border-t border-border/80">
+        <div className="max-w-[1400px] mx-auto space-y-12">
+          <div className="reveal-about text-center max-w-2xl mx-auto space-y-3">
+            <div className="inline-flex items-center gap-2">
+              <span className="badge-gold">Executive Direction</span>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Team/Leadership */}
-      <section className="bg-white py-[100px] px-[clamp(20px,4vw,60px)]">
-        <div className="max-w-[1400px] mx-auto">
-          <div className="reveal-about text-center mb-[60px]">
-            <p className="text-[11px] tracking-[0.24em] text-[#e67e22] uppercase mb-[18px]">Our People</p>
-            <h2 className="text-[clamp(36px,5vw,64px)] font-normal tracking-[-0.03em] leading-none text-[#06152D]">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-neutral-900 tracking-tight">
               Leadership Team
             </h2>
+            <p className="text-xs sm:text-sm text-neutral-500">
+              Experienced industry visionaries guiding Mcdavidson's growth across Africa.
+            </p>
           </div>
 
-          <div className="reveal-about grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-10">
-            <TeamCard name="Engr. Makuachukwu Chidiebere" role="Founder & CEO" desc="With over 20 years of experience in construction and real estate, Engr. Makuachukwu leads the company's strategic vision." />
-            <TeamCard name="Dr. Makuachukwu Obiageli" role="Managing Director" desc="Oversees daily operations and ensures every project meets our existing standards of quality." />
-            <TeamCard name="Engr. Makuachukwu Praise" role="Head of Real Estate" desc="Leading our property sales and acquisitions with deep market expertise across Enugu, Abuja, Lagos and Asaba." />
+          <div className="reveal-about grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <TeamCard
+              name="Engr. Makuachukwu Chidiebere"
+              role="Founder & Chief Executive Officer"
+              desc="With over 20 years of structural engineering and project management experience, Engr. Makuachukwu spearheads the company's visionary developments and strategic investments."
+            />
+            <TeamCard
+              name="Dr. Makuachukwu Obiageli"
+              role="Managing Director"
+              desc="Directs corporate operations, international investor relations, quality assurance frameworks, and organizational governance."
+            />
+            <TeamCard
+              name="Engr. Makuachukwu Praise"
+              role="Head of Real Estate & Acquisitions"
+              desc="Leads property sales, diaspora portfolio management, and land verification networks across Enugu, Abuja, Lagos, and Delta states."
+            />
           </div>
         </div>
       </section>
@@ -154,14 +264,27 @@ export default function About() {
 }
 
 function TeamCard({ name, role, desc }: { name: string; role: string; desc: string }) {
+  const initials = name
+    .replace(/(Engr\.|Dr\.)/g, '')
+    .trim()
+    .split(' ')
+    .map((n) => n[0])
+    .slice(0, 2)
+    .join('')
+
   return (
-    <div className="text-center p-8">
-      <div className="w-[120px] h-[120px] rounded-full bg-[#06152D] mx-auto mb-6 flex items-center justify-center text-[40px] text-[#e67e22] font-semibold">
-        {name.split(' ').map(n => n[0]).join('')}
+    <div className="cms-card p-8 text-center space-y-4 hover:shadow-luxury transition-all duration-300 hover:-translate-y-1">
+      <div
+        className="w-20 h-20 rounded-full mx-auto flex items-center justify-center text-xl font-bold text-obsidian shadow-gold-glow"
+        style={{ background: 'linear-gradient(135deg, #C5A355 0%, #F0D080 100%)' }}
+      >
+        {initials}
       </div>
-      <h3 className="text-xl font-medium text-[#06152D] mb-1.5">{name}</h3>
-      <p className="text-[13px] text-[#e67e22] tracking-[0.1em] uppercase mb-3">{role}</p>
-      <p className="text-sm text-neutral-600 leading-[1.6]">{desc}</p>
+      <div className="space-y-1">
+        <h3 className="text-lg font-bold text-neutral-900 tracking-tight">{name}</h3>
+        <p className="text-xs font-semibold text-primary uppercase tracking-wider">{role}</p>
+      </div>
+      <p className="text-xs text-neutral-500 leading-relaxed">{desc}</p>
     </div>
   )
 }

@@ -1,8 +1,6 @@
 import * as jose from "jose";
 import { env } from "../lib/env";
 
-const JWT_ALG = "HS256";
-
 let jwks: ReturnType<typeof jose.createRemoteJWKSet> | null = null;
 
 function getJwks() {
@@ -20,8 +18,11 @@ export async function verifySupabaseToken(
   try {
     const { payload } = await jose.jwtVerify(token, getJwks(), {
       algorithms: ["ES256", "HS256"],
+      issuer: `${env.supabaseUrl}/auth/v1`,
+      audience: "authenticated",
     });
-    return { sub: payload.sub!, email: payload.email as string | undefined };
+    if (!payload.sub) return null;
+    return { sub: payload.sub, email: payload.email as string | undefined };
   } catch {
     return null;
   }

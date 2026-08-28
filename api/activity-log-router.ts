@@ -59,6 +59,9 @@ export const activityLogRouter = createRouter({
     )
     .mutation(async ({ input, ctx }) => {
       try {
+        if (!ctx.user) {
+          throw new Error("Authenticated user is required");
+        }
         const db = getDb();
         const result = await db.insert(activityLogs).values({
           userId: ctx.user.id,

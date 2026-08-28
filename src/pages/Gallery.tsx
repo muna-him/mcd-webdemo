@@ -5,19 +5,31 @@ import { Helmet } from "react-helmet-async";
 import { trpc } from "@/providers/trpc";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Images,
+  Sparkles,
+  Maximize2,
+  Layers,
+  ArrowRight,
+  Eye,
+} from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
 function Lightbox({
   images,
   currentIndex,
+  albumTitle,
   onClose,
   onPrev,
   onNext,
 }: {
   images: string[];
   currentIndex: number;
+  albumTitle?: string;
   onClose: () => void;
   onPrev: () => void;
   onNext: () => void;
@@ -44,49 +56,84 @@ function Lightbox({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-between bg-black/95 backdrop-blur-2xl p-4 sm:p-8 animate-in fade-in duration-300"
       onClick={onClose}
     >
-      <button
-        onClick={onClose}
-        className="absolute top-4 right-4 z-[110] text-white/80 hover:text-white transition-colors cursor-pointer"
-        aria-label="Close lightbox"
-      >
-        <X className="size-8" />
-      </button>
-
-      {images.length > 1 && (
-        <>
-          <button
-            onClick={(e) => { e.stopPropagation(); onPrev(); }}
-            className="absolute left-4 z-[110] text-white/80 hover:text-white transition-colors cursor-pointer"
-            aria-label="Previous image"
-          >
-            <ChevronLeft className="size-10" />
-          </button>
-          <button
-            onClick={(e) => { e.stopPropagation(); onNext(); }}
-            className="absolute right-4 z-[110] text-white/80 hover:text-white transition-colors cursor-pointer"
-            aria-label="Next image"
-          >
-            <ChevronRight className="size-10" />
-          </button>
-        </>
-      )}
-
+      {/* Lightbox Header Bar */}
       <div
-        className="relative max-w-[90vw] max-h-[85vh]"
+        className="w-full max-w-6xl flex items-center justify-between z-[110] pt-2 sm:pt-4"
         onClick={(e) => e.stopPropagation()}
       >
-        <img
-          src={images[currentIndex]}
-          alt={`Gallery image ${currentIndex + 1}`}
-          className="max-w-full max-h-[85vh] object-contain"
-        />
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 rounded-lg bg-gold/15 border border-gold/30 flex items-center justify-center">
+            <Sparkles className="w-4 h-4 text-gold" />
+          </div>
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-gold">Mcdavidson Showcase</p>
+            {albumTitle && <p className="text-sm font-semibold text-white truncate max-w-md">{albumTitle}</p>}
+          </div>
+        </div>
+
+        <button
+          onClick={onClose}
+          className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-transform hover:scale-105 cursor-pointer"
+          aria-label="Close viewer"
+        >
+          <X className="size-5" />
+        </button>
+      </div>
+
+      {/* Main image container */}
+      <div
+        className="relative max-w-6xl max-h-[75vh] flex items-center justify-center my-auto w-full"
+        onClick={(e) => e.stopPropagation()}
+      >
         {images.length > 1 && (
-          <p className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/70 text-sm">
-            {currentIndex + 1} / {images.length}
-          </p>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onPrev();
+            }}
+            className="absolute left-2 sm:left-4 z-[110] w-12 h-12 rounded-full bg-black/50 hover:bg-gold hover:text-obsidian text-white border border-white/20 flex items-center justify-center transition-all duration-200 cursor-pointer shadow-luxury"
+            aria-label="Previous photo"
+          >
+            <ChevronLeft className="size-6" />
+          </button>
+        )}
+
+        <div className="overflow-hidden rounded-3xl border border-white/15 shadow-2xl bg-black/40">
+          <img
+            src={images[currentIndex]}
+            alt={`Gallery view ${currentIndex + 1}`}
+            className="max-w-full max-h-[75vh] object-contain rounded-2xl animate-in zoom-in-95 duration-300"
+          />
+        </div>
+
+        {images.length > 1 && (
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onNext();
+            }}
+            className="absolute right-2 sm:right-4 z-[110] w-12 h-12 rounded-full bg-black/50 hover:bg-gold hover:text-obsidian text-white border border-white/20 flex items-center justify-center transition-all duration-200 cursor-pointer shadow-luxury"
+            aria-label="Next photo"
+          >
+            <ChevronRight className="size-6" />
+          </button>
+        )}
+      </div>
+
+      {/* Lightbox Footer Bar */}
+      <div
+        className="w-full max-w-6xl flex items-center justify-center pb-2 sm:pb-4"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {images.length > 1 && (
+          <div className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-white/80 text-xs font-semibold tracking-wider">
+            <span>{currentIndex + 1}</span>
+            <span className="text-white/30">/</span>
+            <span>{images.length} Photos</span>
+          </div>
         )}
       </div>
     </div>
@@ -97,6 +144,7 @@ export default function Gallery() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [lightboxImages, setLightboxImages] = useState<string[]>([]);
+  const [activeAlbumTitle, setActiveAlbumTitle] = useState<string>("");
 
   const { data, isLoading, isError } = trpc.gallery.list.useQuery({
     status: "published",
@@ -105,7 +153,7 @@ export default function Gallery() {
 
   const categories = [
     "All",
-    ...new Set(albums.map((a) => a.category).filter(Boolean) as string[]),
+    ...Array.from(new Set(albums.map((a) => a.category).filter(Boolean) as string[])),
   ];
 
   const filteredAlbums =
@@ -113,14 +161,16 @@ export default function Gallery() {
       ? albums
       : albums.filter((a) => a.category === selectedCategory);
 
-  const openLightbox = (images: string[], index: number) => {
+  const openLightbox = (images: string[], index: number, title?: string) => {
     setLightboxImages(images);
     setLightboxIndex(index);
+    setActiveAlbumTitle(title || "");
   };
 
   const closeLightbox = () => {
     setLightboxIndex(null);
     setLightboxImages([]);
+    setActiveAlbumTitle("");
   };
 
   const prevImage = () => {
@@ -142,32 +192,28 @@ export default function Gallery() {
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>(".reveal-gallery").forEach((el) => {
         gsap.from(el, {
-          y: 50,
+          y: 40,
           opacity: 0,
-          duration: 0.9,
+          duration: 0.8,
           ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 80%", once: true },
+          scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play none none reverse" },
         });
       });
     });
     return () => ctx.revert();
-  }, [isLoading]);
+  }, [isLoading, selectedCategory]);
 
   if (isError) {
     return (
-      <div className="min-h-[40vh] flex items-center justify-center">
-        <div className="text-center">
-          <p className="text-lg font-medium text-gray-900 mb-2">
-            Unable to load content
-          </p>
-          <p className="text-gray-600 mb-4">
-            Please check your connection and try again.
-          </p>
+      <div className="min-h-[50vh] flex items-center justify-center bg-[hsl(40,20%,98%)] p-6">
+        <div className="text-center bg-white p-8 rounded-3xl border border-border shadow-luxury max-w-md">
+          <p className="text-lg font-bold text-neutral-900 mb-2">Unable to load gallery</p>
+          <p className="text-xs text-neutral-500 mb-5">Please check your connection and try again.</p>
           <button
             onClick={() => window.location.reload()}
-            className="text-primary underline hover:no-underline"
+            className="px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-obsidian bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow"
           >
-            Retry
+            Retry Connection
           </button>
         </div>
       </div>
@@ -177,10 +223,10 @@ export default function Gallery() {
   return (
     <>
       <Helmet>
-        <title>Gallery | Mcdavidson Technologies</title>
+        <title>Visual Gallery & Architectural Portfolio | Mcdavidson Technologies</title>
         <meta
           name="description"
-          content="Browse our gallery of projects, events, and milestones from Mcdavidson Technologies."
+          content="Explore high-definition architectural photography, completed luxury estates, construction phases, and structural milestones."
         />
         <meta
           property="og:title"
@@ -189,26 +235,40 @@ export default function Gallery() {
         <meta property="og:type" content="website" />
       </Helmet>
 
-      <section className="relative w-full min-h-[40vh] bg-[#06152D] flex items-center pt-[120px] px-[clamp(20px,4vw,60px)] pb-[60px]">
-        <div className="max-w-[1400px] mx-auto">
-          <p className="text-[11px] tracking-[0.24em] text-[#e67e22] uppercase mb-[18px]">
-            Portfolio
-          </p>
-          <h1 className="text-[clamp(36px,5vw,72px)] font-normal tracking-[-0.03em] leading-[1.05] text-white">
-            Our Gallery
+      {/* ─── Hero Header ─────────────────────────── */}
+      <section className="relative w-full min-h-[46vh] bg-obsidian flex items-center pt-[130px] px-4 sm:px-8 pb-[60px] overflow-hidden">
+        {/* Ambient atmospheric glow orbs */}
+        <div
+          aria-hidden
+          className="absolute -top-32 -right-32 w-[550px] h-[550px] rounded-full pointer-events-none"
+          style={{ background: "radial-gradient(circle, rgba(197,163,85,0.18) 0%, transparent 70%)" }}
+        />
+        <div
+          aria-hidden
+          className="absolute -bottom-32 -left-32 w-[550px] h-[550px] rounded-full pointer-events-none"
+          style={{ background: "radial-gradient(circle, rgba(37,99,235,0.12) 0%, transparent 70%)" }}
+        />
+
+        <div className="max-w-[1400px] mx-auto w-full relative z-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-[0.2em] border border-gold/40 text-gold bg-gold/10 mb-4">
+            <Sparkles className="w-3.5 h-3.5 text-gold" />
+            Visual Portfolio
+          </div>
+          <h1 className="text-[clamp(36px,5.5vw,76px)] font-bold tracking-[-0.04em] leading-[1.04] text-white max-w-3xl">
+            Architectural Mastery in <span className="gold-text">Pictures</span>
           </h1>
-          <p className="text-base leading-7 text-white/75 max-w-[600px] mt-4">
-            Explore our collection of projects, events, and moments that define
-            our journey.
+          <p className="text-sm sm:text-base leading-relaxed text-white/70 max-w-2xl mt-4">
+            Browse our curated collection of verified estate developments, structural engineering milestones, and interior finishing masterworks across Nigeria.
           </p>
         </div>
       </section>
 
-      <section className="bg-white px-[clamp(20px,4vw,60px)] pt-10 pb-5 border-b border-neutral-200">
-        <div className="max-w-[1400px] mx-auto flex flex-wrap gap-3">
+      {/* ─── Category Filter Pills ───────────────── */}
+      <section className="bg-white/95 backdrop-blur-md sticky top-16 z-30 px-4 sm:px-8 py-4 border-b border-border/80 shadow-xs">
+        <div className="max-w-[1400px] mx-auto flex items-center gap-2 overflow-x-auto scrollbar-none py-1">
           {isLoading ? (
             Array.from({ length: 4 }).map((_, i) => (
-              <Skeleton key={i} className="shrink-0 w-[100px] h-9" />
+              <Skeleton key={i} className="shrink-0 w-28 h-9 rounded-full" />
             ))
           ) : (
             categories.map((cat) => (
@@ -218,10 +278,10 @@ export default function Gallery() {
                 aria-label={`Filter by ${cat}`}
                 aria-pressed={selectedCategory === cat}
                 className={cn(
-                  "px-5 py-2 text-[13px] tracking-[0.08em] uppercase cursor-pointer font-[inherit] transition-all duration-[0.25s]",
+                  "px-5 py-2 text-xs font-bold tracking-wider uppercase rounded-full cursor-pointer transition-all duration-300 shrink-0",
                   selectedCategory === cat
-                    ? "border border-[#e67e22] bg-[#e67e22] text-white"
-                    : "border border-neutral-200 bg-transparent text-[#06152D]"
+                    ? "bg-obsidian text-white shadow-md border border-obsidian"
+                    : "bg-neutral-100 hover:bg-neutral-200/80 text-neutral-600 border border-transparent"
                 )}
               >
                 {cat}
@@ -231,26 +291,29 @@ export default function Gallery() {
         </div>
       </section>
 
-      <section className="bg-neutral-100 px-[clamp(20px,4vw,60px)] py-16">
-        <div className="max-w-[1400px] mx-auto space-y-12">
+      {/* ─── Gallery Showcase Grid ───────────────── */}
+      <section className="bg-[hsl(40,20%,98%)] px-4 sm:px-8 py-14 sm:py-20 min-h-[60vh]">
+        <div className="max-w-[1400px] mx-auto space-y-16">
           {isLoading ? (
             Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className="space-y-4">
-                <Skeleton className="h-6 w-48" />
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+              <div key={i} className="space-y-4 cms-card p-6">
+                <Skeleton className="h-7 w-64 rounded-lg" />
+                <Skeleton className="h-4 w-96 rounded" />
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 pt-2">
                   {Array.from({ length: 4 }).map((_, j) => (
-                    <Skeleton key={j} className="aspect-[4/3] w-full" />
+                    <Skeleton key={j} className="aspect-[4/3] w-full rounded-2xl" />
                   ))}
                 </div>
               </div>
             ))
           ) : filteredAlbums.length === 0 ? (
-            <div className="text-center py-20 px-5">
-              <p className="text-xl text-[#06152D] mb-3">
-                No gallery albums found
-              </p>
-              <p className="text-sm text-neutral-500">
-                Check back later for new content.
+            <div className="text-center py-24 px-6 cms-card max-w-lg mx-auto">
+              <div className="w-16 h-16 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center mx-auto mb-4">
+                <Images className="w-8 h-8 text-gold" />
+              </div>
+              <h2 className="text-xl font-bold text-neutral-900 mb-1.5">No photo albums listed</h2>
+              <p className="text-xs text-neutral-500">
+                Check back soon or explore our project listings for active developments.
               </p>
             </div>
           ) : (
@@ -260,36 +323,67 @@ export default function Gallery() {
                 images.length > 0
                   ? images
                   : album.coverImage
-                    ? [album.coverImage]
-                    : [];
+                  ? [album.coverImage]
+                  : [];
 
               return (
-                <div key={album.id} className="reveal-gallery">
-                  <div className="mb-4">
-                    <h2 className="text-xl font-medium text-[#06152D]">
-                      {album.title}
-                    </h2>
-                    {album.description && (
-                      <p className="text-sm text-neutral-500 mt-1">
-                        {album.description}
-                      </p>
-                    )}
+                <div
+                  key={album.id}
+                  className="reveal-gallery cms-card p-6 sm:p-8 space-y-6 transition-all duration-300 hover:shadow-luxury"
+                >
+                  {/* Album Header */}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border/60">
+                    <div>
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="badge-gold text-[10px]">
+                          {album.category || "Portfolio"}
+                        </span>
+                        <span className="text-xs text-neutral-400 font-medium">
+                          {displayImages.length} photo{displayImages.length === 1 ? "" : "s"}
+                        </span>
+                      </div>
+                      <h2 className="text-xl sm:text-2xl font-bold text-neutral-900 tracking-tight">
+                        {album.title}
+                      </h2>
+                      {album.description && (
+                        <p className="text-xs sm:text-sm text-neutral-500 mt-1 max-w-2xl leading-relaxed">
+                          {album.description}
+                        </p>
+                      )}
+                    </div>
+
+                    <button
+                      onClick={() => openLightbox(displayImages, 0, album.title)}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-primary/80 transition-colors uppercase tracking-wider"
+                    >
+                      <span>View Fullscreen</span>
+                      <Maximize2 className="w-3.5 h-3.5" />
+                    </button>
                   </div>
 
-                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                  {/* Album Photos Grid */}
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4">
                     {displayImages.map((url, index) => (
                       <button
                         key={`${album.id}-${index}`}
-                        onClick={() => openLightbox(displayImages, index)}
-                        className="group relative aspect-[4/3] overflow-hidden bg-neutral-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e67e22]"
+                        onClick={() => openLightbox(displayImages, index, album.title)}
+                        className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-neutral-200 border border-border/80 cursor-pointer shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                       >
                         <img
                           src={url}
-                          alt={`${album.title} - ${index + 1}`}
+                          alt={`${album.title} - photo ${index + 1}`}
                           loading="lazy"
-                          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                         />
-                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
+                        {/* Gradient overlay and zoom icon on hover */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                          <span className="text-xs font-semibold text-white/90 truncate">
+                            Photo {index + 1} of {displayImages.length}
+                          </span>
+                          <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white shrink-0">
+                            <Eye className="w-4 h-4" />
+                          </div>
+                        </div>
                       </button>
                     ))}
                   </div>
@@ -300,10 +394,12 @@ export default function Gallery() {
         </div>
       </section>
 
+      {/* ─── Lightbox Modal ──────────────────────── */}
       {lightboxIndex !== null && (
         <Lightbox
           images={lightboxImages}
           currentIndex={lightboxIndex}
+          albumTitle={activeAlbumTitle}
           onClose={closeLightbox}
           onPrev={prevImage}
           onNext={nextImage}

@@ -6,11 +6,22 @@ import { Helmet } from 'react-helmet-async'
 import { trpc } from '@/providers/trpc'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
+import {
+  Building2,
+  Sparkles,
+  Search,
+  MapPin,
+  Bed,
+  Maximize,
+  RotateCcw,
+  ArrowUpRight,
+  Filter,
+} from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const priceRanges = [
-  { label: 'All Prices', min: 0, max: Infinity },
+  { label: 'All Price Ranges', min: 0, max: Infinity },
   { label: 'Under ₦50M', min: 0, max: 50000000 },
   { label: '₦50M - ₦100M', min: 50000000, max: 100000000 },
   { label: '₦100M - ₦200M', min: 100000000, max: 200000000 },
@@ -29,8 +40,8 @@ const formatPrice = (price: string | number) => {
 }
 
 const formatSize = (p: { landSize: number | null; propertySize: number | null }) => {
-  if (p.landSize) return `${p.landSize.toLocaleString()}m²`
-  if (p.propertySize) return `${p.propertySize.toLocaleString()}m²`
+  if (p.landSize) return `${p.landSize.toLocaleString()} m²`
+  if (p.propertySize) return `${p.propertySize.toLocaleString()} m²`
   return ''
 }
 
@@ -41,7 +52,8 @@ export default function Projects() {
   const [searchQuery, setSearchQuery] = useState('')
 
   const { data, isLoading, isError } = trpc.property.list.useQuery()
-  const allProperties = data?.items ?? []
+  const properties = data?.items
+  const allProperties = useMemo(() => properties ?? [], [properties])
 
   const propertyTypes = useMemo(() =>
     ['All', ...new Set(allProperties.map(p => p.propertyType))],
@@ -62,7 +74,13 @@ export default function Projects() {
       if (range && price < range.min) return false
       if (range && price > range.max) return false
     }
-    if (searchQuery && !p.title.toLowerCase().includes(searchQuery.toLowerCase()) && !p.city.toLowerCase().includes(searchQuery.toLowerCase()) && !p.fullAddress.toLowerCase().includes(searchQuery.toLowerCase())) return false
+    if (
+      searchQuery &&
+      !p.title.toLowerCase().includes(searchQuery.toLowerCase()) &&
+      !p.city.toLowerCase().includes(searchQuery.toLowerCase()) &&
+      !p.fullAddress.toLowerCase().includes(searchQuery.toLowerCase())
+    )
+      return false
     return true
   })
 
@@ -71,8 +89,11 @@ export default function Projects() {
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>('.reveal-project').forEach((el) => {
         gsap.from(el, {
-          y: 50, opacity: 0, duration: 0.9, ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 80%', once: true },
+          y: 35,
+          opacity: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' },
         })
       })
     })
@@ -81,12 +102,15 @@ export default function Projects() {
 
   if (isError) {
     return (
-      <div className="min-h-[40vh] flex items-center justify-center">
-        <div className="text-center">
-          <p className="text-lg font-medium text-gray-900 mb-2">Unable to load content</p>
-          <p className="text-gray-600 mb-4">Please check your connection and try again.</p>
-          <button onClick={() => window.location.reload()} className="text-primary underline hover:no-underline">
-            Retry
+      <div className="min-h-[50vh] flex items-center justify-center bg-[hsl(40,20%,98%)] p-6">
+        <div className="text-center bg-white p-8 rounded-3xl border border-border shadow-luxury max-w-md">
+          <p className="text-lg font-bold text-neutral-900 mb-2">Unable to load properties</p>
+          <p className="text-xs text-neutral-500 mb-5">Please check your connection and try again.</p>
+          <button
+            onClick={() => window.location.reload()}
+            className="px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-obsidian bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow"
+          >
+            Retry Connection
           </button>
         </div>
       </div>
@@ -96,46 +120,71 @@ export default function Projects() {
   return (
     <>
       <Helmet>
-        <title>Properties | Mcdavidson Technologies</title>
-        <meta name="description" content="Browse our curated selection of verified premium properties in Enugu and beyond. Apartments, duplexes, land, and commercial spaces." />
-        <meta property="og:title" content="Properties | Mcdavidson Technologies" />
+        <title>Curated Properties & Estates | Mcdavidson Technologies</title>
+        <meta
+          name="description"
+          content="Browse verified luxury duplexes, contemporary apartments, prime residential land, and commercial developments across Nigeria."
+        />
+        <meta property="og:title" content="Curated Properties | Mcdavidson Technologies" />
         <meta property="og:type" content="website" />
       </Helmet>
-      {/* Page Hero */}
-      <section className="relative w-full min-h-[40vh] bg-[#06152D] flex items-center pt-[120px] pb-16 px-[clamp(20px,4vw,60px)]">
-        <div className="absolute inset-0 bg-[url(/images/hero-bg.jpg)] bg-cover bg-center opacity-20" />
-        <div className="max-w-[1400px] mx-auto relative z-10">
-          <p className="text-[11px] tracking-[0.24em] text-[#e67e22] uppercase mb-[18px]">Portfolio</p>
-          <h1 className="text-[clamp(36px,5vw,72px)] font-normal tracking-[-0.03em] leading-[1.05] text-white">
-            Our Properties
+
+      {/* ─── Hero Header ─────────────────────────── */}
+      <section className="relative w-full min-h-[46vh] bg-obsidian flex items-center pt-[130px] px-4 sm:px-8 pb-[60px] overflow-hidden">
+        {/* Ambient atmospheric glow orbs matching Gallery */}
+        <div
+          aria-hidden
+          className="absolute -top-32 -right-32 w-[550px] h-[550px] rounded-full pointer-events-none"
+          style={{ background: "radial-gradient(circle, rgba(197,163,85,0.18) 0%, transparent 70%)" }}
+        />
+        <div
+          aria-hidden
+          className="absolute -bottom-32 -left-32 w-[550px] h-[550px] rounded-full pointer-events-none"
+          style={{ background: "radial-gradient(circle, rgba(37,99,235,0.12) 0%, transparent 70%)" }}
+        />
+
+        <div className="max-w-[1400px] mx-auto w-full relative z-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-[0.2em] border border-gold/40 text-gold bg-gold/10 mb-4">
+            <Sparkles className="w-3.5 h-3.5 text-gold" />
+            Verified Portfolio
+          </div>
+          <h1 className="text-[clamp(36px,5.5vw,76px)] font-bold tracking-[-0.04em] leading-[1.04] text-white max-w-3xl">
+            Luxury Real Estate & <span className="gold-text">Developments</span>
           </h1>
-          <p className="text-base leading-[1.7] text-white/75 max-w-[600px] mt-4">
-            Browse our curated selection of premium properties in Enugu and beyond. All listings are verified and ready for viewing.
+          <p className="text-sm sm:text-base leading-relaxed text-white/70 max-w-2xl mt-4">
+            Discover premium residential duplexes, prime serviced land, and modern architectural masterpieces with clear title documents across Nigeria.
           </p>
         </div>
       </section>
 
-      {/* Filters */}
-      <section className="bg-white py-8 px-[clamp(20px,4vw,60px)] border-b border-neutral-200 sticky top-[64px] z-50">
-        <div className="max-w-[1400px] mx-auto flex gap-4 flex-wrap items-center">
-          {/* Search */}
-          <input
-            type="text"
-            placeholder="Search properties..."
-            aria-label="Search properties"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="py-2.5 px-4 text-sm border border-neutral-200 outline-none min-w-[200px] flex-[1_1_200px] font-[inherit]"
-          />
+      {/* ─── Filter & Search Toolbar ──────────────── */}
+      <section className="bg-white/95 backdrop-blur-md sticky top-16 z-30 px-4 sm:px-8 py-4 border-b border-border/80 shadow-xs">
+        <div className="max-w-[1400px] mx-auto flex gap-3 flex-wrap items-center">
+          {/* Search Box */}
+          <div className="relative flex-1 min-w-[220px]">
+            <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              placeholder="Search by estate, title, or address..."
+              aria-label="Search properties"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none focus:border-gold focus:bg-white transition-all"
+            />
+          </div>
 
           {/* Type Filter */}
           <select
             value={selectedType}
             onChange={(e) => setSelectedType(e.target.value)}
             aria-label="Filter by property type"
-            className="py-2.5 px-4 text-sm border border-neutral-200 outline-none font-[inherit]"
+            className="py-2.5 px-3.5 text-xs sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none font-medium text-neutral-800 focus:border-gold focus:bg-white transition-all cursor-pointer"
           >
-            {propertyTypes.map((t) => <option key={t} value={t}>{t === 'All' ? 'All' : formatPropertyType(t)}</option>)}
+            {propertyTypes.map((t) => (
+              <option key={t} value={t}>
+                {t === 'All' ? 'All Types' : formatPropertyType(t)}
+              </option>
+            ))}
           </select>
 
           {/* Location Filter */}
@@ -143,9 +192,13 @@ export default function Projects() {
             value={selectedLocation}
             onChange={(e) => setSelectedLocation(e.target.value)}
             aria-label="Filter by location"
-            className="py-2.5 px-4 text-sm border border-neutral-200 outline-none font-[inherit]"
+            className="py-2.5 px-3.5 text-xs sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none font-medium text-neutral-800 focus:border-gold focus:bg-white transition-all cursor-pointer"
           >
-            {locations.map((l) => <option key={l} value={l}>{l}</option>)}
+            {locations.map((l) => (
+              <option key={l} value={l}>
+                {l}
+              </option>
+            ))}
           </select>
 
           {/* Price Filter */}
@@ -153,52 +206,85 @@ export default function Projects() {
             value={selectedPrice}
             onChange={(e) => setSelectedPrice(Number(e.target.value))}
             aria-label="Filter by price range"
-            className="py-2.5 px-4 text-sm border border-neutral-200 outline-none font-[inherit]"
+            className="py-2.5 px-3.5 text-xs sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none font-medium text-neutral-800 focus:border-gold focus:bg-white transition-all cursor-pointer"
           >
-            {priceRanges.map((r, i) => <option key={i} value={i}>{r.label}</option>)}
+            {priceRanges.map((r, i) => (
+              <option key={i} value={i}>
+                {r.label}
+              </option>
+            ))}
           </select>
 
-          {/* Reset */}
+          {/* Reset Action */}
           <button
-            onClick={() => { setSelectedType('All'); setSelectedLocation('All Locations'); setSelectedPrice(0); setSearchQuery('') }}
+            onClick={() => {
+              setSelectedType('All')
+              setSelectedLocation('All Locations')
+              setSelectedPrice(0)
+              setSearchQuery('')
+            }}
             aria-label="Reset all filters"
-            className="py-2.5 px-5 text-[13px] border border-[#06152D] bg-transparent cursor-pointer font-[inherit] tracking-[0.06em] uppercase text-[#06152D]"
+            className="inline-flex items-center gap-1.5 py-2.5 px-4 text-xs font-bold uppercase tracking-wider text-neutral-600 hover:text-neutral-900 bg-neutral-100 hover:bg-neutral-200 rounded-xl transition-colors cursor-pointer shrink-0"
           >
-            Reset
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Reset</span>
           </button>
         </div>
       </section>
 
-      {/* Properties Grid */}
-      <section className="bg-neutral-100 py-[60px] px-[clamp(20px,4vw,60px)]">
-        <div className="max-w-[1560px] mx-auto">
-          <p className="text-sm text-neutral-500 mb-8">
-            {isLoading ? 'Loading properties...' : `Showing ${filteredProperties.length} properties`}
-          </p>
+      {/* ─── Properties Grid ─────────────────────── */}
+      <section className="bg-[hsl(40,20%,98%)] px-4 sm:px-8 py-12 sm:py-16 min-h-[60vh]">
+        <div className="max-w-[1400px] mx-auto space-y-8">
+          <div className="flex items-center justify-between">
+            <p className="text-xs sm:text-sm font-semibold text-neutral-500">
+              {isLoading ? 'Scanning portfolio...' : `Showing ${filteredProperties.length} verified listings`}
+            </p>
+            {selectedType !== 'All' && (
+              <span className="badge-gold text-xs">
+                Filter: {formatPropertyType(selectedType)}
+              </span>
+            )}
+          </div>
 
           {isLoading ? (
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,360px),1fr))] gap-6">
-              {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="bg-white overflow-hidden">
-                  <Skeleton className="w-full h-[240px]" />
-                  <div className="p-6">
-                    <Skeleton className="w-[90%] h-[18px] mb-2" />
-                    <Skeleton className="w-[60%] h-[14px] mb-4" />
-                    <div className="flex justify-between border-t border-neutral-200 pt-4">
-                      <Skeleton className="w-[100px] h-[22px]" />
-                      <Skeleton className="w-[80px] h-[16px]" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <div key={i} className="cms-card overflow-hidden p-3 space-y-3">
+                  <Skeleton className="w-full aspect-[4/3] rounded-2xl" />
+                  <div className="p-2 space-y-2">
+                    <Skeleton className="w-3/4 h-5 rounded-md" />
+                    <Skeleton className="w-1/2 h-3.5 rounded" />
+                    <div className="flex justify-between pt-2 border-t border-border">
+                      <Skeleton className="w-24 h-5 rounded-md" />
+                      <Skeleton className="w-16 h-4 rounded" />
                     </div>
                   </div>
                 </div>
               ))}
             </div>
           ) : filteredProperties.length === 0 ? (
-            <div className="text-center py-[80px] px-5">
-              <p className="text-xl text-[#06152D] mb-3">No properties found</p>
-              <p className="text-sm text-neutral-500">Try adjusting your filters or search query.</p>
+            <div className="text-center py-24 px-6 cms-card max-w-lg mx-auto">
+              <div className="w-16 h-16 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center mx-auto mb-4">
+                <Building2 className="w-8 h-8 text-gold" />
+              </div>
+              <h2 className="text-xl font-bold text-neutral-900 mb-1.5">No properties match your filter</h2>
+              <p className="text-xs text-neutral-500 mb-6">
+                Try loosening your search terms or clearing price and type restrictions.
+              </p>
+              <button
+                onClick={() => {
+                  setSelectedType('All')
+                  setSelectedLocation('All Locations')
+                  setSelectedPrice(0)
+                  setSearchQuery('')
+                }}
+                className="px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-obsidian bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow"
+              >
+                Clear All Filters
+              </button>
             </div>
           ) : (
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,360px),1fr))] gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
               {filteredProperties.map((property) => (
                 <PropertyCard key={property.id} property={property} />
               ))}
@@ -210,45 +296,100 @@ export default function Projects() {
   )
 }
 
-function PropertyCard({ property }: { property: { id: number; title: string; slug: string; propertyType: string; listingStatus: string; mainImage: string; price: string; bedrooms: number | null; propertySize: number | null; landSize: number | null; city: string; state: string } }) {
-  const [hovered, setHovered] = useState(false)
-
+function PropertyCard({
+  property,
+}: {
+  property: {
+    id: number
+    title: string
+    slug: string
+    propertyType: string
+    listingStatus: string
+    mainImage: string
+    price: string
+    bedrooms: number | null
+    propertySize: number | null
+    landSize: number | null
+    city: string
+    state: string
+  }
+}) {
   return (
     <Link
       to={`/projects/${property.slug}`}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className="reveal-project no-underline block"
+      className="reveal-project group no-underline block"
     >
-      <div className={cn(
-        "bg-white overflow-hidden transition-shadow duration-300",
-        hovered ? "shadow-[0_12px_40px_rgba(0,0,0,0.12)]" : "shadow-[0_2px_8px_rgba(0,0,0,0.06)]"
-      )}>
-        <div className="relative pb-[65%] overflow-hidden">
+      <div className="cms-card overflow-hidden transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-luxury border border-border flex flex-col h-full">
+        {/* Cover Image Container */}
+        <div className="relative aspect-[4/3] overflow-hidden bg-neutral-200">
           <img
             src={property.mainImage}
             alt={property.title}
             loading="lazy"
-            className={cn(
-              "absolute inset-0 w-full h-full object-cover transition-transform duration-500",
-              hovered ? "scale-[1.05]" : "scale-100"
-            )}
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
           />
-          <div className="absolute top-4 left-4 bg-[#e67e22] text-white py-1.5 px-3.5 text-[11px] tracking-[0.1em] uppercase font-medium">
-            {formatStatus(property.listingStatus)}
+          {/* Status Badges */}
+          <div className="absolute top-3 left-3 z-10">
+            <span
+              className={
+                property.listingStatus === 'for_sale'
+                  ? 'px-3.5 py-2 rounded-full text-[11px] font-bold tracking-wider uppercase bg-gradient-to-r from-emerald-500 to-green-600 text-white shadow-lg'
+                  : property.listingStatus === 'sold'
+                  ? 'badge-obsidian shadow-xs'
+                  : 'badge-gold shadow-xs'
+              }
+            >
+              {formatStatus(property.listingStatus)}
+            </span>
           </div>
-          <div className="absolute top-4 right-4 bg-[rgba(10,22,40,0.85)] text-white py-1.5 px-3.5 text-[11px] tracking-[0.1em] uppercase">
-            {formatPropertyType(property.propertyType)}
+
+          <div className="absolute top-3 right-3 z-10">
+            <span className="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-black/60 backdrop-blur-md text-white border border-white/15">
+              {formatPropertyType(property.propertyType)}
+            </span>
+          </div>
+
+          {/* Gradient Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-end p-3.5">
+            <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
+              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </div>
           </div>
         </div>
-        <div className="p-6">
-          <h3 className="text-lg font-medium text-[#06152D] mb-2 tracking-[-0.01em]">{property.title}</h3>
-          <p className="text-[13px] text-neutral-500 mb-4">{property.city}, {property.state}</p>
-          <div className="flex justify-between items-center border-t border-neutral-200 pt-4">
-            <p className="text-xl font-semibold text-[#06152D]">{formatPrice(property.price)}</p>
-            <div className="flex gap-4 text-[13px] text-neutral-500">
-              {(property.bedrooms ?? 0) > 0 && <span>{property.bedrooms} Beds</span>}
-              {formatSize(property) && <span>{formatSize(property)}</span>}
+
+        {/* Content Body */}
+        <div className="p-5 flex flex-col flex-1 justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-1.5 text-xs text-neutral-400 font-medium">
+              <MapPin className="w-3.5 h-3.5 text-gold shrink-0" />
+              <span className="truncate">
+                {property.city}, {property.state}
+              </span>
+            </div>
+            <h3 className="text-base sm:text-lg font-bold text-neutral-900 tracking-tight group-hover:text-primary transition-colors line-clamp-1">
+              {property.title}
+            </h3>
+          </div>
+
+          {/* Details & Price Strip */}
+          <div className="pt-3.5 border-t border-border/80 flex items-center justify-between gap-2">
+            <p className="text-lg font-extrabold text-neutral-900 tracking-tight">
+              {formatPrice(property.price)}
+            </p>
+
+            <div className="flex items-center gap-3 text-xs font-semibold text-neutral-500">
+              {(property.bedrooms ?? 0) > 0 && (
+                <span className="flex items-center gap-1">
+                  <Bed className="w-3.5 h-3.5 text-neutral-400" />
+                  {property.bedrooms}
+                </span>
+              )}
+              {formatSize(property) && (
+                <span className="flex items-center gap-1">
+                  <Maximize className="w-3.5 h-3.5 text-neutral-400" />
+                  {formatSize(property)}
+                </span>
+              )}
             </div>
           </div>
         </div>

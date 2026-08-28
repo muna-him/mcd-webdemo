@@ -8,9 +8,9 @@ interface DbUser {
   email: string | null;
   avatar: string | null;
   role: "user" | "admin";
-  createdAt: string;
-  updatedAt: string;
-  lastSignInAt: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+  lastSignInAt: Date;
 }
 
 export async function findUserByUnionId(unionId: string): Promise<DbUser | undefined> {
@@ -22,7 +22,17 @@ export async function findUserByUnionId(unionId: string): Promise<DbUser | undef
     .single();
 
   if (error || !data) return undefined;
-  return data as DbUser;
+  const user = data as Omit<DbUser, "createdAt" | "updatedAt" | "lastSignInAt"> & {
+    createdAt: string;
+    updatedAt: string;
+    lastSignInAt: string;
+  };
+  return {
+    ...user,
+    createdAt: new Date(user.createdAt),
+    updatedAt: new Date(user.updatedAt),
+    lastSignInAt: new Date(user.lastSignInAt),
+  };
 }
 
 export async function upsertUser(data: {

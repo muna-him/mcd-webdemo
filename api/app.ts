@@ -9,14 +9,28 @@ import { env } from "./lib/env";
 import { logger } from "./lib/logger";
 import { getMockUser } from "./mock-auth";
 import { nanoid } from "nanoid";
-import { uploadToStorage, isStorageConfigured } from "./lib/upload";
+import { extensionForMimeType, hasValidFileSignature, isStorageConfigured, uploadToStorage } from "./lib/upload";
+import { authenticateRequest } from "./kimi/auth";
+import { Redis } from "@upstash/redis";
+import { sql } from "drizzle-orm";
+import { getDb } from "./queries/connection";
 
 const app = new Hono<{ Bindings: HttpBindings }>();
+
+app.use("*", async (c, next) => {
+  const requestId = c.req.header("x-request-id") || nanoid();
+  const startedAt = Date.now();
+  c.header("x-request-id", requestId);
+  await next();
+  logger.info("request", `${c.req.method} ${c.req.path} ${c.res.status} ${Date.now() - startedAt}ms`, { requestId });
+});
 
 app.use(bodyLimit({ maxSize: 50 * 1024 * 1024 }));
 
 app.use("*", cors({
-  origin: env.isProduction ? (origin) => origin : "*",
+  origin: env.isProduction
+    ? (origin) => (origin && origin === env.appOrigin ? origin : "")
+    : "*",
   credentials: true,
   allowMethods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
   allowHeaders: ["Content-Type", "Authorization"],
@@ -34,6 +48,9 @@ app.use("/api/trpc/*", async (c, next) => {
 });
 
 const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
+const redis = env.upstashRedisUrl && env.upstashRedisToken
+  ? new Redis({ url: env.upstashRedisUrl, token: env.upstashRedisToken })
+  : null;
 
 setInterval(() => {
   const now = Date.now();
@@ -45,7 +62,21 @@ setInterval(() => {
 function rateLimit(opts: { windowMs: number; max: number }) {
   return async (c: any, next: any) => {
     const ip = c.req.header("x-forwarded-for") || c.req.header("x-real-ip") || "unknown";
+    const key = `rate-limit:${c.req.path}:${ip}`;
     const now = Date.now();
+
+    if (redis) {
+      try {
+        const count = await redis.incr(key);
+        if (count === 1) await redis.expire(key, Math.ceil(opts.windowMs / 1000));
+        if (count > opts.max) return c.json({ error: "Too many requests" }, 429);
+        await next();
+        return;
+      } catch (error) {
+        logger.warn("rate-limit", "Shared limiter unavailable; using local fallback", error);
+      }
+    }
+
     const entry = rateLimitStore.get(ip);
     if (entry && entry.resetAt > now) {
       if (entry.count >= opts.max) {
@@ -63,6 +94,7 @@ app.use("/api/trpc/enquiry.create", rateLimit({ windowMs: 60_000, max: 10 }));
 app.use("/api/trpc/property.search", rateLimit({ windowMs: 60_000, max: 30 }));
 app.use("/api/trpc/blog.create", rateLimit({ windowMs: 60_000, max: 5 }));
 app.use("/api/trpc/property.create", rateLimit({ windowMs: 60_000, max: 5 }));
+app.use("/api/upload", rateLimit({ windowMs: 60_000, max: 20 }));
 app.use("/api/trpc/*", rateLimit({ windowMs: 60_000, max: 100 }));
 
 if (env.isProduction === false) {
@@ -81,6 +113,16 @@ if (env.isProduction === false) {
 }
 
 app.post("/api/upload", async (c) => {
+  let user;
+  try {
+    user = await authenticateRequest(c.req.raw.headers);
+  } catch {
+    return c.json({ error: "Unauthorized" }, 401);
+  }
+  if (user.role !== "admin") {
+    return c.json({ error: "Forbidden" }, 403);
+  }
+
   try {
     const formData = await c.req.formData();
     const file = formData.get("file") as File | null;
@@ -88,7 +130,7 @@ app.post("/api/upload", async (c) => {
       return c.json({ error: "No file provided" }, 400);
     }
 
-    const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/svg+xml", "application/pdf", "video/mp4"];
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif", "application/pdf", "video/mp4"];
     if (!allowedTypes.includes(file.type)) {
       return c.json({ error: "File type not allowed" }, 400);
     }
@@ -98,10 +140,13 @@ app.post("/api/upload", async (c) => {
       return c.json({ error: "File too large (max 10MB)" }, 400);
     }
 
-    const ext = file.name.split(".").pop() || "bin";
-    const filename = `${nanoid()}.${ext}`;
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
+    if (!hasValidFileSignature(file.type, buffer)) {
+      return c.json({ error: "File contents do not match the declared type" }, 400);
+    }
+
+    const filename = `${nanoid()}.${extensionForMimeType(file.type)}`;
 
     let url: string;
     if (isStorageConfigured()) {
@@ -123,6 +168,26 @@ app.post("/api/upload", async (c) => {
   }
 });
 
+app.get("/api/health", async (c) => {
+  const sharedRateLimitReady = Boolean(redis);
+  let databaseReady = true;
+  if (env.isProduction) {
+    try {
+      await getDb().execute(sql`select 1`);
+    } catch (error) {
+      databaseReady = false;
+      logger.error("health", "Database health check failed", error);
+    }
+  }
+  const healthy = !env.isProduction || (sharedRateLimitReady && databaseReady);
+  return c.json({
+    ok: healthy,
+    service: "api",
+    rateLimitBackend: sharedRateLimitReady ? "upstash" : "memory",
+    database: databaseReady ? "ready" : "unavailable",
+  }, healthy ? 200 : 503);
+});
+
 app.use("/api/trpc/*", async (c) => {
   return fetchRequestHandler({
     endpoint: "/api/trpc",
@@ -131,81 +196,6 @@ app.use("/api/trpc/*", async (c) => {
     createContext,
   });
 });
-app.get("/api/auth-debug", async (c) => {
-  const result: Record<string, unknown> = {
-    env: {
-      DATABASE_URL: process.env.DATABASE_URL ? "SET (length=" + process.env.DATABASE_URL.length + ")" : "MISSING",
-      SUPABASE_URL: process.env.SUPABASE_URL ? "SET" : "MISSING",
-      SUPABASE_ANON_KEY: process.env.SUPABASE_ANON_KEY ? "SET" : "MISSING",
-      SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY ? "SET" : "MISSING",
-      OWNER_UNION_ID: process.env.OWNER_UNION_ID || "EMPTY",
-      NODE_ENV: process.env.NODE_ENV || "UNSET",
-    },
-    db: null as unknown,
-    jwks: null as unknown,
-    supabaseAdmin: null as unknown,
-  };
-
-  // Test DB connection
-  try {
-    const { Pool } = await import("pg");
-    const databaseUrl = process.env.DATABASE_URL || "";
-    const pool = new Pool({
-      connectionString: databaseUrl,
-      ssl: { rejectUnauthorized: false },
-      connectionTimeoutMillis: 10000,
-    });
-    const dbResult = await pool.query("SELECT current_database(), current_schema()");
-    const tableResult = await pool.query(
-      "SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' ORDER BY table_name"
-    );
-    result.db = {
-      status: "OK",
-      database: dbResult.rows[0]?.current_database,
-      schema: dbResult.rows[0]?.current_schema,
-      tables: tableResult.rows.map((r) => r.table_name),
-    };
-    await pool.end();
-  } catch (err: any) {
-    result.db = { status: "FAILED", error: err.message, code: err.code };
-  }
-
-  // Test JWKS fetch
-  try {
-    const supabaseUrl = process.env.SUPABASE_URL || "";
-    const jwksUrl = `${supabaseUrl}/auth/v1/.well-known/jwks.json`;
-    const resp = await fetch(jwksUrl);
-    const jwks = await resp.json();
-    result.jwks = {
-      status: resp.ok ? "OK" : "FAILED",
-      httpStatus: resp.status,
-      keyCount: Array.isArray(jwks?.keys) ? jwks.keys.length : 0,
-    };
-  } catch (err: any) {
-    result.jwks = { status: "FAILED", error: err.message };
-  }
-
-  // Test Supabase admin client
-  try {
-    const { createClient } = await import("@supabase/supabase-js");
-    const adminClient = createClient(
-      process.env.SUPABASE_URL || "",
-      process.env.SUPABASE_SERVICE_ROLE_KEY || "",
-    );
-    const { data, error } = await adminClient.auth.admin.listUsers({ page: 1, perPage: 5 });
-    result.supabaseAdmin = {
-      status: error ? "FAILED" : "OK",
-      error: error?.message,
-      userCount: data?.users?.length ?? 0,
-      users: data?.users?.map((u) => ({ id: u.id, email: u.email })) ?? [],
-    };
-  } catch (err: any) {
-    result.supabaseAdmin = { status: "FAILED", error: err.message };
-  }
-
-  return c.json(result);
-});
-
 app.all("/api/*", (c) => c.json({ error: "Not Found" }, 404));
 
 export default app;

@@ -8,14 +8,14 @@ export const enquiryRouter = createRouter({
   create: publicQuery
     .input(
       z.object({
-        fullName: z.string().min(1),
+        fullName: z.string().trim().min(1).max(255),
         email: z.string().email(),
-        phone: z.string().min(1),
-        whatsapp: z.string().optional(),
+        phone: z.string().trim().min(1).max(32),
+        whatsapp: z.string().trim().max(32).optional(),
         interestedPropertyId: z.number().optional(),
-        budgetRange: z.string().optional(),
-        preferredLocation: z.string().optional(),
-        message: z.string().optional(),
+        budgetRange: z.string().trim().max(100).optional(),
+        preferredLocation: z.string().trim().max(255).optional(),
+        message: z.string().trim().max(5000).optional(),
       })
     )
     .mutation(async ({ input }) => {

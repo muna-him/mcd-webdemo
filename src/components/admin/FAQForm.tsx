@@ -24,7 +24,8 @@ const formSchema = z.object({
   order: z.coerce.number().optional(),
 });
 
-type FormValues = z.infer<typeof formSchema>;
+type FormInput = z.input<typeof formSchema>;
+type FormValues = z.output<typeof formSchema>;
 
 interface FAQFormProps {
   data?: FAQ;
@@ -34,7 +35,7 @@ interface FAQFormProps {
 export function FAQForm({ data, onSuccess }: FAQFormProps) {
   const utils = trpc.useUtils();
 
-  const form = useForm<FormValues>({
+  const form = useForm<FormInput, unknown, FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       question: "",
@@ -168,7 +169,7 @@ export function FAQForm({ data, onSuccess }: FAQFormProps) {
                     type="number"
                     placeholder="0"
                     {...field}
-                    value={field.value ?? 0}
+                    value={Number(field.value ?? 0)}
                   />
                 </FormControl>
                 <FormMessage />

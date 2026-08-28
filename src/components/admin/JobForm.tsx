@@ -44,7 +44,8 @@ const formSchema = z.object({
   isActive: z.coerce.number().optional(),
 });
 
-type FormValues = z.infer<typeof formSchema>;
+type FormInput = z.input<typeof formSchema>;
+type FormValues = z.output<typeof formSchema>;
 
 interface JobFormProps {
   data?: Job;
@@ -54,7 +55,7 @@ interface JobFormProps {
 export function JobForm({ data, onSuccess }: JobFormProps) {
   const utils = trpc.useUtils();
 
-  const form = useForm<FormValues>({
+  const form = useForm<FormInput, unknown, FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       title: "",

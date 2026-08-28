@@ -36,7 +36,8 @@ const formSchema = z.object({
   status: z.enum(["draft", "published", "archived"]),
 });
 
-type FormValues = z.infer<typeof formSchema>;
+type FormInput = z.input<typeof formSchema>;
+type FormValues = z.output<typeof formSchema>;
 
 interface GalleryFormProps {
   data?: GalleryAlbum;
@@ -55,7 +56,7 @@ function slugify(text: string): string {
 export function GalleryForm({ data, onSuccess }: GalleryFormProps) {
   const utils = trpc.useUtils();
 
-  const form = useForm<FormValues>({
+  const form = useForm<FormInput, unknown, FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       title: "",

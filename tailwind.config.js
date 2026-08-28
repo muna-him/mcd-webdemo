@@ -56,8 +56,26 @@ module.exports = {
         sm: "calc(var(--radius) - 4px)",
         xs: "calc(var(--radius) - 6px)",
       },
+      colors: {
+        gold: {
+          DEFAULT: "hsl(var(--gold))",
+          light: "hsl(var(--gold-light))",
+        },
+        obsidian: {
+          DEFAULT: "hsl(var(--obsidian))",
+          mid: "hsl(var(--obsidian-mid))",
+        },
+      },
+      fontFamily: {
+        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+        sans: ['Outfit', 'Inter', 'sans-serif'],
+      },
       boxShadow: {
         xs: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "gold-glow": "0 0 40px -8px hsl(38 65% 52% / 0.45), 0 20px 60px -20px hsl(38 65% 52% / 0.25)",
+        "luxury": "0 32px 80px -16px rgba(6,21,45,0.22), 0 4px 12px rgba(6,21,45,0.1)",
+        "card-hover": "0 40px 100px -20px rgba(6,21,45,0.28), 0 8px 24px rgba(6,21,45,0.12)",
+        "obsidian-deep": "0 24px 64px -12px rgba(6,21,45,0.35)",
       },
       keyframes: {
         "accordion-down": {
@@ -72,11 +90,36 @@ module.exports = {
           "0%,70%,100%": { opacity: "1" },
           "20%,50%": { opacity: "0" },
         },
+        "float": {
+          "0%,100%": { transform: "translateY(0px)" },
+          "50%": { transform: "translateY(-10px)" },
+        },
+        "pulse-gold": {
+          "0%,100%": { boxShadow: "0 0 0 0 hsl(38 65% 52% / 0.4)" },
+          "70%": { boxShadow: "0 0 0 14px hsl(38 65% 52% / 0)" },
+        },
+        "slide-up-fade": {
+          "0%": { opacity: "0", transform: "translateY(24px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        "ticker": {
+          "0%": { transform: "translateX(0%)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+        "shine": {
+          "0%": { backgroundPosition: "200% center" },
+          "100%": { backgroundPosition: "-200% center" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "caret-blink": "caret-blink 1.25s ease-out infinite",
+        "float": "float 6s ease-in-out infinite",
+        "pulse-gold": "pulse-gold 2s ease-out infinite",
+        "slide-up-fade": "slide-up-fade 0.6s cubic-bezier(0.16,1,0.3,1) forwards",
+        "ticker": "ticker 28s linear infinite",
+        "shine": "shine 3s linear infinite",
       },
     },
   },

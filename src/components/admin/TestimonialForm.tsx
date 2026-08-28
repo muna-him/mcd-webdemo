@@ -34,7 +34,8 @@ const formSchema = z.object({
   featured: z.coerce.number().optional(),
 });
 
-type FormValues = z.infer<typeof formSchema>;
+type FormInput = z.input<typeof formSchema>;
+type FormValues = z.output<typeof formSchema>;
 
 interface TestimonialFormProps {
   data?: Testimonial;
@@ -44,7 +45,7 @@ interface TestimonialFormProps {
 export function TestimonialForm({ data, onSuccess }: TestimonialFormProps) {
   const utils = trpc.useUtils();
 
-  const form = useForm<FormValues>({
+  const form = useForm<FormInput, unknown, FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: "",

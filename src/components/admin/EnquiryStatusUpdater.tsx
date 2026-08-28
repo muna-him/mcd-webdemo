@@ -7,13 +7,21 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { cn } from "@/lib/utils";
 
-const STATUS_OPTIONS = [
-  { value: "new", label: "New" },
-  { value: "contacted", label: "Contacted" },
-  { value: "qualified", label: "Qualified" },
-  { value: "closed", label: "Closed" },
-] as const;
+const STATUS_CONFIG: Record<
+  string,
+  { label: string; bg: string; dot: string }
+> = {
+  new: { label: "New Lead", bg: "badge-gold", dot: "bg-gold" },
+  contacted: { label: "Contacted", bg: "badge-blue", dot: "bg-blue-500" },
+  qualified: { label: "Qualified", bg: "badge-emerald", dot: "bg-emerald-500" },
+  closed: {
+    label: "Closed",
+    bg: "bg-neutral-100 text-neutral-600 border border-neutral-200",
+    dot: "bg-neutral-400",
+  },
+};
 
 interface EnquiryStatusUpdaterProps {
   id: number;
@@ -30,7 +38,7 @@ export function EnquiryStatusUpdater({
 
   const updateStatus = trpc.enquiry.updateStatus.useMutation({
     onSuccess: () => {
-      toast.success("Status updated");
+      toast.success("Lead status updated");
       utils.enquiry.list.invalidate();
       onSuccess?.();
     },
@@ -38,6 +46,8 @@ export function EnquiryStatusUpdater({
       toast.error(err.message || "Failed to update status");
     },
   });
+
+  const config = STATUS_CONFIG[currentStatus] || STATUS_CONFIG.new;
 
   return (
     <Select
@@ -50,13 +60,19 @@ export function EnquiryStatusUpdater({
       }
       disabled={updateStatus.isPending}
     >
-      <SelectTrigger className="w-full">
-        <SelectValue />
+      <SelectTrigger className="h-8 w-36 text-xs font-semibold rounded-xl border-border/80 bg-white shadow-2xs">
+        <div className="flex items-center gap-1.5 truncate">
+          <span className={cn("w-2 h-2 rounded-full shrink-0", config.dot)} />
+          <span className="truncate">{config.label}</span>
+        </div>
       </SelectTrigger>
-      <SelectContent>
-        {STATUS_OPTIONS.map((option) => (
-          <SelectItem key={option.value} value={option.value}>
-            {option.label}
+      <SelectContent className="rounded-xl border-border/80">
+        {Object.entries(STATUS_CONFIG).map(([key, opt]) => (
+          <SelectItem key={key} value={key} className="text-xs font-medium cursor-pointer">
+            <div className="flex items-center gap-2">
+              <span className={cn("w-2 h-2 rounded-full", opt.dot)} />
+              <span>{opt.label}</span>
+            </div>
           </SelectItem>
         ))}
       </SelectContent>

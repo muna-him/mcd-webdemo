@@ -3,6 +3,7 @@ import { UploadIcon, ImageIcon, XIcon, FileIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import { toast } from "sonner";
 
 interface MediaUploaderProps {
   value?: string;
@@ -36,12 +37,15 @@ export function MediaUploader({
         body: formData,
       });
 
-      if (!res.ok) throw new Error("Upload failed");
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        throw new Error(data?.error || `Upload failed (${res.status})`);
+      }
 
       const data = await res.json();
       onChange(data.url);
     } catch (err) {
-      console.error("Upload error:", err);
+      toast.error(err instanceof Error ? err.message : "Failed to upload file");
     } finally {
       setIsUploading(false);
       if (inputRef.current) inputRef.current.value = "";
@@ -55,27 +59,30 @@ export function MediaUploader({
 
   if (value) {
     return (
-      <div className="relative group rounded-md border overflow-hidden">
+      <div className="relative group rounded-2xl border border-border/80 overflow-hidden shadow-xs">
         {isImage ? (
           <img
             src={value}
             alt="Uploaded media"
-            className="w-full h-40 object-cover"
+            className="w-full h-44 object-cover"
           />
         ) : (
-          <div className="w-full h-40 flex items-center justify-center bg-muted">
-            <FileIcon className="size-10 text-muted-foreground" />
+          <div className="w-full h-44 flex items-center justify-center bg-neutral-100">
+            <FileIcon className="size-10 text-neutral-400" />
           </div>
         )}
-        <Button
-          variant="destructive"
-          size="icon-sm"
-          className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity"
-          onClick={handleRemove}
-          type="button"
-        >
-          <XIcon className="size-4" />
-        </Button>
+        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+          <Button
+            variant="destructive"
+            size="sm"
+            className="rounded-full shadow-lg gap-1.5"
+            onClick={handleRemove}
+            type="button"
+          >
+            <XIcon className="size-3.5" />
+            Remove File
+          </Button>
+        </div>
       </div>
     );
   }
@@ -86,18 +93,23 @@ export function MediaUploader({
       onClick={() => inputRef.current?.click()}
       disabled={isUploading}
       className={cn(
-        "flex flex-col items-center justify-center w-full h-40 rounded-md border-2 border-dashed",
-        "text-muted-foreground hover:border-primary hover:text-primary transition-colors",
+        "flex flex-col items-center justify-center w-full h-44 rounded-2xl border-2 border-dashed border-border/80 bg-neutral-50/50",
+        "text-neutral-500 hover:border-gold hover:text-gold hover:bg-gold/5 transition-all duration-300 group",
         "disabled:opacity-50 disabled:cursor-not-allowed"
       )}
     >
       {isUploading ? (
-        <Spinner className="size-6" />
+        <div className="flex flex-col items-center gap-2">
+          <Spinner className="size-7 text-gold" />
+          <span className="text-xs font-semibold text-neutral-600">Uploading asset...</span>
+        </div>
       ) : (
         <>
-          <UploadIcon className="size-8 mb-2" />
-          <span className="text-sm font-medium">Click to upload</span>
-          <span className="text-xs">or drag and drop</span>
+          <div className="w-12 h-12 rounded-xl bg-white border border-border/80 flex items-center justify-center mb-2.5 shadow-xs transition-transform group-hover:scale-110">
+            <UploadIcon className="size-5 text-neutral-600 group-hover:text-gold transition-colors" />
+          </div>
+          <span className="text-xs font-bold text-neutral-800 tracking-tight">Click to upload file</span>
+          <span className="text-[11px] text-neutral-400 mt-0.5">Supports PNG, JPG, WEBP, PDF</span>
         </>
       )}
       <input
@@ -141,13 +153,16 @@ export function MediaGalleryUploader({
           body: formData,
         });
 
-        if (!res.ok) throw new Error("Upload failed");
+        if (!res.ok) {
+          const data = await res.json().catch(() => null);
+          throw new Error(data?.error || `Upload failed (${res.status})`);
+        }
         const data = await res.json();
         uploadedUrls.push(data.url);
       }
       onChange([...value, ...uploadedUrls]);
     } catch (err) {
-      console.error("Upload error:", err);
+      toast.error(err instanceof Error ? err.message : "Failed to upload file");
     } finally {
       setIsUploading(false);
       if (inputRef.current) inputRef.current.value = "";

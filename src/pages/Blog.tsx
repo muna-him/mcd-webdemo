@@ -6,6 +6,14 @@ import { Helmet } from 'react-helmet-async'
 import { trpc } from '@/providers/trpc'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
+import {
+  Sparkles,
+  ArrowRight,
+  Calendar,
+  Tag,
+  BookOpen,
+  FileText,
+} from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -24,7 +32,13 @@ export default function Blog() {
     if (isLoading) return
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>('.reveal-blog').forEach((el) => {
-        gsap.from(el, { y: 50, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 80%', once: true } })
+        gsap.from(el, {
+          y: 35,
+          opacity: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' },
+        })
       })
     })
     return () => ctx.revert()
@@ -32,11 +46,17 @@ export default function Blog() {
 
   if (isError) {
     return (
-      <div className="min-h-[40vh] flex items-center justify-center">
-        <div className="text-center">
-          <p className="text-lg font-medium text-gray-900 mb-2">Unable to load content</p>
-          <p className="text-gray-600 mb-4">Please check your connection and try again.</p>
-          <button onClick={() => window.location.reload()} className="text-primary underline hover:no-underline">
+      <div className="min-h-[60vh] flex items-center justify-center bg-[hsl(40,20%,98%)]">
+        <div className="text-center cms-card p-10 max-w-md mx-4 space-y-4">
+          <div className="w-14 h-14 rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center mx-auto">
+            <FileText className="w-7 h-7" />
+          </div>
+          <p className="text-lg font-bold text-neutral-900">Unable to Load Content</p>
+          <p className="text-sm text-neutral-500">Please check your connection and try again.</p>
+          <button
+            onClick={() => window.location.reload()}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-obsidian bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow transition-transform hover:scale-105 cursor-pointer"
+          >
             Retry
           </button>
         </div>
@@ -47,28 +67,49 @@ export default function Blog() {
   return (
     <>
       <Helmet>
-        <title>Blog | Mcdavidson Technologies</title>
-        <meta name="description" content="Expert insights, market analysis, and practical guides for property buyers and investors in Nigeria." />
+        <title>Insights & Market Intelligence | Mcdavidson Technologies Limited</title>
+        <meta
+          name="description"
+          content="Expert insights, market analysis, and practical guides for property buyers and investors in Nigeria."
+        />
         <meta property="og:title" content="Blog | Mcdavidson Technologies" />
         <meta property="og:type" content="website" />
       </Helmet>
-      <section className="relative w-full min-h-[40vh] bg-[#06152D] flex items-center pt-[120px] px-[clamp(20px,4vw,60px)] pb-[60px]">
-        <div className="max-w-[1400px] mx-auto">
-          <p className="text-[11px] tracking-[0.24em] text-[#e67e22] uppercase mb-[18px]">Insights</p>
-          <h1 className="text-[clamp(36px,5vw,72px)] font-normal tracking-[-0.03em] leading-[1.05] text-white">
-            Our Blog
+
+      {/* ─── Hero Header ─────────────────────────── */}
+      <section className="relative w-full min-h-[46vh] bg-obsidian flex items-center pt-[130px] px-4 sm:px-8 pb-[60px] overflow-hidden">
+        {/* Ambient atmospheric glow orbs */}
+        <div
+          aria-hidden
+          className="absolute -top-32 -right-32 w-[550px] h-[550px] rounded-full pointer-events-none"
+          style={{ background: "radial-gradient(circle, rgba(197,163,85,0.18) 0%, transparent 70%)" }}
+        />
+        <div
+          aria-hidden
+          className="absolute -bottom-32 -left-32 w-[550px] h-[550px] rounded-full pointer-events-none"
+          style={{ background: "radial-gradient(circle, rgba(37,99,235,0.12) 0%, transparent 70%)" }}
+        />
+
+        <div className="max-w-[1400px] mx-auto w-full relative z-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-[0.2em] border border-gold/40 text-gold bg-gold/10 mb-4">
+            <Sparkles className="w-3.5 h-3.5 text-gold" />
+            Insights & Market Intelligence
+          </div>
+          <h1 className="text-[clamp(36px,5.5vw,76px)] font-bold tracking-[-0.04em] leading-[1.04] text-white max-w-3xl">
+            Expert Analysis for <span className="gold-text">Smarter Investments</span>
           </h1>
-          <p className="text-base leading-7 text-white/75 max-w-[600px] mt-4">
-            Expert insights, market analysis, and practical guides for property buyers and investors in Nigeria.
+          <p className="text-sm sm:text-base leading-relaxed text-white/70 max-w-2xl mt-4">
+            In-depth market reports, property investment guides, and construction industry intelligence curated by our senior advisory team.
           </p>
         </div>
       </section>
 
-      <section className="bg-white px-[clamp(20px,4vw,60px)] pt-10 pb-5 border-b border-neutral-200">
-        <div className="max-w-[1400px] mx-auto flex flex-wrap gap-3">
+      {/* ─── Sticky Category Filter Pills ────────── */}
+      <section className="sticky top-16 z-30 bg-[hsl(40,20%,98%)]/95 backdrop-blur-xl border-b border-border/60 px-4 sm:px-8 py-4">
+        <div className="max-w-[1400px] mx-auto flex flex-wrap gap-2.5">
           {isLoading ? (
             Array.from({ length: 5 }).map((_, i) => (
-              <Skeleton key={i} className="shrink-0 w-[100px] h-9" />
+              <Skeleton key={i} className="shrink-0 w-[100px] h-9 rounded-full" />
             ))
           ) : (
             categories.map((cat) => (
@@ -78,10 +119,10 @@ export default function Blog() {
                 aria-label={`Filter by ${cat}`}
                 aria-pressed={selectedCategory === cat}
                 className={cn(
-                  'px-5 py-2 text-[13px] tracking-[0.08em] uppercase cursor-pointer font-[inherit] transition-all duration-[0.25s]',
+                  'px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider cursor-pointer transition-all duration-300',
                   selectedCategory === cat
-                    ? 'border border-[#e67e22] bg-[#e67e22] text-white'
-                    : 'border border-neutral-200 bg-transparent text-[#06152D]'
+                    ? 'bg-gradient-to-r from-[#C5A355] to-[#F0D080] text-obsidian shadow-gold-glow'
+                    : 'bg-white border border-border/80 text-neutral-600 hover:border-gold/40 hover:text-obsidian'
                 )}
               >
                 {cat}
@@ -91,46 +132,94 @@ export default function Blog() {
         </div>
       </section>
 
-      <section className="bg-neutral-100 px-[clamp(20px,4vw,60px)] py-16">
+      {/* ─── Blog Posts Grid ─────────────────────── */}
+      <section className="bg-[hsl(40,20%,98%)] px-4 sm:px-8 py-16 sm:py-24 min-h-[60vh]">
         <div className="max-w-[1400px] mx-auto grid grid-cols-[repeat(auto-fill,minmax(min(100%,360px),1fr))] gap-8">
           {isLoading ? (
             Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="bg-white overflow-hidden">
-                <Skeleton className="w-full h-[220px]" />
-                <div className="p-6">
-                  <div className="flex gap-3 mb-3">
-                    <Skeleton className="w-20 h-3.5" />
-                    <Skeleton className="w-15 h-3.5" />
+              <div key={i} className="cms-card overflow-hidden">
+                <Skeleton className="w-full h-[220px] rounded-t-2xl" />
+                <div className="p-6 space-y-3">
+                  <div className="flex gap-3">
+                    <Skeleton className="w-20 h-5 rounded-full" />
+                    <Skeleton className="w-24 h-5 rounded-full" />
                   </div>
-                  <Skeleton className="w-[90%] h-5 mb-3" />
+                  <Skeleton className="w-[90%] h-5" />
                   <Skeleton className="w-full h-3.5" />
-                  <Skeleton className="w-[70%] h-3.5 mt-2" />
+                  <Skeleton className="w-[70%] h-3.5" />
                 </div>
               </div>
             ))
           ) : filteredPosts.length === 0 ? (
-            <div className="col-span-full text-center py-20 px-5">
-              <p className="text-xl text-[#06152D] mb-3">No blog posts found</p>
-              <p className="text-sm text-neutral-500">Check back later for new content.</p>
+            <div className="col-span-full text-center py-24 px-5">
+              <div className="w-16 h-16 rounded-2xl bg-neutral-100 border border-border/80 flex items-center justify-center mx-auto mb-5">
+                <BookOpen className="w-8 h-8 text-neutral-400" />
+              </div>
+              <p className="text-xl font-bold text-neutral-900 mb-2">No Articles Found</p>
+              <p className="text-sm text-neutral-500">
+                {selectedCategory !== 'All'
+                  ? `No articles in the "${selectedCategory}" category yet. Try selecting a different category.`
+                  : 'Check back later for new content and market insights.'}
+              </p>
+              {selectedCategory !== 'All' && (
+                <button
+                  onClick={() => setSelectedCategory('All')}
+                  className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-obsidian bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow transition-transform hover:scale-105 cursor-pointer"
+                >
+                  View All Articles
+                </button>
+              )}
             </div>
           ) : (
             filteredPosts.map((post) => (
               <Link
                 key={post.slug}
                 to={`/blog/${post.slug}`}
-                className="reveal-blog block no-underline"
+                className="reveal-blog group block no-underline"
               >
-                <div className="bg-white overflow-hidden transition-shadow duration-300 shadow-[0_2px_8px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.1)]">
-                  <div className="relative pb-[60%] overflow-hidden">
-                    <img src={post.coverImage ?? '/images/properties/property-01.jpg'} alt={post.title} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                  </div>
-                  <div className="p-6">
-                    <div className="flex gap-3 mb-3">
-                      {post.category && <span className="text-[11px] text-[#e67e22] tracking-[0.1em] uppercase font-medium">{post.category}</span>}
-                      <span className="text-[11px] text-neutral-400">{new Date(post.publishedAt).toISOString().split('T')[0]}</span>
+                <div className="cms-card overflow-hidden transition-all duration-300 hover:shadow-luxury hover:-translate-y-1">
+                  {/* Cover Image with Zoom Effect */}
+                  <div className="relative h-[220px] overflow-hidden">
+                    <img
+                      src={post.coverImage ?? '/images/properties/property-01.jpg'}
+                      alt={post.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    {/* Gradient overlay on hover */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    {/* Read indicator on hover */}
+                    <div className="absolute bottom-4 right-4 bg-white/95 backdrop-blur-md rounded-full px-3 py-1.5 flex items-center gap-1.5 text-obsidian text-xs font-bold opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                      Read Article <ArrowRight className="w-3 h-3" />
                     </div>
-                    <h3 className="text-lg font-medium text-[#06152D] leading-[1.4] tracking-[-0.01em]">{post.title}</h3>
-                    {post.excerpt && <p className="text-sm text-neutral-500 leading-relaxed mt-3">{post.excerpt}</p>}
+                  </div>
+
+                  {/* Card Content */}
+                  <div className="p-6 space-y-3">
+                    <div className="flex items-center gap-3">
+                      {post.category && (
+                        <span className="badge-gold text-[10px] uppercase font-bold flex items-center gap-1">
+                          <Tag className="w-3 h-3" />
+                          {post.category}
+                        </span>
+                      )}
+                      <span className="inline-flex items-center gap-1 text-[11px] text-neutral-400 font-medium">
+                        <Calendar className="w-3 h-3" />
+                        {new Date(post.publishedAt).toLocaleDateString('en-GB', {
+                          day: 'numeric',
+                          month: 'short',
+                          year: 'numeric',
+                        })}
+                      </span>
+                    </div>
+                    <h3 className="text-lg font-bold text-neutral-900 leading-snug tracking-tight group-hover:text-gold transition-colors duration-300">
+                      {post.title}
+                    </h3>
+                    {post.excerpt && (
+                      <p className="text-sm text-neutral-500 leading-relaxed line-clamp-2">
+                        {post.excerpt}
+                      </p>
+                    )}
                   </div>
                 </div>
               </Link>

@@ -32,11 +32,18 @@ const requireAuth = t.middleware(async (opts) => {
   return next({ ctx: { ...ctx, user: ctx.user } });
 });
 
-function requireRole(_role: string) {
+export function hasRole(
+  user: Pick<NonNullable<TrpcContext["user"]>, "role"> | undefined,
+  role: string,
+) {
+  return user?.role === role;
+}
+
+function requireRole(role: string) {
   return t.middleware(async (opts) => {
     const { ctx, next } = opts;
 
-    if (!ctx.user) {
+    if (!hasRole(ctx.user, role)) {
       throw new TRPCError({
         code: "FORBIDDEN",
         message: ErrorMessages.insufficientRole,

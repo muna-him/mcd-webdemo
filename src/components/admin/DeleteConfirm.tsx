@@ -9,7 +9,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Spinner } from "@/components/ui/spinner";
 
 interface DeleteConfirmProps {
   open: boolean;
@@ -48,10 +47,10 @@ export function DeleteConfirm({
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel className="order-1">Cancel</AlertDialogCancel>
           <AlertDialogAction
             onClick={handleConfirm}
-            className="bg-destructive text-white hover:bg-destructive/90"
+            className="order-2 bg-red-600 text-white hover:bg-red-700 focus:bg-red-700"
           >
             Delete
           </AlertDialogAction>

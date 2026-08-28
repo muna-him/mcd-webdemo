@@ -1,4 +1,3 @@
-import { supabaseAdmin } from "../lib/supabase";
 import { verifySupabaseToken } from "./session";
 import { findUserByUnionId, upsertUser } from "../queries/users";
 import { Errors } from "@contracts/errors";
