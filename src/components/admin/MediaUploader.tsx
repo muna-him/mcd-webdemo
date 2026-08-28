@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "sonner";
+import { uploadFile } from "@/lib/upload";
 
 interface MediaUploaderProps {
   value?: string;
@@ -29,20 +30,7 @@ export function MediaUploader({
 
     setIsUploading(true);
     try {
-      const formData = new FormData();
-      formData.append("file", file);
-
-      const res = await fetch("/api/upload", {
-        method: "POST",
-        body: formData,
-      });
-
-      if (!res.ok) {
-        const data = await res.json().catch(() => null);
-        throw new Error(data?.error || `Upload failed (${res.status})`);
-      }
-
-      const data = await res.json();
+      const data = await uploadFile(file);
       onChange(data.url);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to upload file");
@@ -145,19 +133,7 @@ export function MediaGalleryUploader({
     try {
       const uploadedUrls: string[] = [];
       for (const file of Array.from(files)) {
-        const formData = new FormData();
-        formData.append("file", file);
-
-        const res = await fetch("/api/upload", {
-          method: "POST",
-          body: formData,
-        });
-
-        if (!res.ok) {
-          const data = await res.json().catch(() => null);
-          throw new Error(data?.error || `Upload failed (${res.status})`);
-        }
-        const data = await res.json();
+        const data = await uploadFile(file);
         uploadedUrls.push(data.url);
       }
       onChange([...value, ...uploadedUrls]);

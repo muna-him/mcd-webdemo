@@ -19,6 +19,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Spinner } from "@/components/ui/spinner";
 import { Image, Pencil, Trash2, Copy, Check, UploadCloud, Search } from "lucide-react";
 import { toast } from "sonner";
+import { uploadFile } from "@/lib/upload";
 import type { Media } from "@db/schema";
 
 export default function AdminMedia() {
@@ -71,20 +72,7 @@ export default function AdminMedia() {
 
     setIsUploading(true);
     try {
-      const formData = new FormData();
-      formData.append("file", file);
-
-      const res = await fetch("/api/upload", {
-        method: "POST",
-        body: formData,
-      });
-
-      if (!res.ok) {
-        const error = await res.json().catch(() => null);
-        throw new Error(error?.error || `Upload failed (${res.status})`);
-      }
-
-      const uploaded = await res.json();
+      const uploaded = await uploadFile(file);
 
       await createMutation.mutateAsync({
         filename: uploaded.filename || uploaded.url.split("/").pop() || file.name,
