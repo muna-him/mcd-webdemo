@@ -17,7 +17,7 @@ export async function verifySupabaseToken(
 ): Promise<{ sub: string; email?: string } | null> {
   try {
     const { payload } = await jose.jwtVerify(token, getJwks(), {
-      algorithms: ["ES256", "HS256"],
+      algorithms: ["ES256", "HS256", "RS256"],
       issuer: `${env.supabaseUrl}/auth/v1`,
       audience: "authenticated",
     });

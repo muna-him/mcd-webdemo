@@ -55,78 +55,38 @@ Run the complete post-deployment gate with `SMOKE_URL=https://example.com npm ru
 
 ## Configuration
 
-Display content is defined in the page and data modules. The server persists properties, enquiries, content, users, media metadata, and gallery albums through PostgreSQL and Supabase. Environment variables are documented in `.env.example`.
+Display content and dynamic database resources are defined across the page components and database schema. The server persists properties, enquiries, content, users, media metadata, and gallery albums through PostgreSQL and Supabase. Environment variables are documented in `.env.example`.
 
-- **`src/sections/Spatial.tsx`** — top hero: eyebrow, big title, subtitle, `Reserve Your Stay` / `Explore Rooms →` CTAs. Background: `/videos/sea-hotel.mp4`
-- **`src/sections/Header.tsx`** — brand wordmark (`LUNAMARE`) and nav (`Rooms`, `Experiences`, `Contact`)
-- **`src/sections/Philosophy.tsx`** — large quote and three uppercase tags
-- **`src/sections/Works.tsx`** — heading `Rooms & Residences` and eyebrow `Featured Stays`; cards rendered from `src/data/rooms.ts`
-- **`src/sections/Capabilities.tsx`** — services heading `Hotel Services`, intro paragraph, 8-item bullet grid. Background: `/videos/spatial.mp4`
-- **`src/sections/Hero.tsx`** — bottom split section: left heading, form heading, and inquiry form (writes to `reservation_requests` via tRPC)
-- **`src/sections/Footer.tsx`** — three office columns and contact block
-- **`src/sections/Preloader.tsx`** — intro splash with the brand wordmark
-- **`src/pages/RoomDetail.tsx`** — per-room page; "Reserve This Room" button writes to `reservation_requests` via tRPC
-- **`src/data/rooms.ts`** — **source of truth for all six rooms** (id, title, client, img, tagline, description, features, price, priceNote, sqm, occupancy, bed)
-- **`index.html`** — `<title>`
-- **`api/reservation-router.ts`** — tRPC router that persists submissions
-
-See `info.md` (outer folder) for layout character limits per field.
+- **`src/pages/Home.tsx`** — hero section, property matchmaker, search widget, stats counter, services, testimonials, and live activity ticker.
+- **`src/sections/Header.tsx`** — brand header, desktop and mobile navigation, and WhatsApp concierge launcher.
+- **`src/sections/Footer.tsx`** — office details, regional contacts, social links, and newsletter signup.
+- **`src/pages/Projects.tsx`** & **`src/pages/PropertyDetail.tsx`** — dynamic property catalog and rich listing details.
+- **`src/pages/admin/`** — complete CMS dashboard for properties, leads, blog, media, pages, and users.
+- **`api/router.ts`** — root tRPC router wiring all backend procedures.
 
 ## Database Schema
 
-Two tables, defined in `db/schema.ts`:
+Defined in `db/schema.ts` (10 core tables):
 
-- **`users`** — Kimi OAuth-managed (id, unionId, name, email, avatar, role)
-- **`reservation_requests`** — guest booking + inquiry submissions (id, userId nullable, checkInDate, checkOutDate, guests, roomType, roomId nullable, fullName, email, message, status enum, createdAt)
-
-Room content lives on the frontend in `src/data/rooms.ts` — do not duplicate it into the database.
+- **`users`** — Supabase Auth profiles & roles (`user`, `admin`)
+- **`properties`** — Real estate listings with specs, images, floor plans, and pricing
+- **`enquiries`** — Client inquiry leads linked to properties
+- **`blog_posts`** — Market updates and articles
+- **`testimonials`** — Client ratings and reviews
+- **`faqs`** — Categorized FAQ items
+- **`jobs`** — Career openings and requirements
+- **`pages`** — Custom CMS page contents
+- **`media`** — File registry backed by Supabase Storage
+- **`gallery_albums`** — Categorized photo albums
+- **`activity_logs`** — Audit trail of administrative actions
 
 ## Required Assets
 
-### Videos (place in `public/videos/`)
+### Videos (placed in `public/videos/`)
 
-- `/videos/sea-hotel.mp4` — full-viewport top hero. Recommended: ~10s loop, 1920×1080, coastal / seascape / luxury architecture
-- `/videos/spatial.mp4` — services section background. Recommended: ~10s loop, 1920×1080, dark architectural interior
-
-Either can be omitted — the section falls back to plain `#0b0b0b`.
+- `/videos/hero-video.mp4` — main homepage background video.
 
 ### Images
 
-Room photos come from Unsplash URLs declared in `src/data/rooms.ts`. No local images required. To use curated files, drop them in `public/images/` and edit each `room.img`.
+- Place brand logos and assets in `public/images/`. Public uploaded media files are served via Supabase Storage.
 
-## Project Structure
-
-```
-.
-├── api/                # tRPC routers: auth, reservation. Hono server. Kimi OAuth
-├── contracts/          # Shared tRPC types
-├── db/                 # Drizzle schema, migrations, seed
-├── public/
-│   ├── images/
-│   └── videos/         # sea-hotel.mp4, spatial.mp4
-├── src/
-│   ├── sections/       # Header, Spatial, Philosophy, Works, Capabilities, Hero, Footer, Preloader
-│   ├── pages/          # RoomDetail, Login, NotFound
-│   ├── data/           # rooms.ts (source of truth for rooms)
-│   ├── hooks/
-│   ├── providers/
-│   └── App.tsx
-├── Dockerfile
-├── drizzle.config.ts
-├── .backend-features.json  # Declares ["auth", "db"]
-└── .env.example
-```
-
-## Design
-
-- Alternating backgrounds: `#0b0b0b` (hero / services / bottom split) and `#ffffff` / `#f4f4f5` (Philosophy / Works)
-- Top hero uses a vertical 0.55 → 0.25 → 0.55 black gradient; services uses a flat 60% black overlay
-- Fonts: system sans-serif stack, Helvetica Neue display
-- Motion: GSAP ScrollTrigger parallax, canvas glitch on the Works cards (tied to scroll speed), a rotating SVG orbital badge in the services header, a GLSL rainbow shader in the bottom section
-
-## Notes
-
-- **Do not duplicate `src/data/rooms.ts` into the database** — it is the single source of truth for displayed rooms; only reservation writes are persisted
-- The inquiry form and each room's "Reserve This Room" button are the only frontend controls wired to the backend; header nav items are in-page scroll anchors
-- The signature canvas glitch effect in `Works.tsx` reacts to scroll speed — keep it; it is the repo's identity interaction
-- Do not remove `api/kimi/` — it handles OAuth

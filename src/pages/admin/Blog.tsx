@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { DataTable, type DataTableColumn } from "@/components/DataTable";
 import { BlogPostForm } from "@/components/admin/BlogPostForm";
 import { DeleteConfirm } from "@/components/admin/DeleteConfirm";
-import { BookOpen, Plus, Pencil, Trash2, Search, ExternalLink, Sparkles } from "lucide-react";
+import { BookOpen, Plus, Pencil, Trash2, Search, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
 import type { BlogPost } from "@db/schema";
 

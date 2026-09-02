@@ -333,9 +333,14 @@ export default function PropertyDetail() {
       return
     }
     createEnquiry.mutate({
-      fullName: formData.fullName, email: formData.email, phone: formData.phone,
-      whatsapp: formData.whatsapp || undefined, message: formData.message || undefined,
-      budgetRange: formData.budgetRange || undefined, preferredLocation: formData.preferredLocation || undefined,
+      fullName: formData.fullName,
+      email: formData.email,
+      phone: formData.phone,
+      whatsapp: formData.whatsapp || undefined,
+      message: formData.message || undefined,
+      budgetRange: formData.budgetRange || undefined,
+      preferredLocation: formData.preferredLocation || undefined,
+      interestedPropertyId: property ? property.id : undefined,
     })
   }
 

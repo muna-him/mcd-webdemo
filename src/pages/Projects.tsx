@@ -5,7 +5,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Helmet } from 'react-helmet-async'
 import { trpc } from '@/providers/trpc'
 import { Skeleton } from '@/components/ui/skeleton'
-import { cn } from '@/lib/utils'
 import {
   Building2,
   Sparkles,
@@ -15,7 +14,6 @@ import {
   Maximize,
   RotateCcw,
   ArrowUpRight,
-  Filter,
 } from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)

@@ -12,8 +12,6 @@ import {
   Images,
   Sparkles,
   Maximize2,
-  Layers,
-  ArrowRight,
   Eye,
 } from "lucide-react";
 

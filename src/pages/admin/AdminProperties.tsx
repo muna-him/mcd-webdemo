@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { DataTable, type DataTableColumn } from "@/components/DataTable";
 import { PropertyForm } from "@/components/admin/PropertyForm";
 import { DeleteConfirm } from "@/components/admin/DeleteConfirm";
-import { Building2, Plus, Pencil, Trash2, Search, MapPin, Sparkles, ExternalLink } from "lucide-react";
+import { Building2, Plus, Pencil, Trash2, Search, MapPin, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
 import type { Property } from "@db/schema";
 

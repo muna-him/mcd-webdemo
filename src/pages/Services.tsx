@@ -246,7 +246,7 @@ export default function Services() {
       <section className="bg-[hsl(40,20%,98%)] py-16 sm:py-24 px-4 sm:px-8 min-h-[60vh]">
         <div className="max-w-[1400px] mx-auto space-y-16">
           <div className="flex flex-col gap-12 sm:gap-16">
-            {services.map((service, index) => (
+            {services.map((service) => (
               <div
                 key={service.id}
                 className="reveal-service cms-card p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start transition-all duration-300 hover:shadow-luxury"

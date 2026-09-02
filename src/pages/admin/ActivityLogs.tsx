@@ -2,7 +2,7 @@ import { trpc } from "@/providers/trpc";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyMedia } from "@/components/ui/empty";
 import { DataTable, type DataTableColumn } from "@/components/DataTable";
-import { Activity, ShieldCheck } from "lucide-react";
+import { Activity } from "lucide-react";
 import type { ActivityLog } from "@db/schema";
 
 export default function AdminActivityLogs() {

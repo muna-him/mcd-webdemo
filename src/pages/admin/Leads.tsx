@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { DataTable, type DataTableColumn } from "@/components/DataTable";
 import { EnquiryStatusUpdater } from "@/components/admin/EnquiryStatusUpdater";
 import { DeleteConfirm } from "@/components/admin/DeleteConfirm";
-import { Handshake, Trash2, Search, Phone, Mail, MessageCircle, Sparkles } from "lucide-react";
+import { Handshake, Trash2, Search, Phone, Mail, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import type { Enquiry } from "@db/schema";
 

@@ -31,7 +31,7 @@ describe("Supabase token validation", () => {
     const options = jwtVerifyMock.mock.calls[0][2];
 
     expect(result).toEqual({ sub: "user-1", email: "user@example.com" });
-    expect(options.algorithms).toEqual(["ES256", "HS256"]);
+    expect(options.algorithms).toEqual(["ES256", "HS256", "RS256"]);
     expect(options.audience).toBe("authenticated");
     expect(options.issuer).toMatch(/\/auth\/v1$/);
   });

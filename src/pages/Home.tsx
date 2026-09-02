@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -137,38 +137,6 @@ function AnimatedCounter({ value, suffix }: { value: number; suffix: string }) {
   )
 }
 
-/* ─── 3D Tilt card ───────────────────────────────────── */
-function use3DTilt() {
-  const ref = useRef<HTMLDivElement>(null)
-
-  const handleMouseMove = useCallback((e: MouseEvent) => {
-    const el = ref.current
-    if (!el) return
-    const rect = el.getBoundingClientRect()
-    const x = (e.clientX - rect.left) / rect.width  - 0.5
-    const y = (e.clientY - rect.top)  / rect.height - 0.5
-    el.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 8}deg) translateZ(8px)`
-  }, [])
-
-  const handleMouseLeave = useCallback(() => {
-    const el = ref.current
-    if (!el) return
-    el.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) translateZ(0px)'
-  }, [])
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    el.addEventListener('mousemove', handleMouseMove)
-    el.addEventListener('mouseleave', handleMouseLeave)
-    return () => {
-      el.removeEventListener('mousemove', handleMouseMove)
-      el.removeEventListener('mouseleave', handleMouseLeave)
-    }
-  }, [handleMouseMove, handleMouseLeave])
-
-  return ref
-}
 
 /* ─── Property Card ──────────────────────────────────── */
 function PropertyCard({ property }: { property: DbProperty }) {

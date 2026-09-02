@@ -52,12 +52,15 @@ const redis = env.upstashRedisUrl && env.upstashRedisToken
   ? new Redis({ url: env.upstashRedisUrl, token: env.upstashRedisToken })
   : null;
 
-setInterval(() => {
+const cleanupTimer = setInterval(() => {
   const now = Date.now();
   for (const [key, entry] of rateLimitStore) {
     if (entry.resetAt <= now) rateLimitStore.delete(key);
   }
 }, 60_000);
+if (cleanupTimer && typeof cleanupTimer === "object" && "unref" in cleanupTimer) {
+  (cleanupTimer as any).unref();
+}
 
 function rateLimit(opts: { windowMs: number; max: number }) {
   return async (c: any, next: any) => {

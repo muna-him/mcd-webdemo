@@ -8,8 +8,6 @@ import {
   Phone,
   Mail,
   MapPin,
-  MessageSquare,
-  ArrowRight,
   CheckCircle2,
   Clock,
   ShieldCheck,

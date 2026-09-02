@@ -2,20 +2,12 @@ import { useEffect } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Helmet } from 'react-helmet-async'
-import { Link } from 'react-router'
 import { BRAND } from '@/const'
 import {
   Sparkles,
-  ShieldCheck,
-  Building2,
-  Award,
-  Users,
   Target,
   Compass,
   CheckCircle2,
-  ArrowRight,
-  TrendingUp,
-  Globe2,
 } from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)

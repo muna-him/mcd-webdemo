@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyMedia } from "@/components/ui/empty";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { DataTable, type DataTableColumn } from "@/components/DataTable";
-import { Users, Shield, Mail } from "lucide-react";
+import { Users, Mail } from "lucide-react";
 import type { User } from "@db/schema";
 
 export default function AdminUsers() {
