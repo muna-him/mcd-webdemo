@@ -34,11 +34,11 @@ export default function About() {
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>('.reveal-about').forEach((el) => {
         gsap.from(el, {
-          y: 35,
+          y: 25,
           opacity: 0,
-          duration: 0.8,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' },
+          duration: 0.6,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: el, start: 'top 93%', once: true },
         })
       })
     })

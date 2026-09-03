@@ -40,13 +40,13 @@ export function useReveal(direction: 'up' | 'down' | 'left' | 'right' = 'up', de
         opacity: 1,
         x: 0,
         y: 0,
-        duration: 1,
+        duration: 0.7,
         delay,
-        ease: 'power3.out',
+        ease: 'power2.out',
         scrollTrigger: {
           trigger: element,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse',
+          start: 'top 93%',
+          once: true,
         },
       }
     );

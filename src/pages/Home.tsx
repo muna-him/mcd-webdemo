@@ -336,8 +336,8 @@ export default function Home() {
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>('.reveal-section').forEach(el => {
         gsap.from(el, {
-          y: 40, opacity: 0, duration: 1, ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' },
+          y: 30, opacity: 0, duration: 0.7, ease: 'power2.out',
+          scrollTrigger: { trigger: el, start: 'top 93%', once: true },
         })
       })
     })

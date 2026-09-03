@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { useReveal } from '@/hooks/useReveal';
+import { trpc } from '@/providers/trpc';
 import { cn } from '@/lib/utils';
-import { CONTACT } from '@/const';
 import {
   Home, Building2, LandPlot, Briefcase,
   MapPin, Wallet, ArrowRight, ArrowLeft,
   CheckCircle2, MessageCircle, Sparkles,
+  Mail, Phone, User, Loader2, AlertCircle
 } from 'lucide-react';
 
 /* ─── Step 1 options ───────────────────────────────── */
@@ -32,21 +33,32 @@ const BUDGET_OPTIONS = [
 ];
 
 const TOTAL_STEPS = 4;
-
 const STEP_LABELS = ['Purpose', 'Location', 'Budget', 'Contact'];
 
 type Answers = {
   purpose: string;
   location: string;
   budget: string;
-  contact: string;
+  fullName: string;
+  phone: string;
+  email: string;
 };
 
 export function PropertyMatchmaker() {
   const [step, setStep] = useState(1);
-  const [answers, setAnswers] = useState<Answers>({ purpose: '', location: '', budget: '', contact: '' });
+  const [answers, setAnswers] = useState<Answers>({
+    purpose: '',
+    location: '',
+    budget: '',
+    fullName: '',
+    phone: '',
+    email: '',
+  });
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const revealRef = useReveal('up');
+
+  const createEnquiry = trpc.enquiry.create.useMutation();
 
   const progress = ((step - 1) / (TOTAL_STEPS - 1)) * 100;
 
@@ -55,15 +67,83 @@ export function PropertyMatchmaker() {
     setTimeout(() => setStep(s => Math.min(s + 1, TOTAL_STEPS)), 280);
   };
 
-  const handleSubmit = () => {
-    if (!answers.contact.trim()) return;
-    setSubmitted(true);
+  const handleSubmit = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (!answers.fullName.trim() || !answers.phone.trim() || !answers.email.trim()) {
+      setError('Please fill in your name, phone/WhatsApp, and email address.');
+      return;
+    }
+    setError(null);
+
+    const fullMessage =
+      `[Property Matchmaker Lead]\n` +
+      `• Looking to: ${answers.purpose || 'General Property Inquiry'}\n` +
+      `• Preferred Location: ${answers.location || 'Flexible'}\n` +
+      `• Budget Range: ${answers.budget || 'Flexible'}\n` +
+      `• Client Name: ${answers.fullName.trim()}\n` +
+      `• Phone/WhatsApp: ${answers.phone.trim()}\n` +
+      `• Email Address: ${answers.email.trim()}`;
+
+    try {
+      await createEnquiry.mutateAsync({
+        fullName: answers.fullName.trim(),
+        email: answers.email.trim(),
+        phone: answers.phone.trim(),
+        whatsapp: answers.phone.trim(),
+        budgetRange: answers.budget || undefined,
+        preferredLocation: answers.location || undefined,
+        message: fullMessage,
+      });
+
+      setSubmitted(true);
+
+      // Auto open WhatsApp concierge in new tab
+      const waMsg = encodeURIComponent(
+        `🌟 *NEW PROPERTY MATCHMAKER INQUIRY*\n` +
+        `━━━━━━━━━━━━━━━━━━━━\n` +
+        `👤 *Client:* ${answers.fullName.trim()}\n` +
+        `📞 *Phone/WhatsApp:* ${answers.phone.trim()}\n` +
+        `✉️ *Email:* ${answers.email.trim()}\n` +
+        `🏠 *Looking to:* ${answers.purpose || 'Not specified'}\n` +
+        `📍 *Location:* ${answers.location || 'Not specified'}\n` +
+        `💰 *Budget:* ${answers.budget || 'Not specified'}\n` +
+        `━━━━━━━━━━━━━━━━━━━━\n` +
+        `_Sent via Mcdavidson Technologies Matchmaker_`
+      );
+      const directWaUrl = `https://wa.me/2348037529210?text=${waMsg}`;
+      window.open(directWaUrl, '_blank', 'noopener,noreferrer');
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Unable to submit your matches. Please check your connection and try again.';
+      setError(message);
+    }
   };
 
-  const whatsappMsg = encodeURIComponent(
-    `Hello! I used the Property Matchmaker and I'm looking for:\n- Purpose: ${answers.purpose}\n- Location: ${answers.location}\n- Budget: ${answers.budget}\n- Contact: ${answers.contact}`
+  const waMsg = encodeURIComponent(
+    `🌟 *NEW PROPERTY MATCHMAKER INQUIRY*\n` +
+    `━━━━━━━━━━━━━━━━━━━━\n` +
+    `👤 *Client:* ${answers.fullName.trim() || 'Client'}\n` +
+    `📞 *Phone/WhatsApp:* ${answers.phone.trim() || 'Provided'}\n` +
+    `✉️ *Email:* ${answers.email.trim() || 'Provided'}\n` +
+    `🏠 *Looking to:* ${answers.purpose || 'General Property'}\n` +
+    `📍 *Location:* ${answers.location || 'Flexible'}\n` +
+    `💰 *Budget:* ${answers.budget || 'Flexible'}\n` +
+    `━━━━━━━━━━━━━━━━━━━━\n` +
+    `_Sent via Mcdavidson Technologies Matchmaker_`
   );
-  const whatsappUrl = `https://wa.me/234${CONTACT.whatsapp[0].replace(/^0/, '')}?text=${whatsappMsg}`;
+  const whatsappUrl = `https://wa.me/2348037529210?text=${waMsg}`;
+
+  const emailSubject = encodeURIComponent(`[New Lead] Property Matchmaker - ${answers.fullName.trim() || 'Client'}`);
+  const emailBody = encodeURIComponent(
+    `New Property Matchmaker Lead received:\n\n` +
+    `Client Name: ${answers.fullName.trim()}\n` +
+    `Phone / WhatsApp: ${answers.phone.trim()}\n` +
+    `Email: ${answers.email.trim()}\n\n` +
+    `Property Purpose: ${answers.purpose}\n` +
+    `Preferred Location: ${answers.location}\n` +
+    `Budget Range: ${answers.budget}\n\n` +
+    `Status: Saved to CMS Leads Dashboard`
+  );
+  const mailtoUrl = `mailto:mcdavidson2000@gmail.com?subject=${emailSubject}&body=${emailBody}`;
 
   return (
     <section
@@ -272,44 +352,94 @@ export function PropertyMatchmaker() {
             </div>
           )}
 
-          {/* Step 4: Contact */}
+          {/* Step 4: Contact Information */}
           {step === 4 && !submitted && (
-            <div key="step4" className="animate-slide-up-fade">
+            <form onSubmit={handleSubmit} key="step4" className="animate-slide-up-fade">
               <StepHeading>Where should we send your curated matches?</StepHeading>
-              <p className="text-white/45 text-sm mb-8 -mt-2">
-                Only verified, high-quality listings that match your criteria.
+              <p className="text-white/45 text-sm mb-6 -mt-2">
+                We'll match your preferences and send your personalized property dossier immediately.
               </p>
-              <div className="flex flex-col gap-4 max-w-md mx-auto">
+
+              {error && (
+                <div className="flex items-center gap-2 p-3.5 mb-5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs sm:text-sm">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{error}</span>
+                </div>
+              )}
+
+              <div className="flex flex-col gap-3.5 max-w-md mx-auto">
+                {/* Full Name */}
                 <div className="relative">
+                  <User className="w-4 h-4 text-amber-400/70 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
-                    id="pm-contact-input"
+                    id="pm-name-input"
                     type="text"
-                    placeholder="Your WhatsApp / Email"
-                    className="w-full bg-white/6 border border-white/12 rounded-xl px-5 py-4 text-white placeholder:text-white/30 outline-none text-base focus:border-amber-400/50 focus:bg-white/10 transition-all"
-                    value={answers.contact}
-                    onChange={e => setAnswers(prev => ({ ...prev, contact: e.target.value }))}
+                    required
+                    placeholder="Your Full Name *"
+                    className="w-full rounded-xl pl-11 pr-4 py-3.5 text-white placeholder:text-white/40 outline-none text-sm sm:text-base border border-white/20 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all shadow-inner"
+                    style={{ backgroundColor: 'rgba(255, 255, 255, 0.08)', color: '#ffffff' }}
+                    value={answers.fullName}
+                    onChange={e => setAnswers(prev => ({ ...prev, fullName: e.target.value }))}
                   />
                 </div>
+
+                {/* WhatsApp / Phone */}
+                <div className="relative">
+                  <Phone className="w-4 h-4 text-amber-400/70 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    id="pm-phone-input"
+                    type="tel"
+                    required
+                    placeholder="WhatsApp / Phone Number *"
+                    className="w-full rounded-xl pl-11 pr-4 py-3.5 text-white placeholder:text-white/40 outline-none text-sm sm:text-base border border-white/20 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all shadow-inner"
+                    style={{ backgroundColor: 'rgba(255, 255, 255, 0.08)', color: '#ffffff' }}
+                    value={answers.phone}
+                    onChange={e => setAnswers(prev => ({ ...prev, phone: e.target.value }))}
+                  />
+                </div>
+
+                {/* Email */}
+                <div className="relative">
+                  <Mail className="w-4 h-4 text-amber-400/70 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    id="pm-email-input"
+                    type="email"
+                    required
+                    placeholder="Email Address *"
+                    className="w-full rounded-xl pl-11 pr-4 py-3.5 text-white placeholder:text-white/40 outline-none text-sm sm:text-base border border-white/20 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all shadow-inner"
+                    style={{ backgroundColor: 'rgba(255, 255, 255, 0.08)', color: '#ffffff' }}
+                    value={answers.email}
+                    onChange={e => setAnswers(prev => ({ ...prev, email: e.target.value }))}
+                  />
+                </div>
+
                 <button
                   id="pm-submit-btn"
-                  onClick={handleSubmit}
-                  disabled={!answers.contact.trim()}
+                  type="submit"
+                  disabled={createEnquiry.isPending || !answers.fullName.trim() || !answers.phone.trim() || !answers.email.trim()}
                   className={cn(
-                    'w-full rounded-xl py-4 font-bold text-sm tracking-widest uppercase transition-all duration-300',
-                    answers.contact.trim()
+                    'w-full rounded-xl py-4 font-bold text-sm tracking-widest uppercase transition-all duration-300 mt-2 flex items-center justify-center gap-2',
+                    answers.fullName.trim() && answers.phone.trim() && answers.email.trim()
                       ? 'text-obsidian cursor-pointer hover:scale-[1.02] active:scale-[0.98]'
                       : 'opacity-40 cursor-not-allowed text-white/60 bg-white/10 border border-white/10'
                   )}
-                  style={answers.contact.trim() ? {
+                  style={answers.fullName.trim() && answers.phone.trim() && answers.email.trim() ? {
                     background: 'linear-gradient(135deg, #C5A355 0%, #F0D080 50%, #C5A355 100%)',
                     boxShadow: '0 8px 32px rgba(197,163,85,0.4)',
                   } : undefined}
                 >
-                  See My Matches →
+                  {createEnquiry.isPending ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Matching Your Properties...
+                    </>
+                  ) : (
+                    'See My Matches →'
+                  )}
                 </button>
               </div>
               <BackButton onClick={() => setStep(3)} />
-            </div>
+            </form>
           )}
 
           {/* Success */}
@@ -318,32 +448,46 @@ export function PropertyMatchmaker() {
               <div className="w-20 h-20 rounded-full bg-green-500/15 border border-green-500/30 flex items-center justify-center mx-auto mb-6">
                 <CheckCircle2 className="w-10 h-10 text-green-400" strokeWidth={1.5} />
               </div>
-              <h3 className="text-2xl font-bold text-white mb-3">You're all set! 🎉</h3>
-              <p className="text-white/55 text-base mb-8 max-w-sm mx-auto leading-relaxed">
-                Our team is curating your personalized property shortlist. You'll hear from us within <strong className="text-white/80">24 hours</strong>.
+              <h3 className="text-2xl font-bold text-white mb-2">Matches Saved Successfully! 🎉</h3>
+              <p className="text-white/60 text-base mb-2 max-w-md mx-auto leading-relaxed">
+                Your criteria have been logged into our client database. Our property desk is reviewing matching titles right now.
+              </p>
+              <p className="text-amber-300/80 text-xs mb-8 max-w-sm mx-auto">
+                Connect directly with our lead concierge to receive instant video walkthroughs and brochures:
               </p>
 
-              {/* Instant WhatsApp CTA */}
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                id="pm-whatsapp-instant"
-                className="inline-flex items-center gap-3 px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase no-underline text-white transition-all duration-300 hover:scale-105"
-                style={{ background: 'linear-gradient(135deg, #16a34a, #22c55e)', boxShadow: '0 8px 32px rgba(22,163,74,0.4)' }}
-              >
-                <MessageCircle className="w-5 h-5" strokeWidth={2} />
-                Chat on WhatsApp Now
-              </a>
+              {/* Direct Actions: WhatsApp + Email */}
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-lg mx-auto">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="pm-whatsapp-instant"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full font-bold text-xs sm:text-sm tracking-wider uppercase no-underline text-white transition-all duration-300 hover:scale-105"
+                  style={{ background: 'linear-gradient(135deg, #16a34a, #22c55e)', boxShadow: '0 8px 32px rgba(22,163,74,0.4)' }}
+                >
+                  <MessageCircle className="w-5 h-5" strokeWidth={2} />
+                  Chat on WhatsApp (+234 803 752 9210)
+                </a>
 
-              {/* Summary pill */}
-              <div className="mt-8 flex flex-wrap gap-3 justify-center">
+                <a
+                  href={mailtoUrl}
+                  id="pm-email-instant"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full font-medium text-xs tracking-wider uppercase no-underline text-white/80 bg-white/10 hover:bg-white/15 border border-white/20 transition-all duration-300"
+                >
+                  <Mail className="w-4 h-4" />
+                  Email Copy (mcdavidson2000@gmail.com)
+                </a>
+              </div>
+
+              {/* Summary pills */}
+              <div className="mt-8 flex flex-wrap gap-2.5 justify-center">
                 {[
                   { label: answers.purpose },
                   { label: answers.location },
                   { label: answers.budget },
                 ].filter(a => a.label).map((a, i) => (
-                  <span key={i} className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-medium"
+                  <span key={i} className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium"
                     style={{ background: 'rgba(197,163,85,0.12)', border: '1px solid rgba(197,163,85,0.25)', color: 'hsl(38 65% 65%)' }}>
                     {a.label}
                   </span>
@@ -369,9 +513,11 @@ function BackButton({ onClick }: { onClick: () => void }) {
   return (
     <button
       onClick={onClick}
+      type="button"
       className="mt-8 inline-flex items-center gap-2 text-xs text-white/35 hover:text-white/60 transition-colors uppercase tracking-widest cursor-pointer bg-transparent border-none"
     >
       <ArrowLeft className="w-3.5 h-3.5" /> Back
     </button>
   );
 }
+
