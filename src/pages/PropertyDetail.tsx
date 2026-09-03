@@ -114,18 +114,31 @@ function ImageGallery({ images, title }: { images: string[]; title: string }) {
   const next = () => setCurrent(i => (i + 1) % images.length)
 
   return (
-    <div className="relative w-full rounded-2xl overflow-hidden group" style={{ aspectRatio: '16/9' }}>
+    <div className="relative w-full rounded-2xl overflow-hidden group bg-neutral-900" style={{ aspectRatio: '16/9' }}>
       {images.map((src, i) => (
-        <img
+        <div
           key={src}
-          src={src}
-          alt={`${title} - image ${i + 1}`}
-          loading={i === 0 ? 'eager' : 'lazy'}
           className={cn(
-            'absolute inset-0 w-full h-full object-cover transition-all duration-700',
-            i === current ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
+            'absolute inset-0 w-full h-full transition-all duration-700',
+            i === current ? 'opacity-100 scale-100 z-10' : 'opacity-0 scale-105 z-0 pointer-events-none'
           )}
-        />
+        >
+          <img
+            src={src}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover blur-lg scale-110 opacity-40 pointer-events-none"
+          />
+          <img
+            src={src}
+            alt={`${title} - image ${i + 1}`}
+            loading={i === 0 ? 'eager' : 'lazy'}
+            onError={(e) => {
+              e.currentTarget.src = '/images/hero-bg.jpg'
+            }}
+            className="relative z-10 w-full h-full object-cover object-center"
+          />
+        </div>
       ))}
       {images.length > 1 && (
         <>
@@ -394,6 +407,7 @@ export default function PropertyDetail() {
   // Build image array: mainImage + any gallery images
   const allImages = [
     property.mainImage,
+    ...(Array.isArray(property.imageGallery) ? property.imageGallery : []),
     ...(Array.isArray((property as any).images) ? (property as any).images : []),
   ].filter(Boolean) as string[]
 
@@ -405,11 +419,14 @@ export default function PropertyDetail() {
       </Helmet>
 
       {/* ─── Hero Image ─────────────────────────────── */}
-      <div className="relative w-full h-[clamp(400px,72vh,760px)] overflow-hidden" style={{ background: 'hsl(220 47% 6%)' }}>
+      <div className="relative w-full h-[clamp(400px,72vh,760px)] overflow-hidden bg-neutral-950">
         <img
           src={property.mainImage}
           alt={`${property.title} – hero`}
-          className="absolute inset-0 w-full h-full object-cover scale-[1.03]"
+          onError={(e) => {
+            e.currentTarget.src = '/images/hero-bg.jpg'
+          }}
+          className="absolute inset-0 w-full h-full object-cover object-center scale-[1.02]"
           style={{ transition: 'transform 8s ease-out' }}
         />
         {/* Depth gradient */}

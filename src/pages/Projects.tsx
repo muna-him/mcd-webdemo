@@ -319,12 +319,23 @@ function PropertyCard({
     >
       <div className="cms-card overflow-hidden transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-luxury border border-border flex flex-col h-full">
         {/* Cover Image Container */}
-        <div className="relative aspect-[4/3] overflow-hidden bg-neutral-200">
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-900">
+          {/* Ambient blur layer */}
+          <img
+            src={property.mainImage}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover blur-md scale-110 opacity-40 pointer-events-none"
+          />
+          {/* Main Photo */}
           <img
             src={property.mainImage}
             alt={property.title}
             loading="lazy"
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+            onError={(e) => {
+              e.currentTarget.src = '/images/hero-bg.jpg';
+            }}
+            className="relative z-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
           />
           {/* Status Badges */}
           <div className="absolute top-3 left-3 z-10">

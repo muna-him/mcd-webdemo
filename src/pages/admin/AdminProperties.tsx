@@ -59,7 +59,10 @@ export default function AdminProperties() {
               src={p.mainImage}
               alt={p.title}
               loading="lazy"
-              className="w-12 h-12 rounded-xl object-cover border border-border shrink-0 shadow-xs"
+              onError={(e) => {
+                e.currentTarget.src = "/images/hero-bg.jpg";
+              }}
+              className="w-12 h-12 rounded-xl object-cover object-center border border-border shrink-0 shadow-xs"
             />
           ) : (
             <div className="w-12 h-12 rounded-xl bg-neutral-100 flex items-center justify-center text-neutral-400 shrink-0">

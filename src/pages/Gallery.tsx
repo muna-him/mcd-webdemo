@@ -99,11 +99,11 @@ function Lightbox({
           </button>
         )}
 
-        <div className="overflow-hidden rounded-3xl border border-white/15 shadow-2xl bg-black/40">
+        <div className="relative flex items-center justify-center max-w-[92vw] max-h-[82vh] overflow-hidden rounded-3xl border border-white/15 shadow-2xl bg-black/80 p-1 sm:p-2">
           <img
             src={images[currentIndex]}
             alt={`Gallery view ${currentIndex + 1}`}
-            className="max-w-full max-h-[75vh] object-contain rounded-2xl animate-in zoom-in-95 duration-300"
+            className="max-w-full max-h-[80vh] w-auto h-auto object-contain rounded-2xl animate-in zoom-in-95 duration-300"
           />
         </div>
 
@@ -365,13 +365,24 @@ export default function Gallery() {
                       <button
                         key={`${album.id}-${index}`}
                         onClick={() => openLightbox(displayImages, index, album.title)}
-                        className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-neutral-200 border border-border/80 cursor-pointer shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                        className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-neutral-900 border border-border/80 cursor-pointer shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                       >
+                        {/* Ambient blur layer */}
+                        <img
+                          src={url}
+                          alt=""
+                          aria-hidden="true"
+                          className="absolute inset-0 w-full h-full object-cover blur-md scale-110 opacity-40 pointer-events-none"
+                        />
+                        {/* Foreground Photo */}
                         <img
                           src={url}
                           alt={`${album.title} - photo ${index + 1}`}
                           loading="lazy"
-                          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                          onError={(e) => {
+                            e.currentTarget.src = '/images/hero-bg.jpg';
+                          }}
+                          className="relative z-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                         />
                         {/* Gradient overlay and zoom icon on hover */}
                         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">

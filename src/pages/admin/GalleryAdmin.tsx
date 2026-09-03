@@ -41,7 +41,10 @@ export default function AdminGallery() {
               src={p.coverImage}
               alt={p.title}
               loading="lazy"
-              className="w-12 h-12 rounded-xl object-cover border border-border shrink-0 shadow-2xs"
+              onError={(e) => {
+                e.currentTarget.src = "/images/hero-bg.jpg";
+              }}
+              className="w-12 h-12 rounded-xl object-cover object-center border border-border shrink-0 shadow-2xs"
             />
           ) : (
             <div className="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">

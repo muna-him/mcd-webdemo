@@ -47,19 +47,30 @@ export function MediaUploader({
 
   if (value) {
     return (
-      <div className="relative group rounded-2xl border border-border/80 overflow-hidden shadow-xs">
+      <div className="relative group rounded-2xl border border-border/80 overflow-hidden shadow-xs bg-neutral-900">
         {isImage ? (
-          <img
-            src={value}
-            alt="Uploaded media"
-            className="w-full h-44 object-cover"
-          />
+          <div className="relative w-full h-48 overflow-hidden">
+            <img
+              src={value}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover blur-md scale-110 opacity-40 pointer-events-none"
+            />
+            <img
+              src={value}
+              alt="Uploaded media"
+              onError={(e) => {
+                e.currentTarget.src = "/images/hero-bg.jpg";
+              }}
+              className="relative z-0 w-full h-full object-cover object-center"
+            />
+          </div>
         ) : (
-          <div className="w-full h-44 flex items-center justify-center bg-neutral-100">
+          <div className="w-full h-48 flex items-center justify-center bg-neutral-100">
             <FileIcon className="size-10 text-neutral-400" />
           </div>
         )}
-        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-10">
           <Button
             variant="destructive"
             size="sm"
@@ -153,21 +164,30 @@ export function MediaGalleryUploader({
   return (
     <div className="space-y-3">
       {value.length > 0 && (
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-3 gap-2.5">
           {value.map((url, index) => (
             <div
               key={`${url}-${index}`}
-              className="relative group rounded-md border overflow-hidden"
+              className="relative group rounded-xl border border-border/80 overflow-hidden bg-neutral-900 h-28"
             >
               <img
                 src={url}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover blur-sm scale-110 opacity-40 pointer-events-none"
+              />
+              <img
+                src={url}
                 alt={`Gallery ${index + 1}`}
-                className="w-full h-24 object-cover"
+                onError={(e) => {
+                  e.currentTarget.src = "/images/hero-bg.jpg";
+                }}
+                className="relative z-0 w-full h-full object-cover object-center"
               />
               <Button
                 variant="destructive"
                 size="icon-sm"
-                className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                className="absolute top-1 right-1 z-10 opacity-0 group-hover:opacity-100 transition-opacity"
                 onClick={() => handleRemove(index)}
                 type="button"
               >
