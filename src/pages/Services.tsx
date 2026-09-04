@@ -1,6 +1,3 @@
-import { useEffect } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router'
 import {
@@ -19,8 +16,6 @@ import {
   PhoneCall,
   type LucideIcon,
 } from 'lucide-react'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const services: {
   id: string
@@ -187,21 +182,6 @@ const services: {
 ]
 
 export default function Services() {
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('.reveal-service').forEach((el) => {
-        gsap.from(el, {
-          y: 25,
-          opacity: 0,
-          duration: 0.6,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: el, start: 'top 93%', once: true },
-        })
-      })
-    })
-    return () => ctx.revert()
-  }, [])
-
   return (
     <>
       <Helmet>

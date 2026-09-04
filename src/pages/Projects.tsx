@@ -1,7 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Helmet } from 'react-helmet-async'
 import { trpc } from '@/providers/trpc'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -15,8 +13,6 @@ import {
   RotateCcw,
   ArrowUpRight,
 } from 'lucide-react'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const priceRanges = [
   { label: 'All Price Ranges', min: 0, max: Infinity },
@@ -82,21 +78,7 @@ export default function Projects() {
     return true
   })
 
-  useEffect(() => {
-    if (isLoading) return
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('.reveal-project').forEach((el) => {
-        gsap.from(el, {
-          y: 25,
-          opacity: 0,
-          duration: 0.6,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: el, start: 'top 93%', once: true },
-        })
-      })
-    })
-    return () => ctx.revert()
-  }, [isLoading, filteredProperties])
+
 
   if (isError) {
     return (

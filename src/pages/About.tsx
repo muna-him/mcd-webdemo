@@ -1,6 +1,3 @@
-import { useEffect } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Helmet } from 'react-helmet-async'
 import { BRAND } from '@/const'
 import {
@@ -9,8 +6,6 @@ import {
   Compass,
   CheckCircle2,
 } from 'lucide-react'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const coreValues = [
   { title: 'Focus', desc: 'We concentrate our resources and technical expertise to deliver exceptional architectural results in every project.' },
@@ -30,21 +25,6 @@ const stats = [
 ]
 
 export default function About() {
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('.reveal-about').forEach((el) => {
-        gsap.from(el, {
-          y: 25,
-          opacity: 0,
-          duration: 0.6,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: el, start: 'top 93%', once: true },
-        })
-      })
-    })
-    return () => ctx.revert()
-  }, [])
-
   return (
     <>
       <Helmet>

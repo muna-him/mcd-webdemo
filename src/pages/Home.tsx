@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Helmet } from 'react-helmet-async'
 import { cn } from '@/lib/utils'
 import { BRAND, CONTACT } from '@/const'
@@ -19,8 +18,6 @@ import {
   BedDouble, Ruler, ShieldCheck,
 } from 'lucide-react'
 import type { AppRouter } from '../../api/router'
-
-gsap.registerPlugin(ScrollTrigger)
 
 type DbProperty = Awaited<ReturnType<AppRouter['property']['featured']>>[number]
 
@@ -288,7 +285,7 @@ function ServiceCard({ icon: Icon, title, desc, index }: { icon: React.ElementTy
 
 /* ─── Why Card ───────────────────────────────────────── */
 function WhyCard({ number, title, desc, icon: Icon }: { number: string; title: string; desc: string; icon: React.ElementType }) {
-  const revealRef = useReveal('up')
+  const revealRef = useReveal()
   return (
     <div ref={revealRef} className="group py-8 px-8 rounded-3xl border border-neutral-100 bg-white transition-all duration-400 hover:shadow-luxury hover:border-primary/15 hover:-translate-y-1">
       <div className="flex items-start gap-5 mb-5">
@@ -325,20 +322,7 @@ export default function Home() {
     if (!content) return
     const ctx = gsap.context(() => {
       gsap.from(Array.from(content.children), {
-        y: 50, opacity: 0, duration: 1.3, stagger: 0.16, ease: 'power4.out', delay: 0.3,
-      })
-    })
-    return () => ctx.revert()
-  }, [])
-
-  // Scroll-reveal for .reveal-section
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('.reveal-section').forEach(el => {
-        gsap.from(el, {
-          y: 30, opacity: 0, duration: 0.7, ease: 'power2.out',
-          scrollTrigger: { trigger: el, start: 'top 93%', once: true },
-        })
+        y: 40, opacity: 0, duration: 1.1, stagger: 0.14, ease: 'power4.out', delay: 0.2,
       })
     })
     return () => ctx.revert()

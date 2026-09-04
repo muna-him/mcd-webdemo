@@ -56,7 +56,7 @@ export function PropertyMatchmaker() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const revealRef = useReveal('up');
+  const revealRef = useReveal();
 
   const createEnquiry = trpc.enquiry.create.useMutation();
 

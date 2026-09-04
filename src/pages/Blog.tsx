@@ -1,7 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Helmet } from 'react-helmet-async'
 import { trpc } from '@/providers/trpc'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -15,8 +13,6 @@ import {
   FileText,
 } from 'lucide-react'
 
-gsap.registerPlugin(ScrollTrigger)
-
 export default function Blog() {
   const [selectedCategory, setSelectedCategory] = useState('All')
   const { data, isLoading, isError } = trpc.blog.list.useQuery()
@@ -28,21 +24,7 @@ export default function Blog() {
     ? blogPosts
     : blogPosts.filter((p) => p.category === selectedCategory)
 
-  useEffect(() => {
-    if (isLoading) return
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('.reveal-blog').forEach((el) => {
-        gsap.from(el, {
-          y: 25,
-          opacity: 0,
-          duration: 0.6,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: el, start: 'top 93%', once: true },
-        })
-      })
-    })
-    return () => ctx.revert()
-  }, [isLoading])
+
 
   if (isError) {
     return (

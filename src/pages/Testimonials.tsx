@@ -1,6 +1,3 @@
-import { useEffect } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router'
 import { trpc } from '@/providers/trpc'
@@ -14,26 +11,10 @@ import {
   FileText,
 } from 'lucide-react'
 
-gsap.registerPlugin(ScrollTrigger)
-
 export default function Testimonials() {
   const { data: testimonials, isLoading, isError } = trpc.testimonial.list.useQuery()
 
-  useEffect(() => {
-    if (isLoading) return
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('.reveal-testimonial').forEach((el) => {
-        gsap.from(el, {
-          y: 25,
-          opacity: 0,
-          duration: 0.6,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: el, start: 'top 93%', once: true },
-        })
-      })
-    })
-    return () => ctx.revert()
-  }, [isLoading])
+
 
   if (isError) {
     return (
