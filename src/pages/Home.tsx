@@ -484,7 +484,7 @@ export default function Home() {
           className="relative z-[2] w-full flex flex-col items-center text-center justify-center gap-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-8 sm:py-12"
         >
           {/* Headline */}
-          <h1 className="text-white max-w-4xl">
+          <h1 className="text-white max-w-5xl text-[clamp(2.5rem,1.9rem+3.8vw,5.25rem)] leading-[1.04] tracking-[-0.02em]">
             Your Dream<br />
             <span className="text-[#E5C57B]">Property</span> Awaits
           </h1>
