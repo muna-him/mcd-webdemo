@@ -346,6 +346,7 @@ export default function Home() {
 
     attemptPlay()
     window.addEventListener('touchstart', attemptPlay, { once: true, passive: true })
+    window.addEventListener('click', attemptPlay, { once: true, passive: true })
 
     let observer: IntersectionObserver | undefined
     if (typeof IntersectionObserver !== 'undefined') {
@@ -364,6 +365,7 @@ export default function Home() {
 
     return () => {
       window.removeEventListener('touchstart', attemptPlay)
+      window.removeEventListener('click', attemptPlay)
       observer?.disconnect()
     }
   }, [posterOnly, videoError])
@@ -448,13 +450,17 @@ export default function Home() {
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="auto"
               poster="/images/hero-bg.webp"
-              onPlaying={() => setVideoPlaying(true)}
-              onError={() => setVideoError(true)}
-              onStalled={() => {
-                if (videoRef.current && videoRef.current.readyState < 2) setVideoError(true)
+              onCanPlay={() => {
+                setVideoPlaying(true)
+                videoRef.current?.play().catch(() => {})
               }}
+              onPlaying={() => setVideoPlaying(true)}
+              onTimeUpdate={() => {
+                if (!videoPlaying) setVideoPlaying(true)
+              }}
+              onError={() => setVideoError(true)}
               className={cn(
                 'relative w-full h-full object-cover transition-opacity duration-500',
                 videoPlaying ? 'opacity-100' : 'opacity-0'
