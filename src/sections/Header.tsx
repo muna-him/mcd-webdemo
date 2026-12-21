@@ -37,7 +37,8 @@ export default function Header() {
     }
   }, [menuOpen])
 
-  const isLight = !isHome || isCompact
+  const isLight = !isHome
+  const useDarkHeader = isHome
 
   const whatsappUrl = `https://wa.me/234${CONTACT.whatsapp[0].replace(/^0/, '')}?text=Hello, I'd like to enquire about a property.`
 
@@ -46,26 +47,22 @@ export default function Header() {
       <header
         className={cn(
           'fixed top-0 left-0 w-full z-50 flex items-center justify-between',
-          'transition-all duration-500 ease-in-out',
-          isCompact
-            ? 'h-16 px-4 md:px-8'
-            : 'h-20 px-4 md:px-8 lg:px-12'
+          'transition-colors duration-300 ease-out px-4 sm:px-6 lg:px-8',
+          isCompact ? 'h-16' : 'h-20'
         )}
         style={{
-          // Frosted glass pill on scroll; transparent on fresh dark hero
-          background: isCompact
-            ? 'rgba(255,255,255,0.88)'
-            : isLight
-              ? 'rgba(255,255,255,0.96)'
-              : 'transparent',
-          backdropFilter: isCompact ? 'blur(20px) saturate(180%)' : isLight ? 'blur(10px)' : 'none',
-          WebkitBackdropFilter: isCompact ? 'blur(20px) saturate(180%)' : isLight ? 'blur(10px)' : 'none',
-          borderBottom: isCompact
-            ? '1px solid rgba(214,211,196,0.4)'
-            : isLight
-              ? '1px solid rgba(214,211,196,0.3)'
-              : '1px solid rgba(255,255,255,0.1)',
-          boxShadow: isCompact ? '0 4px 32px rgba(6,21,45,0.08)' : 'none',
+          background: useDarkHeader
+            ? isCompact
+              ? 'rgba(8, 13, 22, 0.90)'
+              : 'transparent'
+            : 'rgba(255, 255, 255, 0.96)',
+          backdropFilter: isCompact || !useDarkHeader ? 'blur(12px)' : 'none',
+          WebkitBackdropFilter: isCompact || !useDarkHeader ? 'blur(12px)' : 'none',
+          borderBottom: useDarkHeader
+            ? isCompact
+              ? '1px solid rgba(255,255,255,0.10)'
+              : '1px solid rgba(255,255,255,0.08)'
+            : '1px solid rgba(214,211,196,0.45)',
         }}
       >
         {/* Logo */}
@@ -75,7 +72,7 @@ export default function Header() {
           aria-label={`${BRAND.fullName} – Home`}
         >
           <BrandLogo
-            variant={!isCompact && !isLight ? 'light' : 'dark'}
+            variant={useDarkHeader ? 'light' : 'dark'}
             compact={isCompact}
           />
         </Link>
@@ -93,23 +90,15 @@ export default function Header() {
           ))}
         </nav>
 
-        {/* Right Actions: WhatsApp CTA + Hamburger Button */}
+        {/* Right Actions: Single Header CTA + Hamburger Button */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          {/* WhatsApp Concierge */}
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            id="header-whatsapp-cta"
-            aria-label="Contact us on WhatsApp"
-            className={cn(
-              'hidden sm:inline-flex items-center gap-2 px-4 xl:px-5 py-2 xl:py-2.5 rounded-full text-xs font-semibold tracking-widest uppercase no-underline transition-all duration-300',
-              'bg-gradient-to-r from-[#16a34a] to-[#22c55e] text-white shadow-md hover:shadow-lg hover:scale-105 shrink-0'
-            )}
+          <Link
+            to="/contact"
+            id="header-book-tour-cta"
+            className="hidden sm:inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-lg text-xs font-semibold tracking-[0.04em] uppercase no-underline bg-[#C5A355] text-[#080D16] hover:bg-[#d4b263] active:scale-[0.97] transition-all duration-200 shrink-0"
           >
-            <MessageCircle className="w-4 h-4" strokeWidth={2.5} />
-            <span className="hidden md:inline">WhatsApp</span>
-          </a>
+            Book Tour
+          </Link>
 
           {/* Mobile & Tablet Hamburger Toggle Button (visible below lg) */}
           <button
@@ -119,8 +108,8 @@ export default function Header() {
             aria-controls="mobile-menu-overlay"
             id="mobile-menu-toggle"
             className={cn(
-              'lg:hidden flex items-center justify-center w-11 h-11 rounded-full transition-all duration-300 cursor-pointer shrink-0',
-              isLight ? 'text-[#06152D] hover:bg-neutral-100' : 'text-white hover:bg-white/10'
+              'lg:hidden flex items-center justify-center w-11 h-11 rounded-lg transition-colors duration-200 cursor-pointer shrink-0',
+              useDarkHeader ? 'text-white hover:bg-white/10' : 'text-[#080D16] hover:bg-neutral-100'
             )}
           >
             <span

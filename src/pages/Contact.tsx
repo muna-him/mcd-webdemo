@@ -4,7 +4,6 @@ import { CONTACT } from '@/const'
 import { trpc } from '@/providers/trpc'
 import { cn } from '@/lib/utils'
 import {
-  Sparkles,
   Phone,
   Mail,
   MapPin,
@@ -75,29 +74,14 @@ export default function Contact() {
       </Helmet>
 
       {/* ─── Hero Header ─────────────────────────── */}
-      <section className="relative w-full min-h-[46vh] bg-obsidian flex items-center pt-[130px] px-4 sm:px-8 pb-[60px] overflow-hidden">
-        {/* Ambient atmospheric glow orbs matching Projects & Gallery */}
-        <div
-          aria-hidden
-          className="absolute -top-32 -right-32 w-[550px] h-[550px] rounded-full pointer-events-none"
-          style={{ background: "radial-gradient(circle, rgba(197,163,85,0.18) 0%, transparent 70%)" }}
-        />
-        <div
-          aria-hidden
-          className="absolute -bottom-32 -left-32 w-[550px] h-[550px] rounded-full pointer-events-none"
-          style={{ background: "radial-gradient(circle, rgba(37,99,235,0.12) 0%, transparent 70%)" }}
-        />
-
-        <div className="max-w-[1400px] mx-auto w-full relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-[0.2em] border border-gold/40 text-gold bg-gold/10 mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-gold" />
-            Client Concierge & Inquiries
-          </div>
-          <h1 className="text-[clamp(36px,5.5vw,76px)] font-bold tracking-[-0.04em] leading-[1.04] text-white max-w-3xl">
-            Let's Discuss Your Next <span className="gold-text">Property Investment</span>
+      <section className="relative w-full bg-[#080D16] flex items-center pt-[calc(var(--header-h)+2.5rem)] px-4 sm:px-6 lg:px-8 pb-16">
+        <div className="max-w-7xl mx-auto w-full">
+          <p className="eyebrow-dark mb-3">Client Concierge &amp; Inquiries</p>
+          <h1 className="text-white max-w-3xl mb-4">
+            Discuss Your Next <span className="text-[#C5A355]">Property or Project</span>
           </h1>
-          <p className="text-sm sm:text-base leading-relaxed text-white/70 max-w-2xl mt-4">
-            Whether you are booking a private site tour, acquiring serviced residential land, or commissioning a civil project, our executive advisory team is at your service.
+          <p className="text-base leading-relaxed text-white/80 max-w-[65ch]">
+            Book a site inspection, verify land titles, or request a construction quote with our team in Enugu, Abuja, Lagos, and Delta.
           </p>
         </div>
       </section>

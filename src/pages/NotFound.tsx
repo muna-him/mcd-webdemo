@@ -21,7 +21,7 @@ export default function NotFound() {
         </p>
         <Link
           to="/"
-          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-8 py-3.5 rounded-full text-xs font-bold tracking-[0.12em] uppercase no-underline text-[#080D16] bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow transition-transform duration-200 hover:scale-105 active:scale-[0.97]"
+          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-8 py-3.5 rounded-lg text-xs font-semibold tracking-[0.04em] uppercase no-underline text-[#080D16] bg-[#C5A355] hover:bg-[#d4b263] active:scale-[0.97] transition-all duration-200"
         >
           Back to Home <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </Link>

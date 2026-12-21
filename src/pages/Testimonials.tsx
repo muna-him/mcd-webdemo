@@ -4,7 +4,6 @@ import { trpc } from '@/providers/trpc'
 import { Skeleton } from '@/components/ui/skeleton'
 import { QueryErrorState } from '@/components/QueryErrorState'
 import {
-  Sparkles,
   Star,
   Quote,
   MessageSquare,
@@ -42,28 +41,14 @@ export default function Testimonials() {
       </Helmet>
 
       {/* ─── Hero Header ─────────────────────────── */}
-      <section className="relative w-full min-h-[46vh] bg-obsidian flex items-center pt-[130px] px-4 sm:px-8 pb-[60px] overflow-hidden">
-        <div
-          aria-hidden
-          className="absolute -top-32 -right-32 w-[550px] h-[550px] rounded-full pointer-events-none"
-          style={{ background: "radial-gradient(circle, rgba(197,163,85,0.18) 0%, transparent 70%)" }}
-        />
-        <div
-          aria-hidden
-          className="absolute -bottom-32 -left-32 w-[550px] h-[550px] rounded-full pointer-events-none"
-          style={{ background: "radial-gradient(circle, rgba(37,99,235,0.12) 0%, transparent 70%)" }}
-        />
-
-        <div className="max-w-[1400px] mx-auto w-full relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-[0.2em] border border-gold/40 text-gold bg-gold/10 mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-gold" />
-            Client Success Stories
-          </div>
-          <h1 className="text-[clamp(36px,5.5vw,76px)] font-bold tracking-[-0.04em] leading-[1.04] text-white max-w-3xl">
-            What Our Clients <span className="gold-text">Say About Us</span>
+      <section className="relative w-full bg-[#080D16] flex items-center pt-[calc(var(--header-h)+2.5rem)] px-4 sm:px-6 lg:px-8 pb-16">
+        <div className="max-w-7xl mx-auto w-full">
+          <p className="eyebrow-dark mb-3">Client Feedback</p>
+          <h1 className="text-white max-w-3xl mb-4">
+            What Our Clients <span className="text-[#C5A355]">Say About Us</span>
           </h1>
-          <p className="text-sm sm:text-base leading-relaxed text-white/70 max-w-2xl mt-4">
-            Real feedback from property investors, homeowners, and corporate clients who trusted Mcdavidson Technologies with their projects.
+          <p className="text-base leading-relaxed text-white/80 max-w-[65ch]">
+            Feedback from property buyers, homeowners, and corporate clients who worked with Mcdavidson Technologies Limited.
           </p>
         </div>
       </section>
@@ -153,29 +138,21 @@ export default function Testimonials() {
       </section>
 
       {/* ─── Bottom CTA ──────────────────────────── */}
-      <section className="bg-obsidian py-16 sm:py-24 px-4 sm:px-8 relative overflow-hidden text-center">
-        <div
-          aria-hidden
-          className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(circle at 50% 120%, rgba(197,163,85,0.15) 0%, transparent 60%)' }}
-        />
-        <div className="max-w-2xl mx-auto space-y-6 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-[0.2em] border border-gold/40 text-gold bg-gold/10">
-            <Sparkles className="w-3.5 h-3.5 text-gold" />
-            Your Story Matters
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+      <section className="bg-[#080D16] py-16 md:py-24 px-4 sm:px-6 lg:px-8 border-b border-white/10 text-center">
+        <div className="max-w-2xl mx-auto space-y-5">
+          <p className="eyebrow-dark">Your Story Matters</p>
+          <h2 className="text-white">
             Share Your Experience With Us
           </h2>
-          <p className="text-sm sm:text-base leading-relaxed text-white/70">
-            Have you worked with Mcdavidson Technologies? We'd love to hear about your experience and feature your success story.
+          <p className="text-base leading-relaxed text-white/80 max-w-[60ch] mx-auto">
+            Have you worked with Mcdavidson Technologies Limited? We would be glad to hear your feedback.
           </p>
           <div className="flex justify-center gap-4 pt-2">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-obsidian bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow transition-transform hover:scale-105 no-underline"
+              className="inline-flex items-center gap-2 min-h-[44px] px-8 py-3 rounded-lg text-xs font-semibold uppercase tracking-[0.04em] text-[#080D16] bg-[#C5A355] hover:bg-[#d4b263] active:scale-[0.97] transition-all no-underline"
             >
-              <Send className="w-4 h-4" />
+              <Send className="w-4 h-4" aria-hidden="true" />
               <span>Submit Your Testimonial</span>
             </Link>
           </div>

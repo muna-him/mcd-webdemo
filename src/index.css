@@ -3,7 +3,22 @@
 @tailwind utilities;
 
 @layer base {
+  @font-face {
+    font-family: 'Archivo Fallback';
+    src: local('Arial');
+    size-adjust: 103%;
+    ascent-override: 92%;
+    descent-override: 24%;
+    line-gap-override: 0%;
+  }
+
   :root {
+    --header-h: 5rem;
+    --text-h1: clamp(2.25rem, 1.6rem + 3vw, 4rem);
+    --text-h2: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+    --text-h3: 1.25rem;
+    --text-body: 1.0625rem;
+    --text-sm: 0.875rem;
     /* ─── Core Palette ──────────────────── */
     --background:   40 20% 98%;        /* Cashmere White */
     --foreground:   220 40% 8%;        /* Deep Obsidian  */
@@ -63,25 +78,31 @@
   }
 
   body {
-    font-family: 'Outfit', 'Inter', sans-serif;
+    font-family: 'Public Sans Variable', 'Public Sans', 'Archivo Fallback', system-ui, sans-serif;
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
-    line-height: 1.6;
+    font-size: var(--text-body);
+    line-height: 1.65;
   }
 
-  /* Luxury heading font */
+  /* Engineered heading font */
   h1, h2, h3 {
-    font-family: 'Outfit', sans-serif;
-    letter-spacing: -0.03em;
+    font-family: 'Archivo Variable', 'Archivo', 'Archivo Fallback', system-ui, sans-serif;
+    font-stretch: 105%;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
+
+  h1 { font-size: var(--text-h1); line-height: 1.08; font-weight: 700; }
+  h2 { font-size: var(--text-h2); line-height: 1.15; font-weight: 700; }
+  h3 { font-size: var(--text-h3); line-height: 1.25; font-weight: 600; }
 
   p {
     text-wrap: pretty;
   }
 
-  section[id], div[id] {
-    scroll-margin-top: 96px;
+  section[id], div[id], main[id] {
+    scroll-margin-top: var(--header-h);
   }
 
   a:focus-visible,
@@ -138,16 +159,13 @@
 
   /* ─── Gold accent utilities ──────────── */
   .gold-text {
-    background: linear-gradient(135deg, #C5A355 0%, #F0D080 50%, #C5A355 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: #C5A355;
   }
   .border-gold {
     border-color: hsl(var(--gold) / 0.5);
   }
   .bg-gold {
-    background: linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(40 85% 65%) 100%);
+    background-color: #C5A355;
   }
 
   /* ─── Ambient ambient-glow orbs ─────── */
@@ -259,30 +277,32 @@
   .cms-card {
     background: #ffffff;
     border: 1px solid hsl(var(--border));
-    box-shadow: 0 4px 20px -4px rgba(6, 21, 45, 0.05);
-    border-radius: 1rem;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 12px;
+    transition: border-color 0.2s ease-out, transform 0.2s ease-out;
   }
   .cms-card:hover {
-    box-shadow: 0 12px 32px -8px rgba(6, 21, 45, 0.1);
-    border-color: hsl(var(--border));
+    border-color: hsl(var(--gold) / 0.6);
   }
 
   .badge-gold {
-    background: linear-gradient(135deg, hsl(38 65% 52% / 0.14), hsl(38 65% 52% / 0.24));
-    border: 1px solid hsl(38 65% 52% / 0.45);
-    color: #7A5C17;
-    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold tracking-wide;
+    color: #8A691E;
+    @apply inline-flex items-center gap-1.5 text-[13px] font-semibold tracking-[0.08em] uppercase;
   }
 
   .eyebrow-light {
     color: #8A691E;
-    @apply text-xs font-bold tracking-[0.2em] uppercase;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .eyebrow-dark {
-    color: #E5C158;
-    @apply text-xs font-bold tracking-[0.2em] uppercase;
+    color: #C5A355;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .badge-emerald {

@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/lib/supabase";
 import { toast } from "sonner";
-import { Sparkles, ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { Link } from "react-router";
 import { BrandLogo } from "@/components/BrandLogo";
 
@@ -54,10 +54,7 @@ export default function Login() {
             <BrandLogo variant="light" compact />
           </Link>
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase border border-gold/40 text-gold bg-gold/10 mb-2">
-              <Sparkles className="w-3 h-3 text-gold" />
-              Administrative Portal
-            </div>
+            <p className="eyebrow-dark mb-2">Administrative Portal</p>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
               Sign In to MCD CMS
             </h1>

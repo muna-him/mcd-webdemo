@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 import {
   Home, Building2, LandPlot, Briefcase,
   MapPin, Wallet, ArrowRight, ArrowLeft,
-  CheckCircle2, MessageCircle, Sparkles,
+  CheckCircle2, MessageCircle,
   Mail, Phone, User, Loader2, AlertCircle
 } from 'lucide-react';
 
@@ -28,8 +28,8 @@ const LOCATION_OPTIONS = [
 /* ─── Step 3 options ───────────────────────────────── */
 const BUDGET_OPTIONS = [
   { id: 'u50',   label: 'Under ₦50M',      sub: 'Starter & value picks' },
-  { id: '50-200',label: '₦50M – ₦200M',   sub: 'Premium mid-range' },
-  { id: 'ab200', label: 'Above ₦200M',     sub: 'Luxury flagship' },
+  { id: '50-200',label: '₦50M – ₦200M',   sub: 'Mid-range residential' },
+  { id: 'ab200', label: 'Above ₦200M',     sub: 'Large residential & commercial' },
 ];
 
 const TOTAL_STEPS = 4;
@@ -153,51 +153,21 @@ export function PropertyMatchmaker() {
   return (
     <section
       ref={revealRef}
-      className="relative py-24 md:py-32 px-4 md:px-8 overflow-hidden"
-      style={{
-        background: 'linear-gradient(160deg, hsl(220 47% 6%) 0%, hsl(220 40% 10%) 55%, hsl(220 30% 8%) 100%)',
-      }}
+      className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-[#080D16]"
     >
-      {/* Ambient glow orbs */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-      >
-        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[500px] rounded-full opacity-20"
-          style={{ background: 'radial-gradient(circle, hsl(38 65% 52% / 0.35) 0%, transparent 70%)' }} />
-        <div className="absolute -bottom-20 right-0 w-[400px] h-[400px] rounded-full opacity-15"
-          style={{ background: 'radial-gradient(circle, hsl(221 83% 53% / 0.3) 0%, transparent 70%)' }} />
-      </div>
+      <div className="max-w-3xl mx-auto text-center">
+        <p className="eyebrow-dark mb-3">Property Matchmaker</p>
 
-      <div className="relative z-10 max-w-3xl mx-auto text-center">
-        {/* Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 text-xs font-semibold tracking-widest uppercase"
-          style={{
-            background: 'rgba(197,163,85,0.12)',
-            border: '1px solid rgba(197,163,85,0.3)',
-            color: 'hsl(38 65% 65%)',
-          }}
-        >
-          <Sparkles className="w-3.5 h-3.5" />
-          Property Matchmaker
-        </div>
-
-        <h2 className="text-[clamp(30px,5vw,54px)] font-bold text-white mb-4 tracking-[-0.04em] leading-[1.08]">
-          Find your perfect property<br />
-          <span style={{
-            background: 'linear-gradient(135deg, #C5A355 0%, #F0D080 50%, #C5A355 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-          }}>in 60 seconds</span>
+        <h2 className="text-white mb-4">
+          Find the right property <span className="text-[#C5A355]">in 60 seconds</span>
         </h2>
-        <p className="text-white/50 text-base mb-12 max-w-lg mx-auto leading-relaxed">
-          Answer 3 quick questions and get a curated shortlist of verified properties sent directly to you.
+        <p className="text-white/75 text-base mb-10 max-w-[55ch] mx-auto leading-relaxed">
+          Answer three quick questions to receive verified property options that match your location and budget.
         </p>
 
         {/* ─── Progress Track ──────────────────────────── */}
         {!submitted && (
-          <div className="mb-10">
+          <div className="mb-8">
             <div className="flex items-center justify-between mb-3 gap-2">
               {STEP_LABELS.map((label, i) => {
                 const stepNum = i + 1;
@@ -206,31 +176,28 @@ export function PropertyMatchmaker() {
                 return (
                   <div key={label} className="flex flex-col items-center gap-1 flex-1">
                     <div className={cn(
-                      'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border transition-all duration-400',
+                      'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold border transition-colors duration-200',
                       isCompleted
-                        ? 'bg-gradient-to-br from-yellow-400 to-amber-500 text-white border-amber-200/80 scale-110 shadow-[0_0_18px_rgba(245,158,11,0.28)]'
+                        ? 'bg-[#C5A355] text-[#080D16] border-[#C5A355]'
                         : isCurrent
-                          ? 'bg-primary text-white border-amber-200/70 scale-110 shadow-lg shadow-primary/40'
-                          : 'bg-white/8 text-white/30 border-white/20'
+                          ? 'bg-[#C5A355]/15 text-[#C5A355] border-[#C5A355]'
+                          : 'bg-white/5 text-white/45 border-white/20'
                     )}>
                       {isCompleted ? '✓' : stepNum}
                     </div>
                     <span className={cn(
-                      'text-[10px] tracking-wider uppercase transition-colors hidden sm:block',
-                      isCurrent ? 'text-white/80' : isCompleted ? 'text-amber-400/70' : 'text-white/25'
+                      'text-[11px] font-semibold tracking-[0.06em] uppercase transition-colors hidden sm:block',
+                      isCurrent ? 'text-[#C5A355]' : isCompleted ? 'text-white/75' : 'text-white/45'
                     )}>{label}</span>
                   </div>
                 );
               })}
             </div>
             {/* Progress bar */}
-            <div className="h-[3px] bg-white/10 rounded-full overflow-hidden">
+            <div className="h-[2px] bg-white/10 rounded-full overflow-hidden">
               <div
-                className="h-full rounded-full transition-all duration-500 ease-out"
-                style={{
-                  width: `${progress}%`,
-                  background: 'linear-gradient(90deg, hsl(221 83% 53%), hsl(38 65% 52%))',
-                }}
+                className="h-full rounded-full transition-all duration-300 ease-out bg-[#C5A355]"
+                style={{ width: `${progress}%` }}
               />
             </div>
           </div>
@@ -238,14 +205,7 @@ export function PropertyMatchmaker() {
 
         {/* ─── Card ───────────────────────────────────── */}
         <div
-          className="rounded-2xl sm:rounded-3xl p-4 sm:p-8 md:p-12 text-left"
-          style={{
-            background: 'rgba(255,255,255,0.05)',
-            backdropFilter: 'blur(24px) saturate(180%)',
-            WebkitBackdropFilter: 'blur(24px) saturate(180%)',
-            border: '1px solid rgba(255,255,255,0.1)',
-            boxShadow: '0 32px 80px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08)',
-          }}
+          className="rounded-xl p-5 sm:p-8 md:p-10 text-left bg-[#0F1722] border border-white/12"
         >
           {/* Step 1: Purpose */}
           {step === 1 && !submitted && (
@@ -429,15 +389,11 @@ export function PropertyMatchmaker() {
                   type="submit"
                   disabled={createEnquiry.isPending || !answers.fullName.trim() || !answers.phone.trim() || !answers.email.trim()}
                   className={cn(
-                    'w-full rounded-xl py-4 font-bold text-sm tracking-widest uppercase transition-all duration-300 mt-2 flex items-center justify-center gap-2',
+                    'w-full rounded-lg min-h-[48px] py-3.5 font-semibold text-sm tracking-[0.04em] uppercase transition-all duration-200 mt-2 flex items-center justify-center gap-2 active:scale-[0.97]',
                     answers.fullName.trim() && answers.phone.trim() && answers.email.trim()
-                      ? 'text-obsidian cursor-pointer hover:scale-[1.02] active:scale-[0.98]'
+                      ? 'text-[#080D16] bg-[#C5A355] hover:bg-[#d4b263] cursor-pointer'
                       : 'opacity-40 cursor-not-allowed text-white/60 bg-white/10 border border-white/10'
                   )}
-                  style={answers.fullName.trim() && answers.phone.trim() && answers.email.trim() ? {
-                    background: 'linear-gradient(135deg, #C5A355 0%, #F0D080 50%, #C5A355 100%)',
-                    boxShadow: '0 8px 32px rgba(197,163,85,0.4)',
-                  } : undefined}
                 >
                   {createEnquiry.isPending ? (
                     <>
@@ -459,7 +415,7 @@ export function PropertyMatchmaker() {
               <div className="w-20 h-20 rounded-full bg-green-500/15 border border-green-500/30 flex items-center justify-center mx-auto mb-6">
                 <CheckCircle2 className="w-10 h-10 text-green-400" strokeWidth={1.5} />
               </div>
-              <h3 className="text-2xl font-bold text-white mb-2">Matches Saved Successfully! 🎉</h3>
+              <h3 className="text-2xl font-bold text-white mb-2">Matches Saved Successfully</h3>
               <p className="text-white/60 text-base mb-2 max-w-md mx-auto leading-relaxed">
                 Your criteria have been logged into our client database. Our property desk is reviewing matching titles right now.
               </p>

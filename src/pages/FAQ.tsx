@@ -6,7 +6,6 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { QueryErrorState } from '@/components/QueryErrorState'
 import { cn } from '@/lib/utils'
 import {
-  Sparkles,
   ChevronDown,
   HelpCircle,
   MessageCircle,
@@ -54,28 +53,14 @@ export default function FAQ() {
       </Helmet>
 
       {/* ─── Hero Header ─────────────────────────── */}
-      <section className="relative w-full min-h-[46vh] bg-obsidian flex items-center pt-[130px] px-4 sm:px-8 pb-[60px] overflow-hidden">
-        <div
-          aria-hidden
-          className="absolute -top-32 -right-32 w-[550px] h-[550px] rounded-full pointer-events-none"
-          style={{ background: "radial-gradient(circle, rgba(197,163,85,0.18) 0%, transparent 70%)" }}
-        />
-        <div
-          aria-hidden
-          className="absolute -bottom-32 -left-32 w-[550px] h-[550px] rounded-full pointer-events-none"
-          style={{ background: "radial-gradient(circle, rgba(37,99,235,0.12) 0%, transparent 70%)" }}
-        />
-
-        <div className="max-w-[1400px] mx-auto w-full relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-[0.2em] border border-gold/40 text-gold bg-gold/10 mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-gold" />
-            Help Center & Knowledge Base
-          </div>
-          <h1 className="text-[clamp(36px,5.5vw,76px)] font-bold tracking-[-0.04em] leading-[1.04] text-white max-w-3xl">
-            Frequently Asked <span className="gold-text">Questions</span>
+      <section className="relative w-full bg-[#080D16] flex items-center pt-[calc(var(--header-h)+2.5rem)] px-4 sm:px-6 lg:px-8 pb-16">
+        <div className="max-w-7xl mx-auto w-full">
+          <p className="eyebrow-dark mb-3">Help Center</p>
+          <h1 className="text-white max-w-3xl mb-4">
+            Frequently Asked <span className="text-[#C5A355]">Questions</span>
           </h1>
-          <p className="text-sm sm:text-base leading-relaxed text-white/70 max-w-2xl mt-4">
-            Find quick answers to common questions about property purchases, construction timelines, payment plans, and more.
+          <p className="text-base leading-relaxed text-white/80 max-w-[65ch]">
+            Answers to common questions about property purchases, title verification, construction timelines, and payment plans.
           </p>
         </div>
       </section>

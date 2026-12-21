@@ -76,16 +76,7 @@ export function SearchWidget() {
 
   return (
     <div
-      className="w-full max-w-4xl mx-auto"
-      style={{
-        background: 'rgba(255,255,255,0.9)',
-        backdropFilter: 'blur(24px) saturate(180%)',
-        WebkitBackdropFilter: 'blur(24px) saturate(180%)',
-        borderRadius: '20px',
-        boxShadow: '0 32px 80px rgba(6,21,45,0.20), 0 4px 16px rgba(6,21,45,0.08)',
-        border: '1px solid rgba(255,255,255,0.8)',
-        overflow: 'hidden',
-      }}
+      className="w-full max-w-4xl mx-auto rounded-xl bg-white border border-neutral-200 overflow-hidden"
     >
       {/* ─── Tab Bar ─────────────────────────── */}
       <div className="flex items-center border-b border-neutral-100 px-2 pt-2 overflow-x-auto scrollbar-none">
@@ -180,11 +171,7 @@ export function SearchWidget() {
           <button
             id="search-submit-btn"
             type="submit"
-            className="sm:col-span-2 md:col-span-1 flex items-center justify-center gap-2 min-h-[48px] px-6 sm:px-8 py-3 rounded-xl font-bold text-xs sm:text-sm tracking-widest uppercase text-white transition-all duration-200 hover:scale-[1.02] active:scale-[0.97] w-full cursor-pointer"
-            style={{
-              background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(221 83% 45%))',
-              boxShadow: '0 4px 20px hsl(221 83% 53% / 0.4)',
-            }}
+            className="sm:col-span-2 md:col-span-1 flex items-center justify-center gap-2 min-h-[48px] px-6 sm:px-8 py-3 rounded-lg font-semibold text-xs sm:text-sm tracking-[0.04em] uppercase bg-[#C5A355] text-[#080D16] hover:bg-[#d4b263] active:scale-[0.97] transition-all duration-200 w-full cursor-pointer"
           >
             <Search className="w-4 h-4" strokeWidth={2.5} aria-hidden="true" />
             Search

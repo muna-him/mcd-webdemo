@@ -18,6 +18,8 @@
     "smoke:production": "node scripts/production-smoke.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/public-sans": "^5.3.1",
     "@hono/node-server": "^1.14.3",
     "@hookform/resolvers": "^5.2.2",
     "@netlify/functions": "^5.3.0",

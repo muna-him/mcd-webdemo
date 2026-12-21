@@ -37,7 +37,7 @@ export function QueryErrorState({
         type="button"
         onClick={onRetry}
         disabled={isRetrying}
-        className="inline-flex items-center justify-center gap-2 min-h-[44px] px-7 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-obsidian bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow transition-transform hover:scale-105 disabled:opacity-60 cursor-pointer"
+        className="inline-flex items-center justify-center gap-2 min-h-[44px] px-7 py-3 rounded-lg text-xs font-semibold uppercase tracking-[0.04em] text-[#080D16] bg-[#C5A355] hover:bg-[#d4b263] active:scale-[0.97] transition-all disabled:opacity-60 cursor-pointer"
       >
         <RefreshCw className={`w-4 h-4 ${isRetrying ? 'animate-spin' : ''}`} aria-hidden="true" />
         {isRetrying ? 'Retrying...' : 'Try again'}

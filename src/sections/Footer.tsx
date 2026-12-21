@@ -7,54 +7,39 @@ import {
   BookOpen, MessageCircle, LayoutDashboard,
   FolderOpen, BriefcaseBusiness, LineChart,
   PaintbrushVertical, FlaskConical, ClipboardList,
-  ChevronRight, Sparkles, ShieldCheck,
+  ChevronRight, ShieldCheck,
 } from 'lucide-react'
 
 export default function Footer() {
   return (
     <footer
       id="footer"
-      className="bg-obsidian text-white overflow-hidden relative"
+      className="bg-[#080D16] text-white relative"
     >
-      {/* Ambient glow — consistent with page heroes */}
-      <div
-        aria-hidden
-        className="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(197,163,85,0.10) 0%, transparent 70%)" }}
-      />
-      <div
-        aria-hidden
-        className="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(37,99,235,0.07) 0%, transparent 70%)" }}
-      />
-
       {/* ─── Top CTA Banner ──────────────────────── */}
-      <div className="relative z-10 border-b border-white/8">
-        <div className="max-w-7xl mx-auto w-full px-6 py-10 sm:py-14 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="max-w-lg">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] border border-gold/30 text-gold bg-gold/8 mb-3">
-              <Sparkles className="w-3 h-3 text-gold" />
-              Start Your Investment Journey
-            </div>
-            <p className="text-lg sm:text-xl font-bold text-white tracking-tight leading-snug">
-              Ready to secure premium property in Nigeria?
+      <div className="border-b border-white/10">
+        <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div className="max-w-[60ch] space-y-2">
+            <p className="eyebrow-dark">Get Started</p>
+            <p className="text-xl sm:text-2xl font-bold text-white tracking-[-0.01em] leading-snug">
+              Looking for verified property or construction in Nigeria?
             </p>
-            <p className="text-xs text-white/50 mt-1">
-              Speak with our advisory team for verified listings and flexible payment plans.
+            <p className="text-sm text-white/75 leading-relaxed">
+              Speak with our team about verified titles, residential estates, and civil building projects.
             </p>
           </div>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-obsidian bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow transition-transform hover:scale-105 no-underline shrink-0"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-7 py-3 rounded-lg text-xs font-semibold uppercase tracking-[0.04em] text-[#080D16] bg-[#C5A355] hover:bg-[#d4b263] active:scale-[0.97] transition-all no-underline shrink-0"
           >
-            <Phone className="w-4 h-4" />
+            <Phone className="w-4 h-4" aria-hidden="true" />
             <span>Book a Consultation</span>
           </Link>
         </div>
       </div>
 
       {/* ─── Main Content Grid ───────────────────── */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 pt-14 pb-20 sm:pb-10">
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-14 pb-24">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 lg:gap-x-12 gap-y-10 pb-12 border-b border-white/8">
           {/* Brand Column */}
           <div className="flex flex-col">

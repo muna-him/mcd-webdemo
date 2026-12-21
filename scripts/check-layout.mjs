@@ -113,6 +113,59 @@ async function run() {
           }
         }
 
+        // Check fixed/sticky elements overlapping each other
+        const fixedSticky = Array.from(document.querySelectorAll('header, nav, div, section, button, a'))
+          .filter((el) => {
+            const s = window.getComputedStyle(el);
+            if (s.display === 'none' || s.visibility === 'hidden') return false;
+            return s.position === 'fixed' || s.position === 'sticky';
+          })
+          .map((el) => ({
+            tag: el.tagName.toLowerCase() + (el.id ? '#' + el.id : ''),
+            r: el.getBoundingClientRect(),
+          }))
+          .filter((item) => item.r.width > 0 && item.r.height > 0);
+
+        const fixedOverlaps = [];
+        for (let i = 0; i < fixedSticky.length; i++) {
+          for (let j = i + 1; j < fixedSticky.length; j++) {
+            const a = fixedSticky[i].r;
+            const b = fixedSticky[j].r;
+            const overlapX = a.left < b.right - 2 && a.right > b.left + 2;
+            const overlapY = a.top < b.bottom - 2 && a.bottom > b.top + 2;
+            if (overlapX && overlapY && !fixedSticky[i].tag.includes('header') && !fixedSticky[j].tag.includes('header')) {
+              fixedOverlaps.push(`${fixedSticky[i].tag} overlaps ${fixedSticky[j].tag}`);
+            }
+          }
+        }
+
+        // Check text clipped by overflow: hidden (scrollHeight > clientHeight + 2)
+        const clippedTexts = [];
+        for (const el of document.querySelectorAll('main p, main h1, main h2, main h3, main span, footer p')) {
+          const s = window.getComputedStyle(el);
+          if (s.display === 'none' || s.visibility === 'hidden') continue;
+          if ((s.overflowY === 'hidden' || s.overflow === 'hidden') && !s.webkitLineClamp && el.clientHeight > 0) {
+            if (el.scrollHeight > el.clientHeight + 3) {
+              clippedTexts.push(`${el.tagName.toLowerCase()} (scrollH=${el.scrollHeight} > clientH=${el.clientHeight})`);
+            }
+          }
+        }
+
+        // Check for hard gradient/glow edge: any decorative orb/gradient child extending past section bottom
+        const hardEdges = [];
+        for (const sec of document.querySelectorAll('main section, footer')) {
+          const secRect = sec.getBoundingClientRect();
+          for (const child of sec.querySelectorAll('div')) {
+            const cs = window.getComputedStyle(child);
+            if (cs.position === 'absolute' && (cs.backgroundImage.includes('radial-gradient') || cs.filter.includes('blur'))) {
+              const cr = child.getBoundingClientRect();
+              if (cr.bottom > secRect.bottom + 4 && cs.maskImage === 'none') {
+                hardEdges.push(`${sec.tagName.toLowerCase()} orb extends past bottom`);
+              }
+            }
+          }
+        }
+
         const brokenImgs = Array.from(document.querySelectorAll('img'))
           .filter((img) => {
             const s = window.getComputedStyle(img);
@@ -137,6 +190,9 @@ async function run() {
           vw,
           outOfBounds: outOfBounds.slice(0, 5),
           headerOverlap,
+          fixedOverlaps,
+          clippedTexts: clippedTexts.slice(0, 5),
+          hardEdges,
           brokenImgs,
           videoCheck,
         };
@@ -150,6 +206,15 @@ async function run() {
       }
       if (report.headerOverlap) {
         failures.push(`[${route} @ ${w}px] H1 overlaps fixed header`);
+      }
+      if (report.fixedOverlaps.length > 0) {
+        failures.push(`[${route} @ ${w}px] Fixed/sticky overlap: ${report.fixedOverlaps.join(', ')}`);
+      }
+      if (report.clippedTexts.length > 0) {
+        failures.push(`[${route} @ ${w}px] Clipped text: ${report.clippedTexts.join(', ')}`);
+      }
+      if (report.hardEdges.length > 0) {
+        failures.push(`[${route} @ ${w}px] Hard gradient/glow edge: ${report.hardEdges.join(', ')}`);
       }
       if (report.brokenImgs.length > 0) {
         failures.push(`[${route} @ ${w}px] Broken images: ${report.brokenImgs.join(', ')}`);

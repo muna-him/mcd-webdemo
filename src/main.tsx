@@ -1,3 +1,5 @@
+import '@fontsource-variable/archivo'
+import '@fontsource-variable/public-sans'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import { TRPCProvider } from '@/providers/trpc'

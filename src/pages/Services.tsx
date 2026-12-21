@@ -10,7 +10,6 @@ import {
   Wheat,
   Wrench,
   Truck,
-  Sparkles,
   ArrowRight,
   CheckCircle2,
   PhoneCall,
@@ -196,29 +195,14 @@ export default function Services() {
       </Helmet>
 
       {/* ─── Hero Header ─────────────────────────── */}
-      <section className="relative w-full min-h-[46vh] bg-obsidian flex items-center pt-[130px] px-4 sm:px-8 pb-[60px] overflow-hidden">
-        {/* Ambient atmospheric glow orbs matching Projects & Gallery */}
-        <div
-          aria-hidden
-          className="absolute -top-32 -right-32 w-[550px] h-[550px] rounded-full pointer-events-none"
-          style={{ background: "radial-gradient(circle, rgba(197,163,85,0.18) 0%, transparent 70%)" }}
-        />
-        <div
-          aria-hidden
-          className="absolute -bottom-32 -left-32 w-[550px] h-[550px] rounded-full pointer-events-none"
-          style={{ background: "radial-gradient(circle, rgba(37,99,235,0.12) 0%, transparent 70%)" }}
-        />
-
-        <div className="max-w-[1400px] mx-auto w-full relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-[0.2em] border border-gold/40 text-gold bg-gold/10 mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-gold" />
-            Comprehensive Capabilities
-          </div>
-          <h1 className="text-[clamp(36px,5.5vw,76px)] font-bold tracking-[-0.04em] leading-[1.04] text-white max-w-3xl">
-            Integrated Solutions for <span className="gold-text">Modern Infrastructure</span>
+      <section className="relative w-full bg-[#080D16] flex items-center pt-[calc(var(--header-h)+2.5rem)] px-4 sm:px-6 lg:px-8 pb-16">
+        <div className="max-w-7xl mx-auto w-full">
+          <p className="eyebrow-dark mb-3">Comprehensive Capabilities</p>
+          <h1 className="text-white max-w-3xl mb-4">
+            Integrated Solutions for <span className="text-[#C5A355]">Modern Infrastructure</span>
           </h1>
-          <p className="text-sm sm:text-base leading-relaxed text-white/70 max-w-2xl mt-4">
-            From structural engineering and luxury property brokerage to paint manufacturing and haulage, our multidimensional expertise powers sustainable developments across Nigeria.
+          <p className="text-base leading-relaxed text-white/80 max-w-[65ch]">
+            From structural engineering and verified property brokerage to paint manufacturing and haulage, our teams deliver projects across Nigeria.
           </p>
         </div>
       </section>
@@ -288,29 +272,21 @@ export default function Services() {
       </section>
 
       {/* ─── Bottom CTA ──────────────────────────── */}
-      <section className="bg-obsidian py-16 sm:py-24 px-4 sm:px-8 relative overflow-hidden text-center">
-        <div
-          aria-hidden
-          className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(circle at 50% 120%, rgba(197,163,85,0.15) 0%, transparent 60%)' }}
-        />
-        <div className="reveal-service max-w-2xl mx-auto space-y-6 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-[0.2em] border border-gold/40 text-gold bg-gold/10">
-            <Sparkles className="w-3.5 h-3.5 text-gold" />
-            Custom Advisory
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-            Need a Bespoke Engineering or Real Estate Solution?
+      <section className="bg-[#080D16] py-16 md:py-24 px-4 sm:px-6 lg:px-8 border-b border-white/10 text-center">
+        <div className="reveal-service max-w-2xl mx-auto space-y-5">
+          <p className="eyebrow-dark">Custom Advisory</p>
+          <h2 className="text-white">
+            Need a Custom Engineering or Real Estate Solution?
           </h2>
-          <p className="text-sm sm:text-base leading-relaxed text-white/70">
+          <p className="text-base leading-relaxed text-white/80 max-w-[60ch] mx-auto">
             Every project has distinct technical and financial requirements. Speak with our principal engineers and property consultants today.
           </p>
           <div className="flex justify-center gap-4 pt-2">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-obsidian bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow transition-transform hover:scale-105 no-underline"
+              className="inline-flex items-center gap-2 min-h-[44px] px-8 py-3 rounded-lg text-xs font-semibold uppercase tracking-[0.04em] text-[#080D16] bg-[#C5A355] hover:bg-[#d4b263] active:scale-[0.97] transition-all no-underline"
             >
-              <PhoneCall className="w-4 h-4" />
+              <PhoneCall className="w-4 h-4" aria-hidden="true" />
               <span>Contact Us Today</span>
             </Link>
           </div>

@@ -400,9 +400,9 @@ export default function Home() {
         })}</script>
       </Helmet>
 
-      {/* ─── Floating CTA ──────────────────────────── */}
+      {/* ─── Floating WhatsApp CTA ──────────────────── */}
       <div
-        className="fixed z-40 flex flex-col items-end gap-2.5 sm:gap-3"
+        className="fixed z-40"
         style={{
           bottom: 'max(1.25rem, env(safe-area-inset-bottom))',
           right: 'max(1.25rem, env(safe-area-inset-right))',
@@ -414,23 +414,15 @@ export default function Home() {
           rel="noopener noreferrer"
           id="floating-whatsapp-cta"
           aria-label="Chat on WhatsApp"
-          className="group w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center no-underline text-white transition-all duration-300 hover:scale-110 hover:shadow-xl"
-          style={{ background: 'linear-gradient(135deg, #16a34a, #22c55e)', boxShadow: '0 8px 32px rgba(22,163,74,0.45)' }}
+          className="w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center no-underline text-white bg-[#16a34a] hover:bg-[#15803d] transition-colors duration-200 shadow-md"
           title="Chat on WhatsApp"
         >
-          <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={2} />
+          <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={2} aria-hidden="true" />
         </a>
-        <Link
-          to="/contact"
-          id="floating-book-tour-cta"
-          className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase no-underline text-[#080D16] bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow transition-transform duration-300 hover:scale-105"
-        >
-          Book Tour
-        </Link>
       </div>
 
       {/* ─── Hero Section ──────────────────────────── */}
-      <section ref={heroRef} className="relative w-full min-h-[100svh] sm:min-h-screen pt-28 pb-16 sm:pt-32 sm:pb-20 overflow-hidden bg-obsidian flex items-center justify-center">
+      <section ref={heroRef} className="relative w-full min-h-[100svh] pt-[calc(var(--header-h)+2rem)] pb-16 sm:pb-20 overflow-hidden bg-[#080D16] flex items-center justify-center">
         {/* Video / Poster + parallax */}
         <div ref={parallaxRef} className="absolute inset-0 w-full h-[120%] -top-[10%]">
           <img
@@ -466,34 +458,25 @@ export default function Home() {
               <source src="/videos/hero-video.mp4" type="video/mp4" />
             </video>
           )}
-          {/* Multi-layer gradient overlay for crisp text legibility */}
+          {/* Smooth gradient fading cleanly into #080D16 base before section edge */}
           <div className="absolute inset-0" style={{
-            background: 'linear-gradient(160deg, rgba(8,13,22,0.82) 0%, rgba(8,13,22,0.48) 45%, rgba(8,13,22,0.84) 100%)'
+            background: 'linear-gradient(to bottom, rgba(8,13,22,0.78) 0%, rgba(8,13,22,0.52) 45%, #080D16 100%)'
           }} />
         </div>
 
         {/* Hero Content */}
         <div
           ref={contentRef}
-          className="relative z-[2] w-full flex flex-col items-center text-center justify-center gap-6 sm:gap-7 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-10 sm:py-16"
+          className="relative z-[2] w-full flex flex-col items-center text-center justify-center gap-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-8 sm:py-12"
         >
           {/* Headline */}
-          <h1 className="text-[clamp(34px,5.5vw,72px)] font-extrabold tracking-[-0.04em] leading-[1.04] text-white max-w-4xl">
-            Verified{' '}
-            <span style={{
-              background: 'linear-gradient(135deg, #C5A355 0%, #F0D080 50%, #C5A355 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-            }}>
-              Real Estate
-            </span>{' '}
-            &amp; Civil Construction
+          <h1 className="text-white max-w-4xl">
+            Verified <span className="text-[#C5A355]">Real Estate</span> &amp; Civil Construction
           </h1>
 
           {/* Sub */}
-          <p className="text-base sm:text-lg font-normal leading-[1.65] text-white/85 max-w-[65ch] px-2">
-            Mcdavidson Technologies Limited — delivering verified property developments, structural engineering, architectural painting, chemical manufacturing, consultancy, and agribusiness across Nigeria.
+          <p className="text-base sm:text-[17px] font-normal leading-[1.65] text-white/85 max-w-[65ch] px-2">
+            Mcdavidson Technologies Limited builds homes, commercial complexes, and civil infrastructure, alongside verified property sales, architectural painting, chemical manufacturing, consultancy, and agribusiness across Nigeria.
           </p>
 
           {/* Search Widget */}
@@ -526,23 +509,14 @@ export default function Home() {
       <ActivityTicker />
 
       {/* ─── Stats Bar ──────────────────────────────── */}
-      <section className="relative bg-white border-b border-neutral-100 py-10 sm:py-14 px-4 sm:px-6 md:px-8 lg:px-12 overflow-hidden">
-        {/* Subtle background accent */}
-        <div className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse at 50% 120%, hsl(38 65% 52% / 0.04) 0%, transparent 70%)' }} />
-        <div className="reveal-section max-w-[1400px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-10">
+      <section className="relative bg-white border-b border-neutral-200 py-12 px-4 sm:px-6 lg:px-8">
+        <div className="reveal-section max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-10">
           {stats.map((stat) => (
-            <div key={stat.label} className="text-center group p-2">
-              <p className="text-[clamp(32px,5vw,64px)] font-bold tracking-[-0.04em] leading-none transition-transform duration-300 group-hover:scale-110"
-                style={{
-                  background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(38 65% 52%))',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                }}>
+            <div key={stat.label} className="text-center p-2">
+              <p className="text-[clamp(32px,4vw,52px)] font-bold font-heading tracking-[-0.01em] leading-none text-[#080D16] tabular-nums">
                 <AnimatedCounter value={stat.value} suffix={stat.suffix} />
               </p>
-              <p className="text-[11px] sm:text-xs font-semibold text-neutral-400 tracking-[0.14em] uppercase mt-2.5 sm:mt-3">{stat.label}</p>
+              <p className="text-xs font-semibold text-neutral-600 tracking-[0.08em] uppercase mt-2.5">{stat.label}</p>
             </div>
           ))}
         </div>
@@ -623,11 +597,11 @@ export default function Home() {
               <p className="eyebrow-light mb-3 sm:mb-4">
                 Handpicked
               </p>
-              <h2 className="text-[clamp(28px,4.5vw,56px)] font-bold tracking-[-0.035em] leading-[1.08] text-neutral-900">
+              <h2 className="text-neutral-900 mb-3">
                 Featured Properties
               </h2>
-              <p className="text-neutral-600 text-sm sm:text-base mt-2 sm:mt-3 font-medium">
-                Curated listings across our prime locations — all verified.
+              <p className="text-neutral-600 text-base font-normal">
+                Verified residential and commercial listings across our key locations.
               </p>
             </div>
             <Link
@@ -681,36 +655,27 @@ export default function Home() {
       </section>
 
       {/* ─── Services ─────────────────────────────────── */}
-      <section className="py-16 sm:py-24 lg:py-[120px] px-4 sm:px-6 md:px-8 lg:px-12 relative overflow-hidden"
-        style={{ background: 'hsl(220 47% 6%)' }}>
-        {/* Orb */}
-        <div aria-hidden className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse, rgba(197,163,85,0.06) 0%, transparent 70%)' }} />
-
-        <div className="max-w-[1400px] mx-auto relative z-10">
-          <div className="reveal-section text-center mb-10 sm:mb-16">
-            <p className="text-[11px] font-bold tracking-[0.28em] uppercase mb-3 sm:mb-5" style={{ color: 'hsl(38 65% 60%)' }}>What We Do</p>
-            <h2 className="text-[clamp(30px,5vw,64px)] font-bold tracking-[-0.04em] leading-none text-white">
+      <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-[#080D16]">
+        <div className="max-w-7xl mx-auto">
+          <div className="reveal-section text-center mb-12">
+            <p className="eyebrow-dark mb-3">What We Do</p>
+            <h2 className="text-white">
               Our Services
             </h2>
           </div>
 
-          <div className="reveal-section grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="reveal-section grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((service, i) => (
               <ServiceCard key={service.title} index={i} {...service} />
             ))}
           </div>
 
-          <div className="text-center mt-12 sm:mt-16">
+          <div className="text-center mt-12">
             <Link
               to="/services"
-              className="inline-flex items-center gap-3 px-8 sm:px-10 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm font-bold tracking-widest uppercase no-underline text-obsidian transition-all duration-300 hover:scale-105 hover:shadow-gold-glow"
-              style={{
-                background: 'linear-gradient(135deg, #C5A355 0%, #F0D080 50%, #C5A355 100%)',
-                backgroundSize: '200% auto',
-              }}
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-8 py-3 rounded-lg text-xs font-semibold tracking-[0.04em] uppercase no-underline text-[#080D16] bg-[#C5A355] hover:bg-[#d4b263] active:scale-[0.97] transition-all duration-200"
             >
-              All Services <ArrowRight className="w-4 h-4" />
+              All Services <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -719,14 +684,14 @@ export default function Home() {
       {/* ─── Why Choose Us ────────────────────────────── */}
       <section className="bg-white py-16 md:py-24 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="reveal-section text-center mb-10 sm:mb-16">
-            <p className="eyebrow-light mb-3 sm:mb-5">Why Us</p>
-            <h2 className="text-[clamp(28px,4.5vw,56px)] font-bold tracking-[-0.035em] leading-none text-neutral-900">
+          <div className="reveal-section text-center mb-12">
+            <p className="eyebrow-light mb-3">Why Us</p>
+            <h2 className="text-neutral-900">
               Why Choose Mcdavidson
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {whyCards.map(card => (
               <WhyCard key={card.number} {...card} />
             ))}
@@ -735,39 +700,26 @@ export default function Home() {
       </section>
 
       {/* ─── CTA Section ──────────────────────────────── */}
-      <section className="relative py-16 sm:py-24 lg:py-[120px] px-4 sm:px-6 md:px-8 lg:px-12 overflow-hidden"
-        style={{ background: 'hsl(220 47% 6%)' }}>
-        {/* Gold orb */}
-        <div aria-hidden className="absolute -bottom-40 left-1/2 -translate-x-1/2 w-[700px] h-[500px] rounded-full pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(197,163,85,0.12) 0%, transparent 70%)' }} />
-
-        <div className="reveal-section max-w-[800px] mx-auto text-center relative z-10">
-          <h2 className="text-[clamp(28px,5vw,64px)] font-bold tracking-[-0.04em] leading-[1.08] text-white mb-4 sm:mb-6">
-            Ready to Find Your{' '}
-            <span style={{
-              background: 'linear-gradient(135deg, #C5A355 0%, #F0D080 50%, #C5A355 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-            }}>Perfect Property</span>?
+      <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-[#080D16] border-b border-white/10">
+        <div className="reveal-section max-w-3xl mx-auto text-center">
+          <h2 className="text-white mb-5">
+            Ready to find the <span className="text-[#C5A355]">right property</span> or start building?
           </h2>
-          <p className="text-base sm:text-lg leading-[1.7] text-white/60 mb-8 sm:mb-12 max-w-2xl mx-auto px-2">
-            Whether you're looking for a family home, an investment property, or commercial space — our team is here to help every step of the way.
+          <p className="text-base sm:text-[17px] leading-[1.65] text-white/80 mb-8 max-w-[60ch] mx-auto">
+            Whether you are buying a family home, acquiring titled land, or commissioning a construction project, our team is ready to assist.
           </p>
-          <div className="flex gap-3 sm:gap-4 justify-center flex-wrap">
+          <div className="flex gap-4 justify-center flex-wrap">
             <Link
               to="/contact"
               id="cta-contact-btn"
-              className="inline-flex items-center justify-center gap-2 px-7 sm:px-10 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm font-bold tracking-widest uppercase no-underline text-obsidian transition-all duration-300 hover:scale-105 hover:shadow-gold-glow"
-              style={{ background: 'linear-gradient(135deg, #C5A355 0%, #F0D080 50%, #C5A355 100%)', backgroundSize: '200% auto' }}
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-8 py-3 rounded-lg text-xs font-semibold tracking-[0.04em] uppercase no-underline text-[#080D16] bg-[#C5A355] hover:bg-[#d4b263] active:scale-[0.97] transition-all duration-200"
             >
-              Get In Touch <ArrowRight className="w-4 h-4" />
+              Get In Touch <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <Link
               to="/projects"
               id="cta-browse-btn"
-              className="inline-flex items-center justify-center gap-2 px-7 sm:px-10 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm font-bold tracking-widest uppercase no-underline text-white border transition-all duration-300 hover:bg-white/8"
-              style={{ borderColor: 'rgba(255,255,255,0.18)' }}
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-8 py-3 rounded-lg text-xs font-semibold tracking-[0.04em] uppercase no-underline text-white border border-white/25 hover:bg-white/10 active:scale-[0.97] transition-all duration-200"
             >
               Browse Listings
             </Link>
