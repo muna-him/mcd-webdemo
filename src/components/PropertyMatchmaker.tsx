@@ -176,12 +176,12 @@ export function PropertyMatchmaker() {
                 return (
                   <div key={label} className="flex flex-col items-center gap-1 flex-1">
                     <div className={cn(
-                      'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold border transition-colors duration-200',
+                      'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold tabular-nums transition-colors duration-200',
                       isCompleted
-                        ? 'bg-[#C5A355] text-[#080D16] border-[#C5A355]'
+                        ? 'bg-[#C5A355]/25 text-[#E5C57B]'
                         : isCurrent
-                          ? 'bg-[#C5A355]/15 text-[#C5A355] border-[#C5A355]'
-                          : 'bg-white/5 text-white/45 border-white/20'
+                          ? 'bg-[#C5A355] text-[#080D16]'
+                          : 'bg-white/10 text-white/60'
                     )}>
                       {isCompleted ? '✓' : stepNum}
                     </div>
@@ -205,7 +205,7 @@ export function PropertyMatchmaker() {
 
         {/* ─── Card ───────────────────────────────────── */}
         <div
-          className="rounded-xl p-5 sm:p-8 md:p-10 text-left bg-[#0F1722] border border-white/12"
+          className="rounded-xl p-5 sm:p-8 md:p-10 text-left bg-[#0F1722] border border-[#C5A355]/25"
         >
           {/* Step 1: Purpose */}
           {step === 1 && !submitted && (
