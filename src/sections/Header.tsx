@@ -35,8 +35,8 @@ export default function Header() {
     }
   }, [menuOpen])
 
-  const isLight = true
-  const useDarkHeader = false
+  const isHome = location.pathname === '/'
+  const isLight = !isHome || isCompact
 
   const whatsappUrl = `https://wa.me/234${CONTACT.whatsapp[0].replace(/^0/, '')}?text=Hello, I'd like to enquire about a property.`
 
@@ -49,18 +49,12 @@ export default function Header() {
           isCompact ? 'h-16' : 'h-20'
         )}
         style={{
-          background: useDarkHeader
-            ? isCompact
-              ? 'rgba(8, 13, 22, 0.90)'
-              : 'transparent'
-            : 'rgba(255, 255, 255, 0.96)',
-          backdropFilter: isCompact || !useDarkHeader ? 'blur(12px)' : 'none',
-          WebkitBackdropFilter: isCompact || !useDarkHeader ? 'blur(12px)' : 'none',
-          borderBottom: useDarkHeader
-            ? isCompact
-              ? '1px solid rgba(255,255,255,0.10)'
-              : '1px solid rgba(255,255,255,0.08)'
-            : '1px solid rgba(214,211,196,0.45)',
+          background: isLight ? 'rgba(255, 255, 255, 0.96)' : 'transparent',
+          backdropFilter: isLight ? 'blur(12px)' : 'none',
+          WebkitBackdropFilter: isLight ? 'blur(12px)' : 'none',
+          borderBottom: isLight
+            ? '1px solid rgba(214,211,196,0.45)'
+            : '1px solid rgba(255,255,255,0.08)',
         }}
       >
         {/* Logo */}
@@ -70,7 +64,7 @@ export default function Header() {
           aria-label={`${BRAND.fullName} – Home`}
         >
           <BrandLogo
-            variant={useDarkHeader ? 'light' : 'dark'}
+            variant={isLight ? 'dark' : 'light'}
             compact={isCompact}
           />
         </Link>
@@ -107,7 +101,7 @@ export default function Header() {
             id="mobile-menu-toggle"
             className={cn(
               'lg:hidden flex items-center justify-center w-11 h-11 rounded-lg transition-colors duration-200 cursor-pointer shrink-0',
-              useDarkHeader ? 'text-white hover:bg-white/10' : 'text-[#080D16] hover:bg-neutral-100'
+              isLight ? 'text-[#080D16] hover:bg-neutral-100' : 'text-white hover:bg-white/10'
             )}
           >
             <span
