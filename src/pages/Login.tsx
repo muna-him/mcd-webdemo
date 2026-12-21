@@ -34,18 +34,7 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen bg-obsidian flex items-center justify-center p-4 sm:p-6 relative overflow-hidden">
-      {/* Ambient background glow effects */}
-      <div
-        aria-hidden
-        className="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(197,163,85,0.18) 0%, transparent 70%)" }}
-      />
-      <div
-        aria-hidden
-        className="absolute -bottom-32 -right-32 w-[500px] h-[500px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(37,99,235,0.14) 0%, transparent 70%)" }}
-      />
+    <div className="min-h-[100svh] bg-[#080D16] flex items-center justify-center p-4 sm:p-6 relative">
 
       <div className="w-full max-w-md relative z-10 space-y-6">
         {/* Brand Header */}
