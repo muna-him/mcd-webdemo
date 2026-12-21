@@ -86,7 +86,7 @@ export default function Testimonials() {
             testimonials.map((t) => (
               <div
                 key={t.id}
-                className="reveal-testimonial cms-card p-7 sm:p-8 transition-all duration-300 hover:shadow-luxury hover:-translate-y-1 relative overflow-hidden group"
+                className="reveal-testimonial cms-card p-7 sm:p-8 transition-all duration-300 hover:shadow-luxury hover:-translate-y-1 relative overflow-hidden group flex flex-col h-full"
               >
                 {/* Decorative quote mark */}
                 <div className="absolute -top-2 -right-2 opacity-[0.06] group-hover:opacity-[0.1] transition-opacity duration-500">
@@ -110,12 +110,12 @@ export default function Testimonials() {
                 </div>
 
                 {/* Testimonial content */}
-                <p className="text-sm leading-7 text-neutral-600 mb-6 italic relative z-10">
+                <p className="text-sm leading-7 text-neutral-600 mb-6 italic relative z-10 flex-1">
                   &ldquo;{t.content}&rdquo;
                 </p>
 
                 {/* Author info */}
-                <div className="flex items-center gap-4 pt-4 border-t border-border/60">
+                <div className="flex items-center gap-4 pt-4 border-t border-border/60 mt-auto">
                   <div
                     className="w-12 h-12 rounded-full flex items-center justify-center text-sm font-bold shrink-0 shadow-gold-glow"
                     style={{ background: 'linear-gradient(135deg, hsl(220 47% 10%) 0%, hsl(220 47% 16%) 100%)' }}
