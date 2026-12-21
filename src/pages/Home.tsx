@@ -64,24 +64,30 @@ const whyCards = [
   { number: '06', icon: TrendingUp,  title: 'Local Expertise',       desc: 'Deep roots in Enugu, Delta, Abuja, and Lagos—we know every neighborhood.' },
 ]
 
-/* ─── Verified Highlights Strip ──────────────────────── */
-const HIGHLIGHTS = [
-  { text: 'Verified C of O & Governor’s Consent titles' },
-  { text: 'Active across Enugu, Abuja, Lagos & Delta' },
-  { text: 'End-to-end civil engineering & turnkey delivery' },
+/* ─── Live Activity Ticker ───────────────────────────── */
+const TICKER_EVENTS = [
+  { icon: '🔥', text: 'A 4-Bed Villa in Independence Layout was just reserved' },
+  { icon: '✅', text: 'Title verified: Prime Land in GRA – Full C of O confirmed' },
+  { icon: '💬', text: 'New enquiry for Trans-Ekulu terrace from a Lagos investor' },
+  { icon: '🎉', text: 'Abuja duplex successfully handed over to client' },
+  { icon: '📍', text: 'New listing: 500m² commercial plot in New Haven just added' },
+  { icon: '🌍', text: 'UK-based client secured 3-bed apartment via virtual tour' },
 ]
 
 function ActivityTicker() {
+  const items = [...TICKER_EVENTS, ...TICKER_EVENTS]
   return (
     <div
-      className="w-full py-3.5 border-y px-4 sm:px-6 lg:px-8"
-      style={{ background: 'rgba(8,13,22,0.96)', borderColor: 'rgba(197,163,85,0.2)' }}
+      aria-hidden="true"
+      className="w-full overflow-hidden py-3 border-y"
+      style={{ background: 'rgba(6,21,45,0.95)', borderColor: 'rgba(197,163,85,0.2)' }}
     >
-      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs font-medium text-white/80">
-        {HIGHLIGHTS.map((item, i) => (
-          <span key={i} className="inline-flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C5A355] shrink-0" aria-hidden="true" />
+      <div className="flex gap-12 animate-ticker whitespace-nowrap" style={{ width: 'max-content' }}>
+        {items.map((item, i) => (
+          <span key={i} className="inline-flex items-center gap-3 text-xs font-medium text-white/85">
+            <span>{item.icon}</span>
             <span>{item.text}</span>
+            <span className="text-[#C5A355]/50 ml-4">·</span>
           </span>
         ))}
       </div>

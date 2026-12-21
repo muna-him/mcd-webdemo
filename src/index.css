@@ -424,6 +424,22 @@
   .animate-fade-in {
     animation: fade-in-up 0.28s ease-out forwards;
   }
+
+  @keyframes ticker {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-ticker {
+    animation: ticker 32s linear infinite;
+  }
+  .animate-ticker:hover {
+    animation-play-state: paused;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
