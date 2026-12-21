@@ -42,12 +42,12 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 lg:gap-x-12 gap-y-10 pb-12 border-b border-white/8">
           {/* Brand Column */}
           <div className="flex flex-col">
-            <div className="mb-5 w-full max-w-[280px]">
+            <div className="mb-5 w-full max-w-[250px]">
               <img
                 src="/images/MCD_Logo_bg.png"
                 alt={BRAND.fullName}
-                width={280}
-                height={140}
+                width={250}
+                height={125}
                 className="w-full h-auto object-contain rounded-sm"
               />
             </div>
