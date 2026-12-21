@@ -1,6 +1,5 @@
 import { Link } from 'react-router'
 import { BRAND, CONTACT } from '@/const'
-import { BrandLogo } from '@/components/BrandLogo'
 import {
   Hammer, MapPin, Mail, Phone,
   Wrench, Sprout, Truck, Building2,
@@ -44,7 +43,13 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="flex flex-col">
             <div className="mb-5">
-              <BrandLogo variant="light" className="h-14 sm:h-16" />
+              <img
+                src="/images/MCD_Logo_bg.png"
+                alt={BRAND.fullName}
+                width={180}
+                height={64}
+                className="h-14 sm:h-16 w-auto object-contain rounded-sm"
+              />
             </div>
             <p className="text-sm text-white/70 leading-7 max-w-[280px] mb-3">
               {BRAND.fullName} — Building Africa&apos;s future through real estate,

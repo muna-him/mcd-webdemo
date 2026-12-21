@@ -11,8 +11,6 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
 
-  const isHome = location.pathname === '/'
-
   useEffect(() => {
     const onScroll = () => {
       setIsCompact(window.scrollY > 40)
@@ -37,8 +35,8 @@ export default function Header() {
     }
   }, [menuOpen])
 
-  const isLight = !isHome
-  const useDarkHeader = isHome
+  const isLight = true
+  const useDarkHeader = false
 
   const whatsappUrl = `https://wa.me/234${CONTACT.whatsapp[0].replace(/^0/, '')}?text=Hello, I'd like to enquire about a property.`
 
