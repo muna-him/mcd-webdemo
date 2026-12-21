@@ -46,34 +46,70 @@ const formatSize = (p: { landSize: number | null; propertySize: number | null })
   return ''
 }
 
+const FILTER_LABELS: Record<string, string> = {
+  verified: 'Title Verified',
+  diaspora: 'Diaspora Friendly',
+  plan: 'Payment Plan',
+  instant: 'Quick Allocation',
+}
+
+function priceToBucket(raw: number): number {
+  if (raw > 0 && raw <= 50000000) return 1
+  if (raw > 50000000 && raw <= 100000000) return 2
+  if (raw > 100000000 && raw <= 200000000) return 3
+  if (raw > 200000000) return 4
+  return 0
+}
+
+function normalizeTypeParam(raw: string | null): string {
+  if (!raw || raw === 'All' || raw === 'residential') return 'All'
+  return raw
+}
+
 export default function Projects() {
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const initialLocation = searchParams.get('location') || ''
-  const initialType = searchParams.get('type') === 'land' ? 'land' : 'All'
-  const initialPriceParam = Number(searchParams.get('price') || 0)
-  const initialPriceIdx = initialPriceParam > 0 && initialPriceParam <= 50000000
-    ? 1
-    : initialPriceParam > 50000000 && initialPriceParam <= 100000000
-      ? 2
-      : initialPriceParam > 100000000 && initialPriceParam <= 200000000
-        ? 3
-        : initialPriceParam > 200000000
-          ? 4
-          : 0
+  const initialType = normalizeTypeParam(searchParams.get('type'))
+  const initialStatus = searchParams.get('status') || 'All'
+  const initialPriceIdx = priceToBucket(Number(searchParams.get('price') || 0))
+  const initialFilters = (searchParams.get('filters') || '')
+    .split(',')
+    .map(f => f.trim())
+    .filter(Boolean)
 
   const [selectedType, setSelectedType] = useState(initialType)
+  const [selectedStatus, setSelectedStatus] = useState(initialStatus)
   const [selectedLocation, setSelectedLocation] = useState('All Locations')
   const [selectedPrice, setSelectedPrice] = useState(initialPriceIdx)
+  const [activeFilterTags, setActiveFilterTags] = useState<string[]>(initialFilters)
   const [searchQuery, setSearchQuery] = useState(initialLocation)
+
+  // Re-sync local filters whenever URL search params change (without useEffect)
+  const paramsKey = searchParams.toString()
+  const [lastParamsKey, setLastParamsKey] = useState(paramsKey)
+  if (paramsKey !== lastParamsKey) {
+    setLastParamsKey(paramsKey)
+    setSearchQuery(searchParams.get('location') || '')
+    setSelectedType(normalizeTypeParam(searchParams.get('type')))
+    setSelectedStatus(searchParams.get('status') || 'All')
+    setSelectedPrice(priceToBucket(Number(searchParams.get('price') || 0)))
+    setActiveFilterTags(
+      (searchParams.get('filters') || '')
+        .split(',')
+        .map(f => f.trim())
+        .filter(Boolean)
+    )
+  }
 
   const { data, isLoading, isError, refetch, isFetching } = trpc.property.list.useQuery()
   const properties = data?.items
   const allProperties = useMemo(() => properties ?? [], [properties])
 
-  const propertyTypes = useMemo(() =>
-    ['All', ...new Set(allProperties.map(p => p.propertyType))],
-    [allProperties]
-  )
+  const propertyTypes = useMemo(() => {
+    const types = new Set(allProperties.map(p => p.propertyType))
+    if (selectedType !== 'All') types.add(selectedType as typeof allProperties[number]['propertyType'])
+    return ['All', ...types]
+  }, [allProperties, selectedType])
 
   const locations = useMemo(() =>
     ['All Locations', ...new Set(allProperties.map(p => p.city))],
@@ -82,12 +118,27 @@ export default function Projects() {
 
   const filteredProperties = allProperties.filter((p) => {
     if (selectedType !== 'All' && p.propertyType !== selectedType) return false
+    if (selectedStatus !== 'All' && p.listingStatus !== selectedStatus) return false
     if (selectedLocation !== 'All Locations' && p.city !== selectedLocation) return false
     if (selectedPrice > 0) {
       const range = priceRanges[selectedPrice]
       const price = Number(p.price)
       if (range && price < range.min) return false
       if (range && price > range.max) return false
+    }
+    if (activeFilterTags.length > 0) {
+      const tags = (p.filterTags ?? []).map(t => t.toLowerCase())
+      const haystack = `${p.title} ${p.description} ${(p.features ?? []).join(' ')}`.toLowerCase()
+      const matchesAll = activeFilterTags.every(tag => {
+        const key = tag.toLowerCase()
+        if (tags.includes(key)) return true
+        if (key === 'verified') return haystack.includes('c of o') || haystack.includes('verified') || haystack.includes('consent')
+        if (key === 'diaspora') return haystack.includes('diaspora') || haystack.includes('virtual')
+        if (key === 'plan') return haystack.includes('plan') || haystack.includes('installment')
+        if (key === 'instant') return haystack.includes('allocation') || haystack.includes('instant') || haystack.includes('quick')
+        return haystack.includes(key)
+      })
+      if (!matchesAll) return false
     }
     if (
       searchQuery &&
@@ -141,7 +192,7 @@ export default function Projects() {
 
       {/* ─── Filter & Search Toolbar ──────────────── */}
       <section className="bg-white/95 backdrop-blur-md md:sticky md:top-16 z-30 px-4 sm:px-8 py-4 border-b border-border/80 shadow-xs">
-        <div className="max-w-[1400px] mx-auto flex gap-3 flex-wrap items-center">
+        <div className="max-w-7xl mx-auto flex gap-3 flex-wrap items-center">
           {/* Search Box */}
           <div className="relative flex-1 min-w-[220px]">
             <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -211,9 +262,12 @@ export default function Projects() {
             type="button"
             onClick={() => {
               setSelectedType('All')
+              setSelectedStatus('All')
               setSelectedLocation('All Locations')
               setSelectedPrice(0)
+              setActiveFilterTags([])
               setSearchQuery('')
+              setSearchParams({}, { replace: true })
             }}
             aria-label="Reset all filters"
             className="inline-flex items-center gap-1.5 min-h-[44px] py-2.5 px-4 text-xs font-bold uppercase tracking-wider text-neutral-700 hover:text-neutral-900 bg-neutral-100 hover:bg-neutral-200 rounded-xl transition-colors cursor-pointer shrink-0"
@@ -225,17 +279,42 @@ export default function Projects() {
       </section>
 
       {/* ─── Properties Grid ─────────────────────── */}
-      <section className="bg-[hsl(40,20%,98%)] px-4 sm:px-8 py-12 sm:py-16 min-h-[60vh]">
-        <div className="max-w-[1400px] mx-auto space-y-8">
-          <div className="flex items-center justify-between">
-            <p className="text-xs sm:text-sm font-semibold text-neutral-500">
+      <section className="bg-[hsl(40,20%,98%)] px-4 sm:px-6 lg:px-8 py-12 sm:py-16 min-h-[60vh]">
+        <div className="max-w-7xl mx-auto space-y-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs sm:text-sm font-semibold text-neutral-600">
               {isLoading ? 'Scanning portfolio...' : `Showing ${filteredProperties.length} verified listings`}
             </p>
-            {selectedType !== 'All' && (
-              <span className="badge-gold text-xs">
-                Filter: {formatPropertyType(selectedType)}
-              </span>
-            )}
+            <div className="flex flex-wrap items-center gap-2">
+              {selectedType !== 'All' && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedType('All')}
+                  className="inline-flex items-center gap-1.5 min-h-[32px] px-3 py-1 rounded-md text-xs font-semibold bg-[#C5A355]/15 text-[#8A691E] border border-[#C5A355]/30 cursor-pointer"
+                >
+                  {formatPropertyType(selectedType)} ×
+                </button>
+              )}
+              {selectedStatus !== 'All' && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedStatus('All')}
+                  className="inline-flex items-center gap-1.5 min-h-[32px] px-3 py-1 rounded-md text-xs font-semibold bg-[#C5A355]/15 text-[#8A691E] border border-[#C5A355]/30 cursor-pointer"
+                >
+                  {formatStatus(selectedStatus)} ×
+                </button>
+              )}
+              {activeFilterTags.map(tag => (
+                <button
+                  key={tag}
+                  type="button"
+                  onClick={() => setActiveFilterTags(prev => prev.filter(t => t !== tag))}
+                  className="inline-flex items-center gap-1.5 min-h-[32px] px-3 py-1 rounded-md text-xs font-semibold bg-[#C5A355]/15 text-[#8A691E] border border-[#C5A355]/30 cursor-pointer"
+                >
+                  {FILTER_LABELS[tag] || tag} ×
+                </button>
+              ))}
+            </div>
           </div>
 
           {isLoading ? (

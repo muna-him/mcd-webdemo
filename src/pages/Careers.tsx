@@ -159,11 +159,11 @@ export default function Careers() {
                         </div>
                       </div>
                       <Link
-                        to="/contact"
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-obsidian bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow transition-transform hover:scale-105 no-underline shrink-0"
+                        to={`/contact?subject=${encodeURIComponent(`Job Application: ${job.title}`)}`}
+                        className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-[0.04em] text-[#080D16] bg-[#C5A355] hover:bg-[#d4b263] active:scale-[0.97] transition-colors no-underline shrink-0"
                       >
                         <span>Apply Now</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </Link>
                     </div>
 
@@ -192,28 +192,20 @@ export default function Careers() {
           )}
 
           {/* ─── Bottom CTA ────────────────────────── */}
-          <div className="cms-card p-8 sm:p-10 text-center space-y-4 mt-12 bg-obsidian relative overflow-hidden rounded-3xl">
-            <div
-              aria-hidden
-              className="absolute inset-0 pointer-events-none"
-              style={{ background: 'radial-gradient(circle at 50% 120%, rgba(197,163,85,0.15) 0%, transparent 60%)' }}
-            />
-            <div className="relative z-10 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] border border-gold/30 text-gold bg-gold/8">
-                <Send className="w-3 h-3 text-gold" />
-                Open Applications
-              </div>
+          <div className="p-8 sm:p-10 text-center space-y-4 mt-12 bg-[#080D16] border border-white/10 rounded-xl">
+            <div className="space-y-4">
+              <p className="eyebrow-dark">Open Applications</p>
               <p className="text-lg sm:text-xl font-bold text-white">
-                Don't See a Role That Fits?
+                Don&apos;t See a Role That Fits?
               </p>
-              <p className="text-sm text-white/60 max-w-md mx-auto">
-                We're always looking for talented individuals. Send us your CV and we'll keep you in mind for future opportunities.
+              <p className="text-sm text-white/70 max-w-md mx-auto">
+                We&apos;re always looking for talented individuals. Send us your CV and we&apos;ll keep you in mind for future opportunities.
               </p>
               <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-obsidian bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow transition-transform hover:scale-105 no-underline"
+                to="/contact?subject=General%20Career%20Application"
+                className="inline-flex items-center gap-2 min-h-[44px] px-7 py-3 rounded-lg text-xs font-semibold uppercase tracking-[0.04em] text-[#080D16] bg-[#C5A355] hover:bg-[#d4b263] active:scale-[0.97] transition-colors no-underline"
               >
-                <Send className="w-4 h-4" />
+                <Send className="w-4 h-4" aria-hidden="true" />
                 <span>Send Your CV</span>
               </Link>
             </div>

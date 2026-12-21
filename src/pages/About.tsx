@@ -53,7 +53,7 @@ export default function About() {
 
       {/* ─── Stats Bar ────────────────────────────── */}
       <section className="bg-white border-b border-border/80 py-10 px-4 sm:px-8">
-        <div className="max-w-[1400px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
           {stats.map((stat) => (
             <div key={stat.label} className="text-center p-2 space-y-1">
               <p className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-neutral-900 tracking-tight gold-text">
@@ -62,7 +62,7 @@ export default function About() {
               <p className="text-xs sm:text-sm font-bold text-neutral-800 tracking-wide">
                 {stat.label}
               </p>
-              <p className="text-[11px] text-neutral-400 font-medium">
+              <p className="text-[11px] text-neutral-600 font-medium">
                 {stat.sub}
               </p>
             </div>
@@ -72,7 +72,7 @@ export default function About() {
 
       {/* ─── Story Section ────────────────────────── */}
       <section className="bg-[hsl(40,20%,98%)] py-16 sm:py-24 px-4 sm:px-8">
-        <div className="reveal-about max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="reveal-about max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div className="space-y-6">
             <div className="inline-flex items-center gap-2">
               <span className="badge-gold">Our Foundation</span>
@@ -112,14 +112,9 @@ export default function About() {
 
       {/* ─── Mission & Vision Glass Cards ─────────── */}
       <section className="bg-white py-16 sm:py-24 px-4 sm:px-8 border-y border-border/80">
-        <div className="reveal-about max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="reveal-about max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Mission */}
-          <div className="rounded-3xl bg-obsidian p-8 sm:p-10 text-white relative overflow-hidden shadow-luxury space-y-4">
-            <div
-              aria-hidden
-              className="absolute -right-20 -bottom-20 w-64 h-64 rounded-full pointer-events-none"
-              style={{ background: "radial-gradient(circle, rgba(197,163,85,0.2) 0%, transparent 70%)" }}
-            />
+          <div className="rounded-xl bg-[#080D16] p-8 sm:p-10 text-white relative border border-white/10 space-y-4">
             <div className="w-12 h-12 rounded-2xl bg-gold/20 border border-gold/40 flex items-center justify-center">
               <Target className="w-6 h-6 text-gold" />
             </div>
@@ -150,7 +145,7 @@ export default function About() {
 
       {/* ─── Core Values ──────────────────────────── */}
       <section className="bg-[hsl(40,20%,98%)] py-16 sm:py-24 px-4 sm:px-8">
-        <div className="max-w-[1400px] mx-auto space-y-12">
+        <div className="max-w-7xl mx-auto space-y-12">
           <div className="reveal-about text-center max-w-2xl mx-auto space-y-3">
             <div className="inline-flex items-center gap-2">
               <span className="badge-gold">Guiding Philosophy</span>
@@ -187,7 +182,7 @@ export default function About() {
 
       {/* ─── Leadership Team ──────────────────────── */}
       <section className="bg-white py-16 sm:py-24 px-4 sm:px-8 border-t border-border/80">
-        <div className="max-w-[1400px] mx-auto space-y-12">
+        <div className="max-w-7xl mx-auto space-y-12">
           <div className="reveal-about text-center max-w-2xl mx-auto space-y-3">
             <div className="inline-flex items-center gap-2">
               <span className="badge-gold">Executive Direction</span>

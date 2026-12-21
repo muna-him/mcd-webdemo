@@ -3,6 +3,54 @@ import { createRouter, publicQuery, adminQuery, handleDbError } from "./middlewa
 import { getDb } from "./queries/connection";
 import { enquiries } from "@db/schema";
 import { desc, eq, sql } from "drizzle-orm";
+import { env } from "./lib/env";
+import { logger } from "./lib/logger";
+
+async function notifyLeadByEmail(lead: {
+  id: number;
+  fullName: string;
+  email: string;
+  phone: string;
+  whatsapp?: string;
+  budgetRange?: string;
+  preferredLocation?: string;
+  message?: string;
+}) {
+  if (!env.resendApiKey) return;
+  try {
+    const text = [
+      `New website enquiry (#${lead.id})`,
+      `Name: ${lead.fullName}`,
+      `Email: ${lead.email}`,
+      `Phone: ${lead.phone}`,
+      lead.whatsapp ? `WhatsApp: ${lead.whatsapp}` : null,
+      lead.preferredLocation ? `Location: ${lead.preferredLocation}` : null,
+      lead.budgetRange ? `Budget: ${lead.budgetRange}` : null,
+      lead.message ? `\nMessage:\n${lead.message}` : null,
+    ].filter(Boolean).join("\n");
+
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.resendApiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: env.resendFromEmail,
+        to: [env.leadNotificationEmail],
+        reply_to: lead.email,
+        subject: `New Enquiry: ${lead.fullName}`,
+        text,
+      }),
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) {
+      logger.warn("enquiry", `Resend notification returned HTTP ${res.status}`);
+    }
+  } catch (err) {
+    logger.warn("enquiry", "Failed to send lead notification email", err);
+  }
+}
 
 export const enquiryRouter = createRouter({
   create: publicQuery
@@ -31,7 +79,18 @@ export const enquiryRouter = createRouter({
         preferredLocation: input.preferredLocation ?? null,
         message: input.message ?? null,
       }).returning();
-      return { id: Number(result[0].id), success: true };
+      const leadId = Number(result[0].id);
+      await notifyLeadByEmail({
+        id: leadId,
+        fullName: input.fullName,
+        email: input.email,
+        phone: input.phone,
+        whatsapp: input.whatsapp,
+        budgetRange: input.budgetRange,
+        preferredLocation: input.preferredLocation,
+        message: input.message,
+      });
+      return { id: leadId, success: true };
       } catch (error) {
         handleDbError(error);
       }

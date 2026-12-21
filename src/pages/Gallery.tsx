@@ -244,7 +244,7 @@ export default function Gallery() {
 
       {/* ─── Category Filter Pills ───────────────── */}
       <section className="bg-white/95 backdrop-blur-md sticky top-16 z-30 px-4 sm:px-8 py-4 border-b border-border/80 shadow-xs">
-        <div className="max-w-[1400px] mx-auto flex items-center gap-2 overflow-x-auto scrollbar-none py-1">
+        <div className="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto scrollbar-none py-1">
           {isLoading ? (
             Array.from({ length: 4 }).map((_, i) => (
               <Skeleton key={i} className="shrink-0 w-28 h-9 rounded-full" />
@@ -317,7 +317,7 @@ export default function Gallery() {
                         <span className="badge-gold text-[10px]">
                           {album.category || "Portfolio"}
                         </span>
-                        <span className="text-xs text-neutral-400 font-medium">
+                        <span className="text-xs text-neutral-600 font-medium">
                           {displayImages.length} photo{displayImages.length === 1 ? "" : "s"}
                         </span>
                       </div>

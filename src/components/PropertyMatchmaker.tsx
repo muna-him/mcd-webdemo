@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { useReveal } from '@/hooks/useReveal';
 import { trpc } from '@/providers/trpc';
+import { CONTACT } from '@/const';
 import { cn } from '@/lib/utils';
 import {
   Home, Building2, LandPlot, Briefcase,
@@ -101,22 +103,6 @@ export function PropertyMatchmaker() {
       });
 
       setSubmitted(true);
-
-      // Auto open WhatsApp concierge in new tab
-      const waMsg = encodeURIComponent(
-        `🌟 *NEW PROPERTY MATCHMAKER INQUIRY*\n` +
-        `━━━━━━━━━━━━━━━━━━━━\n` +
-        `👤 *Client:* ${answers.fullName.trim()}\n` +
-        `📞 *Phone/WhatsApp:* ${answers.phone.trim()}\n` +
-        `✉️ *Email:* ${answers.email.trim()}\n` +
-        `🏠 *Looking to:* ${answers.purpose || 'Not specified'}\n` +
-        `📍 *Location:* ${answers.location || 'Not specified'}\n` +
-        `💰 *Budget:* ${answers.budget || 'Not specified'}\n` +
-        `━━━━━━━━━━━━━━━━━━━━\n` +
-        `_Sent via Mcdavidson Technologies Matchmaker_`
-      );
-      const directWaUrl = `https://wa.me/2348037529210?text=${waMsg}`;
-      window.open(directWaUrl, '_blank', 'noopener,noreferrer');
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Unable to submit your matches. Please check your connection and try again.';
       setError(message);
@@ -135,7 +121,7 @@ export function PropertyMatchmaker() {
     `━━━━━━━━━━━━━━━━━━━━\n` +
     `_Sent via Mcdavidson Technologies Matchmaker_`
   );
-  const whatsappUrl = `https://wa.me/2348037529210?text=${waMsg}`;
+  const whatsappUrl = `https://wa.me/234${CONTACT.matchmakerWhatsapp}?text=${waMsg}`;
 
   const emailSubject = encodeURIComponent(`[New Lead] Property Matchmaker - ${answers.fullName.trim() || 'Client'}`);
   const emailBody = encodeURIComponent(
@@ -405,6 +391,12 @@ export function PropertyMatchmaker() {
                   )}
                 </button>
               </div>
+              <p className="mt-4 text-center text-xs text-white/60">
+                By submitting, you agree to our{' '}
+                <Link to="/privacy" className="text-[#E5C57B] underline hover:text-white">Privacy Policy</Link>
+                {' '}and{' '}
+                <Link to="/terms" className="text-[#E5C57B] underline hover:text-white">Terms of Service</Link>.
+              </p>
               <BackButton onClick={() => setStep(3)} />
             </form>
           )}
@@ -430,20 +422,19 @@ export function PropertyMatchmaker() {
                   target="_blank"
                   rel="noopener noreferrer"
                   id="pm-whatsapp-instant"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full font-bold text-xs sm:text-sm tracking-wider uppercase no-underline text-white transition-all duration-300 hover:scale-105"
-                  style={{ background: 'linear-gradient(135deg, #16a34a, #22c55e)', boxShadow: '0 8px 32px rgba(22,163,74,0.4)' }}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[44px] px-7 py-3.5 rounded-lg font-semibold text-xs sm:text-sm tracking-[0.04em] uppercase no-underline text-white bg-[#16a34a] hover:bg-[#15803d] transition-colors duration-200"
                 >
-                  <MessageCircle className="w-5 h-5" strokeWidth={2} />
-                  Chat on WhatsApp (+234 803 752 9210)
+                  <MessageCircle className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+                  Send Match Request on WhatsApp
                 </a>
 
                 <a
                   href={mailtoUrl}
                   id="pm-email-instant"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full font-medium text-xs tracking-wider uppercase no-underline text-white/80 bg-white/10 hover:bg-white/15 border border-white/20 transition-all duration-300"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3.5 rounded-lg font-semibold text-xs tracking-[0.04em] uppercase no-underline text-white/85 bg-white/10 hover:bg-white/15 border border-white/20 transition-colors duration-200"
                 >
-                  <Mail className="w-4 h-4" />
-                  Email Copy (mcdavidson2000@gmail.com)
+                  <Mail className="w-4 h-4" aria-hidden="true" />
+                  Send via Email
                 </a>
               </div>
 

@@ -176,6 +176,28 @@ const MEDIA_TABS: { id: MediaTab; label: string; Icon: React.ElementType }[] = [
   { id: 'map',     label: 'Location Map', Icon: Map },
 ]
 
+function toEmbedVideoUrl(rawUrl: string): string {
+  const url = rawUrl.trim()
+  try {
+    const parsed = new URL(url)
+    if (parsed.hostname.includes('youtube.com')) {
+      const id = parsed.searchParams.get('v')
+      if (id) return `https://www.youtube-nocookie.com/embed/${id}`
+    }
+    if (parsed.hostname === 'youtu.be') {
+      const id = parsed.pathname.slice(1)
+      if (id) return `https://www.youtube-nocookie.com/embed/${id}`
+    }
+    if (parsed.hostname.includes('vimeo.com') && !parsed.hostname.includes('player.vimeo.com')) {
+      const id = parsed.pathname.split('/').filter(Boolean).pop()
+      if (id && /^\d+$/.test(id)) return `https://player.vimeo.com/video/${id}`
+    }
+  } catch {
+    return url
+  }
+  return url
+}
+
 /* ─── Title Verification Badges ─────────────────────── */
 const TITLE_BADGES = [
   { key: 'coo',      label: 'C of O',           Icon: ShieldCheck },
@@ -411,8 +433,11 @@ export default function PropertyDetail() {
     ...(Array.isArray((property as any).images) ? (property as any).images : []),
   ].filter(Boolean) as string[]
 
+  const hasVideo = Boolean((property as any).videoUrl)
+  const visibleTabs = hasVideo ? MEDIA_TABS : MEDIA_TABS.filter((t) => t.id !== 'video')
+
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-white min-h-[100svh] pb-24 lg:pb-0">
       <Helmet>
         <title>{property.title} | Mcdavidson Technologies</title>
         <meta name="description" content={property.description?.slice(0, 160) ?? 'Property details from Mcdavidson Technologies.'} />
@@ -458,7 +483,7 @@ export default function PropertyDetail() {
       </div>
 
       {/* ─── Body ───────────────────────────────────── */}
-      <div className="max-w-[1400px] mx-auto px-[clamp(20px,4vw,56px)] py-16 grid grid-cols-[1fr] lg:grid-cols-[1fr_380px] gap-[clamp(32px,5vw,72px)] items-start">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-[1fr] lg:grid-cols-[1fr_380px] gap-8 lg:gap-14 items-start">
 
         {/* ═══ LEFT COLUMN ════════════════════════════ */}
         <div className="min-w-0">
@@ -467,14 +492,14 @@ export default function PropertyDetail() {
           <div className="mb-10">
             {/* Tab bar */}
             <div className="flex items-center gap-1 mb-5 border-b border-neutral-100 overflow-x-auto scrollbar-none">
-              {MEDIA_TABS.map(({ id, label, Icon }) => (
+              {visibleTabs.map(({ id, label, Icon }) => (
                 <button
                   key={id}
                   id={`media-tab-${id}`}
                   onClick={() => setActiveMedia(id)}
                   className={cn(
-                    'relative flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold tracking-wide transition-colors rounded-t-lg shrink-0',
-                    activeMedia === id ? 'text-primary' : 'text-neutral-400 hover:text-neutral-600'
+                    'relative flex items-center gap-2 min-h-[44px] px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold tracking-wide transition-colors rounded-t-lg shrink-0 cursor-pointer',
+                    activeMedia === id ? 'text-primary' : 'text-neutral-600 hover:text-neutral-900'
                   )}
                 >
                   <Icon className="w-4 h-4" strokeWidth={1.8} />
@@ -492,21 +517,14 @@ export default function PropertyDetail() {
             )}
 
             {/* Video */}
-            {activeMedia === 'video' && (
-              <div className="relative w-full rounded-2xl overflow-hidden bg-neutral-900 flex items-center justify-center" style={{ aspectRatio: '16/9' }}>
-                {(property as any).videoUrl ? (
-                  <iframe
-                    src={(property as any).videoUrl}
-                    className="absolute inset-0 w-full h-full border-0"
-                    allow="autoplay; fullscreen"
-                    title={`${property.title} video tour`}
-                  />
-                ) : (
-                  <div className="flex flex-col items-center gap-4 text-white/40">
-                    <PlayCircle className="w-16 h-16" strokeWidth={1} />
-                    <p className="text-sm tracking-wider">Video tour coming soon</p>
-                  </div>
-                )}
+            {activeMedia === 'video' && hasVideo && (
+              <div className="relative w-full rounded-xl overflow-hidden bg-neutral-900 flex items-center justify-center" style={{ aspectRatio: '16/9' }}>
+                <iframe
+                  src={toEmbedVideoUrl((property as any).videoUrl)}
+                  className="absolute inset-0 w-full h-full border-0"
+                  allow="autoplay; fullscreen; picture-in-picture"
+                  title={`${property.title} video tour`}
+                />
               </div>
             )}
 
@@ -605,17 +623,17 @@ export default function PropertyDetail() {
         {/* ═══ RIGHT COLUMN — Enquiry Panel ═══════════ */}
         <aside className="sticky top-[100px]">
           {/* Price card */}
-          <div className="rounded-2xl border border-neutral-100 overflow-hidden mb-4 shadow-luxury">
+          <div className="rounded-xl border border-neutral-200 overflow-hidden mb-4 bg-white">
             <div className="px-7 pt-7 pb-5 border-b border-neutral-100">
-              <p className="text-[10px] tracking-[0.22em] uppercase text-neutral-400 mb-2">Asking Price</p>
-              <p className="text-[clamp(28px,3vw,42px)] font-bold tracking-[-0.04em] leading-none text-neutral-900">
+              <p className="eyebrow-light mb-2">Asking Price</p>
+              <p className="text-[clamp(28px,3vw,42px)] font-bold tracking-[-0.01em] leading-none text-neutral-900 tabular-nums">
                 {formatPrice(property.price)}
               </p>
               {(property.bedrooms ?? 0) > 0 && (
-                <div className="flex gap-5 mt-4 text-sm text-neutral-500 font-medium">
-                  <span className="flex items-center gap-1.5"><BedDouble className="w-4 h-4 text-neutral-300" />{property.bedrooms} Beds</span>
-                  {(property.bathrooms ?? 0) > 0 && <span className="flex items-center gap-1.5"><Bath className="w-4 h-4 text-neutral-300" />{property.bathrooms} Baths</span>}
-                  {formatSize(property) && <span className="flex items-center gap-1.5"><Square className="w-4 h-4 text-neutral-300" />{formatSize(property)}</span>}
+                <div className="flex gap-5 mt-4 text-sm text-neutral-600 font-medium">
+                  <span className="flex items-center gap-1.5"><BedDouble className="w-4 h-4 text-neutral-500" aria-hidden="true" />{property.bedrooms} Beds</span>
+                  {(property.bathrooms ?? 0) > 0 && <span className="flex items-center gap-1.5"><Bath className="w-4 h-4 text-neutral-500" aria-hidden="true" />{property.bathrooms} Baths</span>}
+                  {formatSize(property) && <span className="flex items-center gap-1.5"><Square className="w-4 h-4 text-neutral-500" aria-hidden="true" />{formatSize(property)}</span>}
                 </div>
               )}
             </div>
@@ -625,10 +643,9 @@ export default function PropertyDetail() {
               <button
                 id="sidebar-wa-btn"
                 onClick={() => setDrawerOpen(true)}
-                className="w-full flex items-center justify-center gap-3 py-4 rounded-xl font-bold text-sm tracking-widest uppercase text-white transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
-                style={{ background: 'linear-gradient(135deg, #16a34a, #22c55e)', boxShadow: '0 6px 24px rgba(22,163,74,0.4)' }}
+                className="w-full flex items-center justify-center gap-2.5 min-h-[48px] py-3.5 px-4 rounded-lg font-semibold text-xs sm:text-sm tracking-[0.04em] uppercase text-white bg-[#16a34a] hover:bg-[#15803d] active:scale-[0.97] transition-colors cursor-pointer"
               >
-                <MessageCircle className="w-5 h-5" strokeWidth={2} />
+                <MessageCircle className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
                 Book Private Viewing
               </button>
 
@@ -637,7 +654,7 @@ export default function PropertyDetail() {
                 <button
                   id="sidebar-enquire-btn"
                   onClick={() => setFormOpen(true)}
-                  className="w-full py-4 rounded-xl font-bold text-sm tracking-widest uppercase text-primary border-2 border-primary/20 bg-white hover:bg-primary hover:text-white transition-all duration-300"
+                  className="w-full min-h-[48px] py-3.5 px-4 rounded-lg font-semibold text-xs sm:text-sm tracking-[0.04em] uppercase text-[#080D16] border border-neutral-300 bg-white hover:bg-neutral-50 active:scale-[0.97] transition-colors cursor-pointer"
                 >
                   Enquire Now
                 </button>
@@ -665,18 +682,14 @@ export default function PropertyDetail() {
                     type="submit"
                     disabled={createEnquiry.isPending}
                     className={cn(
-                      'py-4 rounded-xl text-sm font-bold tracking-widest uppercase text-white transition-all',
-                      createEnquiry.isPending ? 'opacity-60 cursor-wait' : 'hover:scale-[1.02] cursor-pointer'
+                      'min-h-[48px] py-3.5 px-4 rounded-lg text-xs sm:text-sm font-semibold tracking-[0.04em] uppercase text-[#080D16] bg-[#C5A355] hover:bg-[#d4b263] active:scale-[0.97] transition-colors',
+                      createEnquiry.isPending ? 'opacity-60 cursor-wait' : 'cursor-pointer'
                     )}
-                    style={{
-                      background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(221 83% 45%))',
-                      boxShadow: '0 4px 20px hsl(221 83% 53% / 0.35)',
-                    }}
                   >
                     {createEnquiry.isPending ? 'Submitting...' : 'Submit Enquiry'}
                   </button>
                   <button type="button" onClick={() => setFormOpen(false)}
-                    className="text-xs text-neutral-400 bg-transparent border-none cursor-pointer uppercase tracking-wider hover:text-neutral-600 transition-colors">
+                    className="min-h-[44px] text-xs text-neutral-600 bg-transparent border-none cursor-pointer uppercase tracking-wider hover:text-neutral-900 transition-colors">
                     Cancel
                   </button>
                 </form>
@@ -685,18 +698,18 @@ export default function PropertyDetail() {
           </div>
 
           {/* Direct contact */}
-          <div className="rounded-2xl border border-neutral-100 p-6" style={{ background: 'hsl(40 20% 98%)' }}>
-            <p className="text-[10px] tracking-[0.16em] uppercase text-neutral-400 mb-4">Contact Directly</p>
+          <div className="rounded-xl border border-neutral-200 p-6" style={{ background: 'hsl(40 20% 98%)' }}>
+            <p className="eyebrow-light mb-4">Contact Directly</p>
             <div className="flex flex-col gap-2">
               {CONTACT.phones.map(phone => (
                 <a key={phone} href={`tel:+234${phone}`}
-                  className="flex items-center gap-3 text-sm text-neutral-700 no-underline hover:text-primary transition-colors font-medium">
-                  <Phone className="w-4 h-4 text-neutral-300" /> +234 {phone}
+                  className="flex items-center gap-3 min-h-[44px] text-sm text-neutral-700 no-underline hover:text-[#8A691E] transition-colors font-medium">
+                  <Phone className="w-4 h-4 text-neutral-500" aria-hidden="true" /> +234 {phone}
                 </a>
               ))}
               <a href={`mailto:${CONTACT.email}`}
-                className="flex items-center gap-3 text-sm text-neutral-700 no-underline hover:text-primary transition-colors font-medium mt-1">
-                <Mail className="w-4 h-4 text-neutral-300" /> {CONTACT.email}
+                className="flex items-center gap-3 min-h-[44px] text-sm text-neutral-700 no-underline hover:text-[#8A691E] transition-colors font-medium mt-1">
+                <Mail className="w-4 h-4 text-neutral-500" aria-hidden="true" /> {CONTACT.email}
               </a>
             </div>
           </div>
@@ -711,21 +724,21 @@ export default function PropertyDetail() {
       />
 
       {/* Sticky mobile CTA bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-30 flex gap-3 p-4"
-        style={{ background: 'rgba(255,255,255,0.97)', backdropFilter: 'blur(16px)', borderTop: '1px solid rgba(0,0,0,0.08)', boxShadow: '0 -8px 24px rgba(0,0,0,0.08)' }}>
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-[var(--z-floating,45)] flex gap-3 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+        style={{ background: 'rgba(255,255,255,0.97)', backdropFilter: 'blur(16px)', borderTop: '1px solid rgba(0,0,0,0.08)' }}>
         <button
           onClick={() => setDrawerOpen(true)}
           id="sticky-wa-btn"
-          className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl font-bold text-sm tracking-widest uppercase text-white"
-          style={{ background: 'linear-gradient(135deg, #16a34a, #22c55e)' }}
+          className="flex-1 flex items-center justify-center gap-2 min-h-[48px] py-3 rounded-lg font-semibold text-xs sm:text-sm tracking-[0.04em] uppercase text-white bg-[#16a34a] hover:bg-[#15803d] transition-colors cursor-pointer"
         >
-          <MessageCircle className="w-5 h-5" /> Book Viewing
+          <MessageCircle className="w-5 h-5" aria-hidden="true" /> Book Viewing
         </button>
         <a
           href={`tel:+234${CONTACT.phones[0]}`}
-          className="w-14 h-14 flex items-center justify-center rounded-xl no-underline text-primary border-2 border-primary/20"
+          aria-label="Call Mcdavidson Technologies"
+          className="w-12 h-12 flex items-center justify-center rounded-lg no-underline text-[#080D16] border border-neutral-300"
         >
-          <Phone className="w-5 h-5" />
+          <Phone className="w-5 h-5" aria-hidden="true" />
         </a>
       </div>
     </div>

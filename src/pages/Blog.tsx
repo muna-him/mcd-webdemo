@@ -65,7 +65,7 @@ export default function Blog() {
 
       {/* ─── Sticky Category Filter Pills ────────── */}
       <section className="sticky top-16 z-30 bg-[hsl(40,20%,98%)]/95 backdrop-blur-xl border-b border-border/60 px-4 sm:px-8 py-4">
-        <div className="max-w-[1400px] mx-auto flex flex-wrap gap-2.5">
+        <div className="max-w-7xl mx-auto flex flex-wrap gap-2.5">
           {isLoading ? (
             Array.from({ length: 5 }).map((_, i) => (
               <Skeleton key={i} className="shrink-0 w-[100px] h-9 rounded-full" />
@@ -93,7 +93,7 @@ export default function Blog() {
 
       {/* ─── Blog Posts Grid ─────────────────────── */}
       <section className="bg-[hsl(40,20%,98%)] px-4 sm:px-8 py-16 sm:py-24 min-h-[60vh]">
-        <div className="max-w-[1400px] mx-auto grid grid-cols-[repeat(auto-fill,minmax(min(100%,360px),1fr))] gap-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-[repeat(auto-fill,minmax(min(100%,360px),1fr))] gap-8">
           {isLoading ? (
             Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="cms-card overflow-hidden">
@@ -162,7 +162,7 @@ export default function Blog() {
                           {post.category}
                         </span>
                       )}
-                      <span className="inline-flex items-center gap-1 text-[11px] text-neutral-400 font-medium">
+                      <span className="inline-flex items-center gap-1 text-[11px] text-neutral-600 font-medium">
                         <Calendar className="w-3 h-3" />
                         {new Date(post.publishedAt).toLocaleDateString('en-GB', {
                           day: 'numeric',

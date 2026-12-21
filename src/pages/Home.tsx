@@ -267,10 +267,6 @@ function ServiceCard({ icon: Icon, title, desc, index }: { icon: React.ElementTy
         borderColor: 'rgba(255,255,255,0.08)',
       }}
     >
-      {/* Hover glow */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-        style={{ background: 'radial-gradient(circle at 30% 50%, rgba(197,163,85,0.08) 0%, transparent 70%)' }} />
-
       <span className="text-xs text-gold font-bold tracking-wider block mb-4 relative z-10">
         {String(index + 1).padStart(2, '0')}
       </span>
@@ -281,7 +277,7 @@ function ServiceCard({ icon: Icon, title, desc, index }: { icon: React.ElementTy
         <Icon className="w-7 h-7" style={{ color: 'hsl(38 65% 65%)' }} strokeWidth={1.6} />
       </div>
       <h3 className="text-lg font-bold text-white mb-3 tracking-tight relative z-10">{title}</h3>
-      <p className="text-sm text-white/40 leading-[1.7] relative z-10 group-hover:text-white/60 transition-colors duration-300">{desc}</p>
+      <p className="text-sm text-white/70 leading-[1.7] relative z-10 group-hover:text-white/85 transition-colors duration-300">{desc}</p>
 
       {/* Bottom accent line */}
       <div className="absolute bottom-0 left-8 right-8 h-[1px] bg-gradient-to-r from-transparent via-gold/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -319,7 +315,10 @@ export default function Home() {
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
     return Boolean(reducedMotion || conn?.saveData)
   })
-  const [videoPlaying, setVideoPlaying] = useState(false)
+  const [isMobileViewport] = useState(() => {
+    if (typeof window === 'undefined') return false
+    return window.matchMedia('(max-width: 767px)').matches
+  })
   const [videoError, setVideoError] = useState(false)
 
   const {
@@ -453,23 +452,22 @@ export default function Home() {
               preload="auto"
               poster="/images/hero-bg.webp"
               onCanPlay={() => {
-                setVideoPlaying(true)
                 videoRef.current?.play().catch(() => {})
               }}
-              onPlaying={() => setVideoPlaying(true)}
-              onTimeUpdate={() => {
-                if (!videoPlaying) setVideoPlaying(true)
-              }}
               onError={() => setVideoError(true)}
-              className={cn(
-                'relative w-full h-full object-cover transition-opacity duration-500',
-                videoPlaying ? 'opacity-100' : 'opacity-0'
-              )}
+              className="relative w-full h-full object-cover opacity-100"
             >
-              <source src="/videos/hero-video-mobile.webm" type="video/webm" media="(max-width: 767px)" />
-              <source src="/videos/hero-video-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
-              <source src="/videos/hero-video.webm" type="video/webm" />
-              <source src="/videos/hero-video.mp4" type="video/mp4" />
+              {isMobileViewport ? (
+                <>
+                  <source src="/videos/hero-video-mobile.webm" type="video/webm" />
+                  <source src="/videos/hero-video-mobile.mp4" type="video/mp4" />
+                </>
+              ) : (
+                <>
+                  <source src="/videos/hero-video.webm" type="video/webm" />
+                  <source src="/videos/hero-video.mp4" type="video/mp4" />
+                </>
+              )}
             </video>
           )}
           {/* Smooth gradient fading cleanly into #080D16 base before section edge */}

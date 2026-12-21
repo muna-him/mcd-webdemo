@@ -27,13 +27,32 @@ app.use("*", async (c, next) => {
 
 app.use(bodyLimit({ maxSize: 50 * 1024 * 1024 }));
 
+function getAllowedOrigins(): Set<string> {
+  const origins = new Set<string>();
+  if (env.appOrigin) {
+    origins.add(env.appOrigin);
+    try {
+      const parsed = new URL(env.appOrigin);
+      const altHost = parsed.hostname.startsWith("www.")
+        ? parsed.hostname.slice(4)
+        : `www.${parsed.hostname}`;
+      origins.add(`${parsed.protocol}//${altHost}${parsed.port ? `:${parsed.port}` : ""}`);
+    } catch {
+      // Ignore invalid origin format
+    }
+  }
+  return origins;
+}
+
+const allowedOrigins = getAllowedOrigins();
+
 app.use("*", cors({
   origin: env.isProduction
-    ? (origin) => (origin && origin === env.appOrigin ? origin : "")
+    ? (origin) => (origin && allowedOrigins.has(origin) ? origin : "")
     : "*",
   credentials: true,
-  allowMethods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
-  allowHeaders: ["Content-Type", "Authorization"],
+  allowMethods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+  allowHeaders: ["Content-Type", "Authorization", "x-requested-with"],
 }));
 
 app.use("/api/trpc/*", async (c, next) => {
@@ -138,9 +157,9 @@ app.post("/api/upload", async (c) => {
       return c.json({ error: "File type not allowed" }, 400);
     }
 
-    const maxSize = 10 * 1024 * 1024;
+    const maxSize = 4.5 * 1024 * 1024;
     if (file.size > maxSize) {
-      return c.json({ error: "File too large (max 10MB)" }, 400);
+      return c.json({ error: "File too large (max 4.5MB)" }, 400);
     }
 
     const arrayBuffer = await file.arrayBuffer();
@@ -182,7 +201,7 @@ app.get("/api/health", async (c) => {
       logger.error("health", "Database health check failed", error);
     }
   }
-  const healthy = !env.isProduction || (sharedRateLimitReady && databaseReady);
+  const healthy = !env.isProduction || databaseReady;
   return c.json({
     ok: healthy,
     service: "api",

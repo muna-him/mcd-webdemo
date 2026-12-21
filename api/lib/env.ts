@@ -20,4 +20,7 @@ export const env = {
   appOrigin: process.env.APP_ORIGIN ?? "",
   upstashRedisUrl: process.env.UPSTASH_REDIS_REST_URL ?? "",
   upstashRedisToken: process.env.UPSTASH_REDIS_REST_TOKEN ?? "",
+  resendApiKey: process.env.RESEND_API_KEY ?? "",
+  leadNotificationEmail: process.env.LEAD_NOTIFICATION_EMAIL ?? "mcdavidson2000@gmail.com",
+  resendFromEmail: process.env.RESEND_FROM_EMAIL ?? "Mcdavidson Website <onboarding@resend.dev>",
 };

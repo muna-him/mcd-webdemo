@@ -10,8 +10,8 @@ export const BRAND = {
 export const COLORS = {
   primary: "#06152D",      // Dark navy blue
   primaryLight: "#1a2d4a", // Lighter navy
-  accent: "#e67e22",       // Orange
-  accentHover: "#d35400",  // Darker orange
+  gold: "#C5A355",         // Brand gold
+  goldHover: "#d4b263",
   white: "#ffffff",
   offWhite: "#f8f9fa",
   lightGray: "#f4f4f5",
@@ -25,6 +25,7 @@ export const CONTACT = {
   email: "mcdavidson2000@gmail.com",
   address: "38/39 Ozormichael Drive, Independence Layout, Enugu State",
   whatsapp: ["8037077366", "8037100561", "8037529210"],
+  matchmakerWhatsapp: "8037529210",
   facebook: "https://web.facebook.com/mcdavidsontech1",
   instagram: "https://www.instagram.com/mcdavidsontechnologies",
 };

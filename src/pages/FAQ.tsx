@@ -8,7 +8,6 @@ import { cn } from '@/lib/utils'
 import {
   ChevronDown,
   HelpCircle,
-  MessageCircle,
   PhoneCall,
 } from 'lucide-react'
 
@@ -154,17 +153,9 @@ export default function FAQ() {
           )}
 
           {/* ─── Bottom CTA ────────────────────────── */}
-          <div className="cms-card p-8 sm:p-10 text-center space-y-4 mt-10 bg-obsidian relative overflow-hidden rounded-3xl">
-            <div
-              aria-hidden
-              className="absolute inset-0 pointer-events-none"
-              style={{ background: 'radial-gradient(circle at 50% 120%, rgba(197,163,85,0.15) 0%, transparent 60%)' }}
-            />
-            <div className="relative z-10 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] border border-gold/30 text-gold bg-gold/8">
-                <MessageCircle className="w-3 h-3 text-gold" />
-                Need More Help?
-              </div>
+          <div className="p-8 sm:p-10 text-center space-y-4 mt-10 bg-[#080D16] border border-white/10 rounded-xl">
+            <div className="space-y-4">
+              <p className="eyebrow-dark">Need More Help?</p>
               <p className="text-lg sm:text-xl font-bold text-white">
                 Still Have Questions?
               </p>

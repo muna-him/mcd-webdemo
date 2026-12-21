@@ -229,11 +229,13 @@ async function run() {
         let videoCheck = null;
         const video = document.querySelector('video');
         if (video) {
+          const srcs = Array.from(video.querySelectorAll('source')).map((s) => s.getAttribute('src') || '');
           videoCheck = {
             muted: video.muted,
             playsInline: video.playsInline,
             hasPoster: Boolean(video.getAttribute('poster')),
             paused: video.paused,
+            srcs,
           };
         }
 
@@ -292,8 +294,14 @@ async function run() {
       }
       if (route === '/' && vp.width === 390 && report.videoCheck) {
         const v = report.videoCheck;
-        if (!v.muted || !v.playsInline || !v.hasPoster || v.paused) {
+        if (!v.muted || !v.playsInline || !v.hasPoster || v.paused || !v.srcs.some((s) => s.includes('mobile'))) {
           failures.push(`[/ @ 390px] Hero video check failed: ${JSON.stringify(v)}`);
+        }
+      }
+      if (route === '/' && vp.width === 1440 && report.videoCheck) {
+        const v = report.videoCheck;
+        if (!v.muted || !v.playsInline || !v.hasPoster || v.paused || v.srcs.some((s) => s.includes('mobile'))) {
+          failures.push(`[/ @ 1440px] Hero video desktop check failed: ${JSON.stringify(v)}`);
         }
       }
 
@@ -388,7 +396,11 @@ async function run() {
   const navPage = await navCtx.newPage();
   await navPage.goto(BASE + '/', { waitUntil: 'domcontentloaded', timeout: 20000 });
   await navPage.click('header nav a[href="/projects"]');
-  await navPage.waitForTimeout(400);
+  try {
+    await navPage.locator('main h1').filter({ hasText: 'Real Estate' }).waitFor({ timeout: 5000 });
+  } catch {
+    // checked below
+  }
   const h1AfterHeaderClick = await navPage.locator('main h1').textContent();
   if (!navPage.url().includes('/projects') || !h1AfterHeaderClick?.includes('Real Estate')) {
     failures.push(`[SPA Nav] Header Projects click failed: url=${navPage.url()}, h1=${h1AfterHeaderClick}`);
@@ -396,7 +408,11 @@ async function run() {
   await navPage.goto(BASE + '/', { waitUntil: 'domcontentloaded', timeout: 20000 });
   await navPage.fill('#search-location', 'Enugu');
   await navPage.click('#search-submit-btn');
-  await navPage.waitForTimeout(400);
+  try {
+    await navPage.locator('main h1').filter({ hasText: 'Real Estate' }).waitFor({ timeout: 5000 });
+  } catch {
+    // checked below
+  }
   const h1AfterSearch = await navPage.locator('main h1').textContent();
   if (!navPage.url().includes('/projects') || !h1AfterSearch?.includes('Real Estate')) {
     failures.push(`[SPA Nav] SearchWidget submit failed: url=${navPage.url()}, h1=${h1AfterSearch}`);

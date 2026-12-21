@@ -4,20 +4,21 @@ import Layout from '@/components/Layout'
 import AuthLayout from '@/components/AuthLayout'
 import { Skeleton } from '@/components/ui/skeleton'
 import Home from '@/pages/Home'
-import About from '@/pages/About'
-import Services from '@/pages/Services'
-import Projects from '@/pages/Projects'
-import PropertyDetail from '@/pages/PropertyDetail'
-import Contact from '@/pages/Contact'
-import Blog from '@/pages/Blog'
-import BlogPost from '@/pages/BlogPost'
-import FAQ from '@/pages/FAQ'
-import Careers from '@/pages/Careers'
-import Testimonials from '@/pages/Testimonials'
-import Gallery from '@/pages/Gallery'
-import Privacy from '@/pages/Privacy'
-import Terms from '@/pages/Terms'
-import NotFound from '@/pages/NotFound'
+
+const About = lazy(() => import('@/pages/About'))
+const Services = lazy(() => import('@/pages/Services'))
+const Projects = lazy(() => import('@/pages/Projects'))
+const PropertyDetail = lazy(() => import('@/pages/PropertyDetail'))
+const Contact = lazy(() => import('@/pages/Contact'))
+const Blog = lazy(() => import('@/pages/Blog'))
+const BlogPost = lazy(() => import('@/pages/BlogPost'))
+const FAQ = lazy(() => import('@/pages/FAQ'))
+const Careers = lazy(() => import('@/pages/Careers'))
+const Testimonials = lazy(() => import('@/pages/Testimonials'))
+const Gallery = lazy(() => import('@/pages/Gallery'))
+const Privacy = lazy(() => import('@/pages/Privacy'))
+const Terms = lazy(() => import('@/pages/Terms'))
+const NotFound = lazy(() => import('@/pages/NotFound'))
 
 const Login = lazy(() => import('@/pages/Login'))
 const AdminDashboard = lazy(() => import('@/pages/admin/Dashboard'))

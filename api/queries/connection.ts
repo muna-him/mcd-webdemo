@@ -21,8 +21,8 @@ function buildConnectionString(raw: string): string {
 
   const password = match[1];
   const projectRef = match[2];
-  const pooler = `postgresql://postgres.${projectRef}:${password}@aws-0-eu-west-1.pooler.supabase.com:5432/postgres`;
-  logger.info("db", `Rewrote broken db.*.supabase.co URL to pooler for project ${projectRef}`);
+  const pooler = `postgresql://postgres.${projectRef}:${password}@aws-0-eu-west-1.pooler.supabase.com:6543/postgres`;
+  logger.info("db", `Rewrote broken db.*.supabase.co URL to transaction pooler for project ${projectRef}`);
   return pooler;
 }
 
@@ -33,6 +33,9 @@ export function getDb() {
     const pool = new Pool({
       connectionString,
       ssl: { rejectUnauthorized: false },
+      max: 3,
+      idleTimeoutMillis: 10_000,
+      connectionTimeoutMillis: 5_000,
     });
     instance = drizzle(pool, { schema: fullSchema });
   }

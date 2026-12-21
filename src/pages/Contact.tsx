@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link, useSearchParams } from 'react-router'
 import { Helmet } from 'react-helmet-async'
 import { CONTACT } from '@/const'
 import { trpc } from '@/providers/trpc'
@@ -14,6 +15,8 @@ import {
 } from 'lucide-react'
 
 export default function Contact() {
+  const [searchParams] = useSearchParams()
+  const subjectParam = searchParams.get('subject') || ''
   const [submitted, setSubmitted] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [formData, setFormData] = useState({
@@ -21,10 +24,21 @@ export default function Contact() {
     email: '',
     phone: '',
     whatsapp: '',
-    message: '',
+    message: subjectParam ? `Regarding: ${subjectParam}\n\n` : '',
     budgetRange: '',
     preferredLocation: '',
   })
+
+  const [prevSubject, setPrevSubject] = useState(subjectParam)
+  if (subjectParam !== prevSubject) {
+    setPrevSubject(subjectParam)
+    if (subjectParam && !formData.message.startsWith(`Regarding: ${subjectParam}`)) {
+      setFormData((prev) => ({
+        ...prev,
+        message: `Regarding: ${subjectParam}\n\n${prev.message}`,
+      }))
+    }
+  }
 
   const createEnquiry = trpc.enquiry.create.useMutation({
     onSuccess: () => {
@@ -87,8 +101,8 @@ export default function Contact() {
       </section>
 
       {/* ─── Contact Cards & Form Container ───────── */}
-      <section className="bg-[hsl(40,20%,98%)] py-16 sm:py-24 px-4 sm:px-8 min-h-[60vh]">
-        <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <section className="bg-[hsl(40,20%,98%)] py-16 sm:py-24 px-4 sm:px-6 lg:px-8 min-h-[60vh]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column: Direct Communication Channels */}
           <div className="lg:col-span-5 space-y-6">
             <div className="rounded-xl bg-obsidian p-8 sm:p-10 text-white relative border border-white/10 space-y-8">
@@ -108,17 +122,17 @@ export default function Contact() {
               <div className="space-y-6">
                 {/* Phone Numbers */}
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center shrink-0">
-                    <Phone className="w-5 h-5 text-gold" />
+                  <div className="w-11 h-11 rounded-xl bg-[#C5A355]/15 border border-[#C5A355]/30 flex items-center justify-center shrink-0">
+                    <Phone className="w-5 h-5 text-[#C5A355]" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-[11px] uppercase tracking-wider text-gold font-bold">Direct Call</p>
+                    <p className="text-[11px] uppercase tracking-wider text-[#C5A355] font-bold">Direct Call</p>
                     <div className="space-y-1 mt-1">
                       {CONTACT.phones.map((phone) => (
                         <a
                           key={phone}
                           href={`tel:+234${phone}`}
-                          className="block text-sm sm:text-base font-semibold text-white hover:text-gold transition-colors no-underline"
+                          className="block text-sm sm:text-base font-semibold text-white hover:text-[#C5A355] transition-colors no-underline"
                         >
                           +234 {phone}
                         </a>
@@ -129,14 +143,14 @@ export default function Contact() {
 
                 {/* Email Address */}
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-2xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center shrink-0">
-                    <Mail className="w-5 h-5 text-blue-400" />
+                  <div className="w-11 h-11 rounded-xl bg-[#C5A355]/15 border border-[#C5A355]/30 flex items-center justify-center shrink-0">
+                    <Mail className="w-5 h-5 text-[#C5A355]" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-[11px] uppercase tracking-wider text-blue-400 font-bold">Corporate Email</p>
+                    <p className="text-[11px] uppercase tracking-wider text-[#C5A355] font-bold">Corporate Email</p>
                     <a
                       href={`mailto:${CONTACT.email}`}
-                      className="block text-sm sm:text-base font-semibold text-white hover:text-gold transition-colors no-underline mt-1"
+                      className="block text-sm sm:text-base font-semibold text-white hover:text-[#C5A355] transition-colors no-underline mt-1"
                     >
                       {CONTACT.email}
                     </a>
@@ -145,11 +159,11 @@ export default function Contact() {
 
                 {/* Physical Office Address */}
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center shrink-0">
-                    <MapPin className="w-5 h-5 text-emerald-400" />
+                  <div className="w-11 h-11 rounded-xl bg-[#C5A355]/15 border border-[#C5A355]/30 flex items-center justify-center shrink-0">
+                    <MapPin className="w-5 h-5 text-[#C5A355]" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-[11px] uppercase tracking-wider text-emerald-400 font-bold">Office Address</p>
+                    <p className="text-[11px] uppercase tracking-wider text-[#C5A355] font-bold">Office Address</p>
                     <p className="text-sm font-medium text-white/80 leading-relaxed mt-1">
                       {CONTACT.address}
                     </p>
@@ -158,11 +172,11 @@ export default function Contact() {
 
                 {/* Working Hours */}
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-2xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center shrink-0">
-                    <Clock className="w-5 h-5 text-purple-400" />
+                  <div className="w-11 h-11 rounded-xl bg-[#C5A355]/15 border border-[#C5A355]/30 flex items-center justify-center shrink-0">
+                    <Clock className="w-5 h-5 text-[#C5A355]" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-[11px] uppercase tracking-wider text-purple-400 font-bold">Office Hours</p>
+                    <p className="text-[11px] uppercase tracking-wider text-[#C5A355] font-bold">Office Hours</p>
                     <p className="text-sm font-medium text-white/80 mt-1">
                       Mon – Sat: 8:00 AM – 6:00 PM (WAT)
                     </p>
@@ -346,17 +360,29 @@ export default function Contact() {
                   />
                 </div>
 
+                {subjectParam && (
+                  <div className="rounded-lg bg-[#C5A355]/10 border border-[#C5A355]/30 px-4 py-2.5 text-xs font-semibold text-[#8A691E]">
+                    {subjectParam}
+                  </div>
+                )}
+
                 <button
                   type="submit"
                   disabled={createEnquiry.isPending}
                   className={cn(
-                    'inline-flex items-center justify-center gap-2 min-h-[44px] px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-obsidian bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow transition-all duration-200 hover:scale-[1.02] active:scale-[0.97] w-full sm:w-auto',
+                    'inline-flex items-center justify-center gap-2 min-h-[44px] px-8 py-3 rounded-lg text-xs font-semibold uppercase tracking-[0.04em] text-[#080D16] bg-[#C5A355] hover:bg-[#d4b263] active:scale-[0.97] transition-colors w-full sm:w-auto',
                     createEnquiry.isPending ? 'opacity-70 cursor-wait' : 'cursor-pointer'
                   )}
                 >
-                  <Send className="w-4 h-4" />
+                  <Send className="w-4 h-4" aria-hidden="true" />
                   <span>{createEnquiry.isPending ? 'Sending Inquiry...' : 'Submit Inquiry'}</span>
                 </button>
+                <p className="text-xs text-neutral-600">
+                  By submitting, you agree to our{' '}
+                  <Link to="/privacy" className="text-[#8A691E] underline hover:text-[#080D16]">Privacy Policy</Link>
+                  {' '}and{' '}
+                  <Link to="/terms" className="text-[#8A691E] underline hover:text-[#080D16]">Terms of Service</Link>.
+                </p>
               </form>
             )}
           </div>
