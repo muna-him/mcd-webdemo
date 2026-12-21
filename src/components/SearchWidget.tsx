@@ -1,6 +1,13 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
-import { Search, MapPin, Home, Tag, ChevronDown, Check } from 'lucide-react'
+import { Search, MapPin, Home, Tag, Check } from 'lucide-react'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { cn } from '@/lib/utils'
 
 type Tab = 'buy' | 'rent' | 'land'
@@ -126,45 +133,59 @@ export function SearchWidget() {
 
           {/* Property type select */}
           <div className={cn(
-            'flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl border transition-all duration-200 relative min-h-[48px] min-w-0',
+            'flex items-center gap-2 pl-4 pr-1 rounded-xl border transition-all duration-200 relative min-h-[48px] min-w-0',
             'bg-neutral-50/80 border-neutral-200/80 focus-within:border-primary focus-within:bg-white'
           )}>
             <Home className="w-4 h-4 text-neutral-500 shrink-0" aria-hidden="true" />
-            <select
-              id="search-type"
-              aria-label="Property type"
-              className="bg-transparent border-none outline-none text-base sm:text-sm text-neutral-700 w-full appearance-none bg-none cursor-pointer pr-6 min-w-0"
-              value={propertyType}
-              onChange={e => setPropertyType(e.target.value)}
+            <Select
+              value={propertyType || 'all'}
+              onValueChange={(val) => setPropertyType(val === 'all' ? '' : val)}
             >
-              <option value="">{activeTab === 'land' ? 'Land / Plot' : 'All Property Types'}</option>
-              <option value="duplex">Duplex</option>
-              <option value="apartment">Apartment</option>
-              <option value="villa">Villa</option>
-              <option value="land">Land / Plot</option>
-              <option value="commercial_property">Commercial Property</option>
-            </select>
-            <ChevronDown className="w-4 h-4 text-neutral-500 absolute right-4 pointer-events-none" aria-hidden="true" />
+              <SelectTrigger
+                id="search-type"
+                aria-label="Property type"
+                className="border-0 bg-transparent shadow-none px-1.5 py-0 min-h-[46px] sm:min-h-[44px] focus-visible:ring-0 focus-visible:ring-offset-0 text-neutral-700"
+              >
+                <SelectValue placeholder={activeTab === 'land' ? 'Land / Plot' : 'All Property Types'} />
+              </SelectTrigger>
+              <SelectContent variant="light">
+                <SelectItem value="all">
+                  {activeTab === 'land' ? 'Land / Plot' : 'All Property Types'}
+                </SelectItem>
+                <SelectItem value="duplex">Duplex</SelectItem>
+                <SelectItem value="apartment">Apartment</SelectItem>
+                <SelectItem value="villa">Villa</SelectItem>
+                <SelectItem value="land">Land / Plot</SelectItem>
+                <SelectItem value="commercial_property">Commercial Property</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
           {/* Price select */}
           <div className={cn(
-            'flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl border transition-all duration-200 relative min-h-[48px] min-w-0',
+            'flex items-center gap-2 pl-4 pr-1 rounded-xl border transition-all duration-200 relative min-h-[48px] min-w-0',
             'bg-neutral-50/80 border-neutral-200/80 focus-within:border-primary focus-within:bg-white'
           )}>
             <Tag className="w-4 h-4 text-neutral-500 shrink-0" aria-hidden="true" />
-            <select
-              id="search-price"
-              aria-label="Maximum price"
-              className="bg-transparent border-none outline-none text-base sm:text-sm text-neutral-700 w-full appearance-none bg-none cursor-pointer pr-6 min-w-0"
-              value={price}
-              onChange={e => setPrice(e.target.value)}
+            <Select
+              value={price || 'all'}
+              onValueChange={(val) => setPrice(val === 'all' ? '' : val)}
             >
-              {PRICE_OPTIONS[activeTab].map(opt => (
-                <option key={opt.value} value={opt.value}>{opt.label}</option>
-              ))}
-            </select>
-            <ChevronDown className="w-4 h-4 text-neutral-500 absolute right-4 pointer-events-none" aria-hidden="true" />
+              <SelectTrigger
+                id="search-price"
+                aria-label="Maximum price"
+                className="border-0 bg-transparent shadow-none px-1.5 py-0 min-h-[46px] sm:min-h-[44px] focus-visible:ring-0 focus-visible:ring-offset-0 text-neutral-700"
+              >
+                <SelectValue placeholder="Any Price" />
+              </SelectTrigger>
+              <SelectContent variant="light">
+                {PRICE_OPTIONS[activeTab].map(opt => (
+                  <SelectItem key={opt.value || 'all'} value={opt.value || 'all'}>
+                    {opt.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
 
           {/* Search CTA */}

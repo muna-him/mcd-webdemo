@@ -5,6 +5,13 @@ import { trpc } from '@/providers/trpc'
 import { Skeleton } from '@/components/ui/skeleton'
 import { QueryErrorState } from '@/components/QueryErrorState'
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
   Building2,
   Search,
   MapPin,
@@ -133,7 +140,7 @@ export default function Projects() {
       </section>
 
       {/* ─── Filter & Search Toolbar ──────────────── */}
-      <section className="bg-white/95 backdrop-blur-md sticky top-16 z-30 px-4 sm:px-8 py-4 border-b border-border/80 shadow-xs">
+      <section className="bg-white/95 backdrop-blur-md md:sticky md:top-16 z-30 px-4 sm:px-8 py-4 border-b border-border/80 shadow-xs">
         <div className="max-w-[1400px] mx-auto flex gap-3 flex-wrap items-center">
           {/* Search Box */}
           <div className="relative flex-1 min-w-[220px]">
@@ -149,46 +156,55 @@ export default function Projects() {
           </div>
 
           {/* Type Filter */}
-          <select
-            value={selectedType}
-            onChange={(e) => setSelectedType(e.target.value)}
-            aria-label="Filter by property type"
-            className="min-h-[44px] py-2.5 px-3.5 text-base sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none font-medium text-neutral-800 focus:border-gold focus:bg-white transition-all cursor-pointer"
-          >
-            {propertyTypes.map((t) => (
-              <option key={t} value={t}>
-                {t === 'All' ? 'All Types' : formatPropertyType(t)}
-              </option>
-            ))}
-          </select>
+          <div className="min-w-0 w-full sm:w-auto sm:min-w-[160px]">
+            <Select value={selectedType} onValueChange={setSelectedType}>
+              <SelectTrigger aria-label="Filter by property type" variant="light">
+                <SelectValue placeholder="All Types" />
+              </SelectTrigger>
+              <SelectContent variant="light">
+                {propertyTypes.map((t) => (
+                  <SelectItem key={t} value={t}>
+                    {t === 'All' ? 'All Types' : formatPropertyType(t)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
 
           {/* Location Filter */}
-          <select
-            value={selectedLocation}
-            onChange={(e) => setSelectedLocation(e.target.value)}
-            aria-label="Filter by location"
-            className="min-h-[44px] py-2.5 px-3.5 text-base sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none font-medium text-neutral-800 focus:border-gold focus:bg-white transition-all cursor-pointer"
-          >
-            {locations.map((l) => (
-              <option key={l} value={l}>
-                {l}
-              </option>
-            ))}
-          </select>
+          <div className="min-w-0 w-full sm:w-auto sm:min-w-[160px]">
+            <Select value={selectedLocation} onValueChange={setSelectedLocation}>
+              <SelectTrigger aria-label="Filter by location" variant="light">
+                <SelectValue placeholder="All Locations" />
+              </SelectTrigger>
+              <SelectContent variant="light">
+                {locations.map((l) => (
+                  <SelectItem key={l} value={l}>
+                    {l}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
 
           {/* Price Filter */}
-          <select
-            value={selectedPrice}
-            onChange={(e) => setSelectedPrice(Number(e.target.value))}
-            aria-label="Filter by price range"
-            className="min-h-[44px] py-2.5 px-3.5 text-base sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none font-medium text-neutral-800 focus:border-gold focus:bg-white transition-all cursor-pointer"
-          >
-            {priceRanges.map((r, i) => (
-              <option key={i} value={i}>
-                {r.label}
-              </option>
-            ))}
-          </select>
+          <div className="min-w-0 w-full sm:w-auto sm:min-w-[170px]">
+            <Select
+              value={String(selectedPrice)}
+              onValueChange={(val) => setSelectedPrice(Number(val))}
+            >
+              <SelectTrigger aria-label="Filter by price range" variant="light">
+                <SelectValue placeholder="All Price Ranges" />
+              </SelectTrigger>
+              <SelectContent variant="light">
+                {priceRanges.map((r, i) => (
+                  <SelectItem key={i} value={String(i)}>
+                    {r.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
 
           {/* Reset Action */}
           <button

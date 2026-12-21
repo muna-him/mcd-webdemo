@@ -11,6 +11,10 @@ export function useParallax(speed = 1) {
     const element = ref.current;
     if (!element) return;
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobile = window.innerWidth < 768;
+    if (prefersReducedMotion || isMobile) return;
+
     const animation = gsap.to(element, {
       y: (_index, target) => -ScrollTrigger.maxScroll(window) * target.dataset.speed || speed * 100,
       ease: 'none',

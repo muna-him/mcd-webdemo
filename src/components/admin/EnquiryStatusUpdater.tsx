@@ -59,15 +59,15 @@ export function EnquiryStatusUpdater({
       }
       disabled={updateStatus.isPending}
     >
-      <SelectTrigger className="h-8 w-36 text-xs font-semibold rounded-xl border-border/80 bg-white shadow-2xs">
+      <SelectTrigger className="w-36 text-xs font-semibold">
         <div className="flex items-center gap-1.5 truncate">
           <span className={cn("w-2 h-2 rounded-full shrink-0", config.dot)} />
           <span className="truncate">{config.label}</span>
         </div>
       </SelectTrigger>
-      <SelectContent className="rounded-xl border-border/80">
+      <SelectContent>
         {Object.entries(STATUS_CONFIG).map(([key, opt]) => (
-          <SelectItem key={key} value={key} className="text-xs font-medium cursor-pointer">
+          <SelectItem key={key} value={key} className="text-xs font-medium">
             <div className="flex items-center gap-2">
               <span className={cn("w-2 h-2 rounded-full", opt.dot)} />
               <span>{opt.label}</span>

@@ -46,8 +46,8 @@ export default function Header() {
     <>
       <header
         className={cn(
-          'fixed top-0 left-0 w-full z-50 flex items-center justify-between',
-          'transition-colors duration-300 ease-out px-4 sm:px-6 lg:px-8',
+          'fixed top-0 left-0 w-full z-[var(--z-header,40)] flex items-center justify-between',
+          'transition-colors duration-300 ease-out pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:px-6 lg:px-8',
           isCompact ? 'h-16' : 'h-20'
         )}
         style={{

@@ -154,6 +154,8 @@ function PropertyCard({ property }: { property: DbProperty }) {
             <img
               src={property.mainImage}
               alt={property.title}
+              width={800}
+              height={600}
               loading="lazy"
               onError={(e) => {
                 e.currentTarget.src = '/images/hero-bg.jpg';
@@ -237,13 +239,13 @@ function PropertyCard({ property }: { property: DbProperty }) {
         onClick={() => window.open(whatsappUrl, '_blank', 'noopener,noreferrer')}
         id={`property-wa-${property.id}`}
         className={cn(
-          'absolute bottom-3 right-3 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-white text-[11px] font-bold tracking-wide cursor-pointer',
-          'opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0',
+          'absolute bottom-3 right-3 z-20 flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full text-white text-xs font-bold tracking-wide cursor-pointer',
+          'opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 focus-visible:opacity-100 md:translate-y-1 md:group-hover:translate-y-0',
           'transition-all duration-300 shadow-md hover:scale-105'
         )}
         style={{ background: 'linear-gradient(135deg, #16a34a, #22c55e)' }}
       >
-        <MessageCircle className="w-3.5 h-3.5" strokeWidth={2} />
+        <MessageCircle className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
         Enquire
       </button>
     </div>
