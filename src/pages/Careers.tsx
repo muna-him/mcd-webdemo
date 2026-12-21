@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { Helmet } from 'react-helmet-async'
 import { trpc } from '@/providers/trpc'
 import { Skeleton } from '@/components/ui/skeleton'
+import { QueryErrorState } from '@/components/QueryErrorState'
 import {
   Sparkles,
   ArrowRight,
@@ -15,7 +16,6 @@ import {
   TrendingUp,
   Award,
   HandshakeIcon,
-  FileText,
   Send,
 } from 'lucide-react'
 
@@ -34,7 +34,7 @@ const benefits = [
 ]
 
 export default function Careers() {
-  const { data, isLoading, isError } = trpc.job.list.useQuery()
+  const { data, isLoading, isError, refetch, isFetching } = trpc.job.list.useQuery()
   const jobs = data?.items ?? []
 
   return (
@@ -43,9 +43,10 @@ export default function Careers() {
         <title>Careers & Open Positions | Mcdavidson Technologies Limited</title>
         <meta
           name="description"
-          content="Join our team at Mcdavidson Technologies. Explore career opportunities in real estate, construction, and more."
+          content="Join our team at Mcdavidson Technologies Limited. Explore career opportunities in real estate, construction, engineering, and more."
         />
-        <meta property="og:title" content="Careers | Mcdavidson Technologies" />
+        <link rel="canonical" href="https://mcdavidsontechnologies.com/careers" />
+        <meta property="og:title" content="Careers | Mcdavidson Technologies Limited" />
         <meta property="og:type" content="website" />
       </Helmet>
 
@@ -117,19 +118,11 @@ export default function Careers() {
           </div>
 
           {isError ? (
-            <div className="text-center cms-card p-10 max-w-md mx-auto space-y-4">
-              <div className="w-14 h-14 rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center mx-auto">
-                <FileText className="w-7 h-7" />
-              </div>
-              <p className="text-lg font-bold text-neutral-900">Unable to Load Positions</p>
-              <p className="text-sm text-neutral-500">Please check your connection and try again.</p>
-              <button
-                onClick={() => window.location.reload()}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-obsidian bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow transition-transform hover:scale-105 cursor-pointer"
-              >
-                Retry
-              </button>
-            </div>
+            <QueryErrorState
+              title="Unable to load open positions"
+              onRetry={() => refetch()}
+              isRetrying={isFetching}
+            />
           ) : (
             <div className="flex flex-col gap-5">
               {isLoading ? (

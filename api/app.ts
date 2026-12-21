@@ -192,12 +192,34 @@ app.get("/api/health", async (c) => {
 });
 
 app.use("/api/trpc/*", async (c) => {
-  return fetchRequestHandler({
+  const response = await fetchRequestHandler({
     endpoint: "/api/trpc",
     req: c.req.raw,
     router: appRouter,
     createContext,
   });
+
+  // Cache public read-only tRPC GET queries at CDN edge to prevent cold-start stalls
+  const isPublicGet =
+    c.req.method === "GET" &&
+    !c.req.header("authorization") &&
+    !c.req.path.includes("auth.") &&
+    !c.req.path.includes("user.") &&
+    !c.req.path.includes("enquiry.") &&
+    !c.req.path.includes("activityLog.") &&
+    !c.req.path.includes("media.");
+
+  if (isPublicGet && response.status === 200 && !response.headers.has("Cache-Control")) {
+    const headers = new Headers(response.headers);
+    headers.set("Cache-Control", "public, max-age=30, s-maxage=120, stale-while-revalidate=300");
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
+  }
+
+  return response;
 });
 app.all("/api/*", (c) => c.json({ error: "Not Found" }, 404));
 

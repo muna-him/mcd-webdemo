@@ -31,9 +31,10 @@ export default function About() {
         <title>About Us | Mcdavidson Technologies Limited</title>
         <meta
           name="description"
-          content="Learn about Mcdavidson Technologies — 17+ years of engineering excellence, verified real estate, and property development across Nigeria."
+          content="Learn about Mcdavidson Technologies Limited — 17+ years of engineering excellence, verified real estate, and property development across Nigeria."
         />
-        <meta property="og:title" content="About Us | Mcdavidson Technologies" />
+        <link rel="canonical" href="https://mcdavidsontechnologies.com/about" />
+        <meta property="og:title" content="About Us | Mcdavidson Technologies Limited" />
         <meta property="og:description" content="17+ years of excellence in real estate, construction, and property development." />
         <meta property="og:type" content="website" />
       </Helmet>
@@ -110,12 +111,15 @@ export default function About() {
           </div>
 
           <div className="relative">
-            <div className="overflow-hidden rounded-3xl border border-border shadow-luxury">
+            <div className="overflow-hidden rounded-3xl border border-border shadow-luxury aspect-[4/3] bg-gradient-to-br from-obsidian to-obsidian-mid">
               <img
                 src="/images/team.jpg"
                 alt="Mcdavidson Leadership and Team"
-                loading="lazy"
-                className="w-full h-auto object-cover transition-transform duration-700 hover:scale-105"
+                width={800}
+                height={600}
+                decoding="async"
+                onError={(e) => { e.currentTarget.style.display = 'none' }}
+                className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
               />
             </div>
           </div>
@@ -170,26 +174,26 @@ export default function About() {
             <h2 className="text-3xl sm:text-4xl font-extrabold text-neutral-900 tracking-tight">
               Our 7 Pillars of Excellence
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-500">
+            <p className="text-sm text-neutral-600">
               The fundamental standards that direct every blueprint, negotiation, and construction site.
             </p>
           </div>
 
-          <div className="reveal-about grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="reveal-about flex flex-wrap justify-center gap-6">
             {coreValues.map((value, i) => (
               <div
                 key={value.title}
-                className="cms-card p-7 space-y-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-luxury flex flex-col justify-between"
+                className="cms-card p-7 space-y-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-luxury flex flex-col justify-between w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold font-mono text-gold bg-gold/10 px-2.5 py-0.5 rounded-full">
+                    <span className="text-xs font-bold font-mono text-[#8A691E] bg-gold/15 px-2.5 py-0.5 rounded-full">
                       0{i + 1}
                     </span>
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600" aria-hidden="true" />
                   </div>
                   <h3 className="text-lg font-bold text-neutral-900 tracking-tight">{value.title}</h3>
-                  <p className="text-xs sm:text-sm text-neutral-500 leading-relaxed">{value.desc}</p>
+                  <p className="text-sm text-neutral-600 leading-relaxed">{value.desc}</p>
                 </div>
               </div>
             ))}

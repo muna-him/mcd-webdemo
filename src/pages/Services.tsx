@@ -185,12 +185,13 @@ export default function Services() {
   return (
     <>
       <Helmet>
-        <title>Our Services & Capabilities | Mcdavidson Technologies Limited</title>
+        <title>Our Services &amp; Capabilities | Mcdavidson Technologies Limited</title>
         <meta
           name="description"
           content="Civil engineering, verified real estate brokerage, chemical manufacturing, facility management, and logistics across Nigeria."
         />
-        <meta property="og:title" content="Our Services | Mcdavidson Technologies" />
+        <link rel="canonical" href="https://mcdavidsontechnologies.com/services" />
+        <meta property="og:title" content="Our Services | Mcdavidson Technologies Limited" />
         <meta property="og:type" content="website" />
       </Helmet>
 

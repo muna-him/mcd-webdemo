@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation } from 'react-router'
 import { BRAND, NAV_ITEMS, CONTACT } from '@/const'
+import { BrandLogo } from '@/components/BrandLogo'
 import { cn } from '@/lib/utils'
 import { MessageCircle, Menu, X } from 'lucide-react'
 
@@ -9,17 +10,16 @@ export default function Header() {
   const [isCompact, setIsCompact] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
-  const rafRef = useRef<number>(0)
 
   const isHome = location.pathname === '/'
 
   useEffect(() => {
-    const check = () => {
-      setIsCompact(window.scrollY > 80)
-      rafRef.current = requestAnimationFrame(check)
+    const onScroll = () => {
+      setIsCompact(window.scrollY > 40)
     }
-    rafRef.current = requestAnimationFrame(check)
-    return () => cancelAnimationFrame(rafRef.current)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   useEffect(() => {
@@ -71,19 +71,12 @@ export default function Header() {
         {/* Logo */}
         <Link
           to="/"
-          className="flex items-center no-underline shrink-0"
+          className="flex items-center no-underline shrink-0 py-1"
           aria-label={`${BRAND.fullName} – Home`}
         >
-          <img
-            src="/images/MCD_Logo.png"
-            alt="Mcdavidson Technologies"
-            className={cn(
-              'object-contain transition-all duration-500 ease-out',
-              isCompact ? 'h-[50px] w-[118px]' : 'h-[62px] w-[136px]',
-              !isCompact && !isLight
-                ? 'brightness-0 invert drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]'
-                : 'brightness-100'
-            )}
+          <BrandLogo
+            variant={!isCompact && !isLight ? 'light' : 'dark'}
+            compact={isCompact}
           />
         </Link>
 
@@ -164,11 +157,7 @@ export default function Header() {
               className="flex items-center no-underline"
               aria-label={`${BRAND.fullName} – Home`}
             >
-              <img
-                src="/images/MCD_Logo.png"
-                alt="Mcdavidson Technologies"
-                className="h-[56px] w-[130px] object-contain"
-              />
+              <BrandLogo variant="dark" />
             </Link>
 
             <button
@@ -250,7 +239,9 @@ function NavItem({
       className={cn(
         'relative flex items-center justify-center px-2.5 xl:px-4 h-10 rounded-full text-[11px] xl:text-[12px] tracking-[0.06em] xl:tracking-[0.08em] uppercase no-underline font-semibold transition-all duration-250 group',
         isActive
-          ? 'text-primary'
+          ? isLight
+            ? 'text-primary'
+            : 'text-white'
           : isLight
             ? 'text-slate-600 hover:text-primary'
             : 'text-white/80 hover:text-white'
@@ -260,7 +251,8 @@ function NavItem({
       {/* Underline bar */}
       <span
         className={cn(
-          'absolute bottom-0.5 left-1/2 -translate-x-1/2 h-[2px] rounded-full transition-all duration-300 bg-primary',
+          'absolute bottom-0.5 left-1/2 -translate-x-1/2 h-[2px] rounded-full transition-all duration-300',
+          isLight ? 'bg-primary' : 'bg-[#C5A355]',
           isActive ? 'w-[70%] opacity-100' : 'w-0 opacity-0 group-hover:w-[70%] group-hover:opacity-60'
         )}
       />

@@ -53,6 +53,7 @@ export function SearchWidget() {
   const navigate = useNavigate()
   const [activeTab, setActiveTab] = useState<Tab>('buy')
   const [location, setLocation]   = useState('')
+  const [propertyType, setPropertyType] = useState('')
   const [price, setPrice]         = useState('')
   const [activeFilters, setActiveFilters] = useState<string[]>([])
 
@@ -67,7 +68,7 @@ export function SearchWidget() {
     const params = new URLSearchParams()
     if (location) params.append('location', location)
     if (price)    params.append('price', price)
-    params.append('type', TYPE_BY_TAB[activeTab])
+    params.append('type', propertyType || TYPE_BY_TAB[activeTab])
     if (activeTab === 'rent') params.append('status', 'for_rent')
     if (activeFilters.length) params.append('filters', activeFilters.join(','))
     navigate(`/projects?${params.toString()}`)
@@ -91,13 +92,14 @@ export function SearchWidget() {
         {TABS.map(tab => (
           <button
             key={tab.id}
+            type="button"
             id={`search-tab-${tab.id}`}
-            onClick={() => { setActiveTab(tab.id); setPrice(''); }}
+            onClick={() => { setActiveTab(tab.id); setPrice(''); setPropertyType(tab.id === 'land' ? 'land' : ''); }}
             className={cn(
-              'relative px-4 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold tracking-wider uppercase transition-colors rounded-t-lg shrink-0',
+              'relative min-h-[44px] px-4 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold tracking-wider uppercase transition-colors rounded-t-lg shrink-0 cursor-pointer',
               activeTab === tab.id
                 ? 'text-primary'
-                : 'text-neutral-400 hover:text-neutral-600'
+                : 'text-neutral-600 hover:text-neutral-900'
             )}
           >
             {tab.label}
@@ -116,40 +118,54 @@ export function SearchWidget() {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-[1.5fr_1.2fr_1fr_auto] gap-2.5 sm:gap-3 items-stretch">
           {/* Location */}
           <div className={cn(
-            'flex items-center gap-2.5 sm:gap-3 px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl border transition-all duration-200',
+            'flex items-center gap-2.5 sm:gap-3 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl border transition-all duration-200 min-h-[48px] min-w-0',
             'bg-neutral-50/80 border-neutral-200/80 focus-within:border-primary focus-within:bg-white focus-within:shadow-md'
           )}>
-            <MapPin className="w-4 h-4 text-neutral-400 shrink-0" />
+            <MapPin className="w-4 h-4 text-neutral-500 shrink-0" aria-hidden="true" />
             <input
               id="search-location"
               type="text"
+              aria-label="Search location"
               placeholder="City, area or address..."
-              className="bg-transparent outline-none text-neutral-800 placeholder:text-neutral-400 w-full text-xs sm:text-sm"
+              className="bg-transparent outline-none text-neutral-800 placeholder:text-neutral-500 w-full text-base sm:text-sm min-w-0"
               value={location}
               onChange={e => setLocation(e.target.value)}
             />
           </div>
 
-          {/* Property type icon */}
+          {/* Property type select */}
           <div className={cn(
-            'flex items-center gap-2.5 sm:gap-3 px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl border transition-all duration-200',
-            'bg-neutral-50/80 border-neutral-200/80'
+            'flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl border transition-all duration-200 relative min-h-[48px] min-w-0',
+            'bg-neutral-50/80 border-neutral-200/80 focus-within:border-primary focus-within:bg-white'
           )}>
-            <Home className="w-4 h-4 text-neutral-400 shrink-0" />
-            <span className="text-xs sm:text-sm text-neutral-500 truncate">
-              {activeTab === 'buy' ? 'Residential / Commercial' : activeTab === 'rent' ? 'Rental Property' : 'Land / Plot'}
-            </span>
+            <Home className="w-4 h-4 text-neutral-500 shrink-0" aria-hidden="true" />
+            <select
+              id="search-type"
+              aria-label="Property type"
+              className="bg-transparent border-none outline-none text-base sm:text-sm text-neutral-700 w-full appearance-none bg-none cursor-pointer pr-6 min-w-0"
+              value={propertyType}
+              onChange={e => setPropertyType(e.target.value)}
+            >
+              <option value="">{activeTab === 'land' ? 'Land / Plot' : 'All Property Types'}</option>
+              <option value="duplex">Duplex</option>
+              <option value="apartment">Apartment</option>
+              <option value="villa">Villa</option>
+              <option value="land">Land / Plot</option>
+              <option value="commercial_property">Commercial Property</option>
+            </select>
+            <ChevronDown className="w-4 h-4 text-neutral-500 absolute right-4 pointer-events-none" aria-hidden="true" />
           </div>
 
           {/* Price select */}
           <div className={cn(
-            'flex items-center gap-2 px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl border transition-all duration-200 relative',
+            'flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl border transition-all duration-200 relative min-h-[48px] min-w-0',
             'bg-neutral-50/80 border-neutral-200/80 focus-within:border-primary focus-within:bg-white'
           )}>
-            <Tag className="w-4 h-4 text-neutral-400 shrink-0" />
+            <Tag className="w-4 h-4 text-neutral-500 shrink-0" aria-hidden="true" />
             <select
               id="search-price"
-              className="bg-transparent border-none outline-none text-xs sm:text-sm text-neutral-700 w-full appearance-none cursor-pointer pr-5"
+              aria-label="Maximum price"
+              className="bg-transparent border-none outline-none text-base sm:text-sm text-neutral-700 w-full appearance-none bg-none cursor-pointer pr-6 min-w-0"
               value={price}
               onChange={e => setPrice(e.target.value)}
             >
@@ -157,20 +173,20 @@ export function SearchWidget() {
                 <option key={opt.value} value={opt.value}>{opt.label}</option>
               ))}
             </select>
-            <ChevronDown className="w-4 h-4 text-neutral-400 absolute right-4 pointer-events-none" />
+            <ChevronDown className="w-4 h-4 text-neutral-500 absolute right-4 pointer-events-none" aria-hidden="true" />
           </div>
 
           {/* Search CTA */}
           <button
             id="search-submit-btn"
             type="submit"
-            className="sm:col-span-2 md:col-span-1 flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm tracking-widest uppercase text-white transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] w-full"
+            className="sm:col-span-2 md:col-span-1 flex items-center justify-center gap-2 min-h-[48px] px-6 sm:px-8 py-3 rounded-xl font-bold text-xs sm:text-sm tracking-widest uppercase text-white transition-all duration-200 hover:scale-[1.02] active:scale-[0.97] w-full cursor-pointer"
             style={{
               background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(221 83% 45%))',
               boxShadow: '0 4px 20px hsl(221 83% 53% / 0.4)',
             }}
           >
-            <Search className="w-4 h-4" strokeWidth={2.5} />
+            <Search className="w-4 h-4" strokeWidth={2.5} aria-hidden="true" />
             Search
           </button>
         </div>
@@ -186,10 +202,10 @@ export function SearchWidget() {
                 type="button"
                 onClick={() => toggleFilter(filter.id)}
                 className={cn(
-                  'inline-flex items-center gap-1 sm:gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer',
+                  'inline-flex items-center gap-1 sm:gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer',
                   active
                     ? 'text-primary border-primary/40 bg-primary/8'
-                    : 'text-neutral-500 border-neutral-200 bg-neutral-50 hover:border-neutral-300 hover:text-neutral-700'
+                    : 'text-neutral-600 border-neutral-200 bg-neutral-50 hover:border-neutral-300 hover:text-neutral-900'
                 )}
                 style={{ border: '1px solid' }}
               >

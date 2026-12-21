@@ -6,6 +6,7 @@ import { supabase } from "@/lib/supabase";
 import { toast } from "sonner";
 import { Sparkles, ArrowRight, ExternalLink } from "lucide-react";
 import { Link } from "react-router";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -49,13 +50,8 @@ export default function Login() {
       <div className="w-full max-w-md relative z-10 space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-3">
-          <Link to="/" className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/8 border border-white/12 shadow-luxury backdrop-blur-xl transition-transform hover:scale-105">
-            <img
-              src="/images/MCD_Logo.png"
-              alt="MCD"
-              className="h-8 w-auto brightness-0 invert opacity-95"
-              onError={(e) => { e.currentTarget.style.display = "none"; }}
-            />
+          <Link to="/" className="inline-flex items-center justify-center px-5 py-3 rounded-2xl bg-white/8 border border-white/12 shadow-luxury backdrop-blur-xl transition-transform hover:scale-105">
+            <BrandLogo variant="light" compact />
           </Link>
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase border border-gold/40 text-gold bg-gold/10 mb-2">

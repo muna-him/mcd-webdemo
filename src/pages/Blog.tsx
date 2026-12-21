@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { Helmet } from 'react-helmet-async'
 import { trpc } from '@/providers/trpc'
 import { Skeleton } from '@/components/ui/skeleton'
+import { QueryErrorState } from '@/components/QueryErrorState'
 import { cn } from '@/lib/utils'
 import {
   Sparkles,
@@ -10,12 +11,11 @@ import {
   Calendar,
   Tag,
   BookOpen,
-  FileText,
 } from 'lucide-react'
 
 export default function Blog() {
   const [selectedCategory, setSelectedCategory] = useState('All')
-  const { data, isLoading, isError } = trpc.blog.list.useQuery()
+  const { data, isLoading, isError, refetch, isFetching } = trpc.blog.list.useQuery()
   const blogPosts = data?.items ?? []
 
   const categories = ['All', ...new Set(blogPosts.map(p => p.category).filter(Boolean) as string[])]
@@ -28,20 +28,12 @@ export default function Blog() {
 
   if (isError) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center bg-[hsl(40,20%,98%)]">
-        <div className="text-center cms-card p-10 max-w-md mx-4 space-y-4">
-          <div className="w-14 h-14 rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center mx-auto">
-            <FileText className="w-7 h-7" />
-          </div>
-          <p className="text-lg font-bold text-neutral-900">Unable to Load Content</p>
-          <p className="text-sm text-neutral-500">Please check your connection and try again.</p>
-          <button
-            onClick={() => window.location.reload()}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-obsidian bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow transition-transform hover:scale-105 cursor-pointer"
-          >
-            Retry
-          </button>
-        </div>
+      <div className="min-h-[60vh] flex items-center justify-center bg-[hsl(40,20%,98%)] p-6 pt-32">
+        <QueryErrorState
+          title="Unable to load blog articles"
+          onRetry={() => refetch()}
+          isRetrying={isFetching}
+        />
       </div>
     )
   }
@@ -49,12 +41,13 @@ export default function Blog() {
   return (
     <>
       <Helmet>
-        <title>Insights & Market Intelligence | Mcdavidson Technologies Limited</title>
+        <title>Insights &amp; Market Intelligence | Mcdavidson Technologies Limited</title>
         <meta
           name="description"
           content="Expert insights, market analysis, and practical guides for property buyers and investors in Nigeria."
         />
-        <meta property="og:title" content="Blog | Mcdavidson Technologies" />
+        <link rel="canonical" href="https://mcdavidsontechnologies.com/blog" />
+        <meta property="og:title" content="Blog | Mcdavidson Technologies Limited" />
         <meta property="og:type" content="website" />
       </Helmet>
 

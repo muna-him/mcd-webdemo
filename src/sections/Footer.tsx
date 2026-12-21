@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { BRAND, CONTACT } from '@/const'
+import { BrandLogo } from '@/components/BrandLogo'
 import {
   Hammer, MapPin, Mail, Phone,
   Wrench, Sprout, Truck, Building2,
@@ -53,30 +54,21 @@ export default function Footer() {
       </div>
 
       {/* ─── Main Content Grid ───────────────────── */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 pt-14 pb-10">
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 pt-14 pb-20 sm:pb-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 lg:gap-x-12 gap-y-10 pb-12 border-b border-white/8">
           {/* Brand Column */}
           <div className="flex flex-col">
-            <img
-              src="/images/MCD_Logo_bg.png"
-              alt="Mcdavidson Technologies"
-              className="h-[80px] sm:h-[100px] w-auto max-w-[235px] object-contain mb-5"
-            />
-            <p className="text-sm text-white/55 leading-7 max-w-[280px] mb-3">
-              {BRAND.fullName} — Building Africa&apos;s future through real estate
-              excellence since {BRAND.founded}.
+            <div className="mb-5">
+              <BrandLogo variant="light" className="h-14 sm:h-16" />
+            </div>
+            <p className="text-sm text-white/70 leading-7 max-w-[280px] mb-3">
+              {BRAND.fullName} — Building Africa&apos;s future through real estate,
+              construction, and engineering excellence since {BRAND.founded}.
             </p>
-            <p className="text-[13px] text-gold italic font-medium">
-              &ldquo;{BRAND.tagline}&rdquo;
-            </p>
-            {/* Trust badges */}
-            <div className="flex items-center gap-4 mt-5 pt-4 border-t border-white/8">
-              <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-white/40 font-bold">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                CAC Registered
-              </span>
-              <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-white/40 font-bold">
-                <ShieldCheck className="w-3.5 h-3.5 text-gold" />
+            {/* Verified Titles badge (CAC badge hidden until RC number is supplied) */}
+            <div className="flex items-center gap-4 mt-4 pt-4 border-t border-white/8">
+              <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-white/60 font-bold">
+                <ShieldCheck className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
                 Verified Titles
               </span>
             </div>
@@ -197,13 +189,20 @@ export default function Footer() {
 
         {/* ─── Bottom Bar ────────────────────────── */}
         <div className="flex justify-between items-center pt-8 flex-wrap gap-4">
-          <p className="text-xs text-white/35 font-medium">
-            &copy; {new Date().getFullYear()} {BRAND.fullName}. All rights reserved.
-          </p>
-          <div className="flex gap-6">
+          <div className="space-y-1">
+            <p className="text-xs text-white/60 font-medium">
+              &copy; {new Date().getFullYear()} {BRAND.fullName}. All rights reserved.
+            </p>
+            <p className="text-[11px] text-white/45 italic">
+              &ldquo;{BRAND.tagline}&rdquo;
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-x-5 gap-y-2 items-center">
             <FooterLink to="/faq">FAQ</FooterLink>
             <FooterLink to="/careers">Careers</FooterLink>
             <FooterLink to="/testimonials">Testimonials</FooterLink>
+            <FooterLink to="/privacy">Privacy Policy</FooterLink>
+            <FooterLink to="/terms">Terms of Service</FooterLink>
             <FooterLink to="/login">Admin Portal</FooterLink>
           </div>
         </div>
@@ -226,7 +225,7 @@ function FooterLink({ to, children }: { to: string; children: React.ReactNode })
   return (
     <Link
       to={to}
-      className="text-xs text-white/40 no-underline hover:text-gold transition-colors duration-250 font-medium"
+      className="inline-flex items-center min-h-[44px] px-1 text-xs text-white/65 no-underline hover:text-gold transition-colors duration-200 font-medium"
     >
       {children}
     </Link>
@@ -243,7 +242,7 @@ function FooterNavLink({
   return (
     <Link
       to={to}
-      className="group flex items-center gap-2.5 text-sm text-white/55 no-underline hover:text-white transition-colors duration-250"
+      className="group flex items-center gap-2.5 min-h-[44px] py-1 text-sm text-white/70 no-underline hover:text-white transition-colors duration-200"
     >
       {/* Icon badge */}
       <span
@@ -272,7 +271,7 @@ function SocialIcon({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="group relative flex items-center justify-center h-9 w-9 rounded-xl overflow-hidden text-white/50 transition-all duration-300 hover:scale-110 hover:text-white"
+      className="group relative flex items-center justify-center h-11 w-11 rounded-xl overflow-hidden text-white/65 transition-all duration-300 hover:scale-110 hover:text-white"
       style={{ background: 'rgba(255,255,255,0.04)' }}
     >
       {/* Brand-colour glow on hover */}

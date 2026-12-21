@@ -2,36 +2,28 @@ import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router'
 import { trpc } from '@/providers/trpc'
 import { Skeleton } from '@/components/ui/skeleton'
+import { QueryErrorState } from '@/components/QueryErrorState'
 import {
   Sparkles,
   Star,
   Quote,
   MessageSquare,
   Send,
-  FileText,
 } from 'lucide-react'
 
 export default function Testimonials() {
-  const { data: testimonials, isLoading, isError } = trpc.testimonial.list.useQuery()
+  const { data: testimonials, isLoading, isError, refetch, isFetching } = trpc.testimonial.list.useQuery()
 
 
 
   if (isError) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center bg-[hsl(40,20%,98%)]">
-        <div className="text-center cms-card p-10 max-w-md mx-4 space-y-4">
-          <div className="w-14 h-14 rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center mx-auto">
-            <FileText className="w-7 h-7" />
-          </div>
-          <p className="text-lg font-bold text-neutral-900">Unable to Load Content</p>
-          <p className="text-sm text-neutral-500">Please check your connection and try again.</p>
-          <button
-            onClick={() => window.location.reload()}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-obsidian bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow transition-transform hover:scale-105 cursor-pointer"
-          >
-            Retry
-          </button>
-        </div>
+      <div className="min-h-[60vh] flex items-center justify-center bg-[hsl(40,20%,98%)] p-6 pt-32">
+        <QueryErrorState
+          title="Unable to load testimonials"
+          onRetry={() => refetch()}
+          isRetrying={isFetching}
+        />
       </div>
     )
   }
@@ -39,12 +31,13 @@ export default function Testimonials() {
   return (
     <>
       <Helmet>
-        <title>Client Testimonials & Success Stories | Mcdavidson Technologies Limited</title>
+        <title>Client Testimonials &amp; Success Stories | Mcdavidson Technologies Limited</title>
         <meta
           name="description"
-          content="Hear from our satisfied clients about their experience working with Mcdavidson Technologies."
+          content="Hear from our satisfied clients about their experience working with Mcdavidson Technologies Limited."
         />
-        <meta property="og:title" content="Testimonials | Mcdavidson Technologies" />
+        <link rel="canonical" href="https://mcdavidsontechnologies.com/testimonials" />
+        <meta property="og:title" content="Testimonials | Mcdavidson Technologies Limited" />
         <meta property="og:type" content="website" />
       </Helmet>
 

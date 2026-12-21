@@ -2,21 +2,20 @@ import { useParams, Link } from 'react-router'
 import { Helmet } from 'react-helmet-async'
 import { trpc } from '@/providers/trpc'
 import { Skeleton } from '@/components/ui/skeleton'
+import { QueryErrorState } from '@/components/QueryErrorState'
 
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>()
-  const { data: post, isLoading, isError } = trpc.blog.getBySlug.useQuery({ slug: slug! }, { enabled: !!slug })
+  const { data: post, isLoading, isError, refetch, isFetching } = trpc.blog.getBySlug.useQuery({ slug: slug! }, { enabled: !!slug })
 
   if (isError) {
     return (
-      <div className="min-h-[40vh] flex items-center justify-center">
-        <div className="text-center">
-          <p className="text-lg font-medium text-gray-900 mb-2">Unable to load content</p>
-          <p className="text-gray-600 mb-4">Please check your connection and try again.</p>
-          <button onClick={() => window.location.reload()} className="text-primary underline hover:no-underline">
-            Retry
-          </button>
-        </div>
+      <div className="min-h-[60vh] flex items-center justify-center bg-[hsl(40,20%,98%)] p-6 pt-32">
+        <QueryErrorState
+          title="Unable to load article"
+          onRetry={() => refetch()}
+          isRetrying={isFetching}
+        />
       </div>
     )
   }
@@ -57,8 +56,9 @@ export default function BlogPost() {
   return (
     <div className="min-h-screen bg-white">
       <Helmet>
-        <title>{post?.title ? `${post.title} | Mcdavidson Technologies` : 'Blog Post | Mcdavidson Technologies'}</title>
-        <meta name="description" content={post?.excerpt?.slice(0, 160) ?? 'Blog post from Mcdavidson Technologies.'} />
+        <title>{post?.title ? `${post.title} | Mcdavidson Technologies Limited` : 'Blog Post | Mcdavidson Technologies Limited'}</title>
+        <meta name="description" content={post?.excerpt?.slice(0, 160) ?? 'Blog post from Mcdavidson Technologies Limited.'} />
+        {slug && <link rel="canonical" href={`https://mcdavidsontechnologies.com/blog/${slug}`} />}
       </Helmet>
       <div className="max-w-[800px] mx-auto pt-[140px] px-[clamp(24px,4vw,60px)] pb-20">
         <Link to="/blog" className="text-[12px] tracking-[0.14em] text-[#e67e22] no-underline uppercase mb-8 inline-block">

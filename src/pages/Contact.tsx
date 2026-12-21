@@ -67,9 +67,10 @@ export default function Contact() {
         <title>Contact & Concierge | Mcdavidson Technologies Limited</title>
         <meta
           name="description"
-          content="Connect with Mcdavidson Technologies. Schedule property tours, verify land titles, and request construction quotes in Enugu, Abuja, and Lagos."
+          content="Connect with Mcdavidson Technologies Limited. Schedule property tours, verify land titles, and request construction quotes in Enugu, Abuja, and Lagos."
         />
-        <meta property="og:title" content="Contact Us | Mcdavidson Technologies" />
+        <link rel="canonical" href="https://mcdavidsontechnologies.com/contact" />
+        <meta property="og:title" content="Contact Us | Mcdavidson Technologies Limited" />
         <meta property="og:type" content="website" />
       </Helmet>
 
@@ -254,108 +255,115 @@ export default function Contact() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold uppercase tracking-wider text-neutral-700">
-                      Full Name <span className="text-rose-500">*</span>
+                    <label htmlFor="contact-fullName" className="block text-xs font-bold uppercase tracking-wider text-neutral-700">
+                      Full Name <span className="text-rose-600">*</span>
                     </label>
                     <input
+                      id="contact-fullName"
                       type="text"
                       name="fullName"
                       placeholder="e.g. Chief Emeka Okafor"
                       value={formData.fullName}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 text-xs sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none focus:border-gold focus:bg-white transition-all text-neutral-900"
+                      className="w-full px-4 py-3 text-base sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none focus:border-gold focus:bg-white transition-all text-neutral-900"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold uppercase tracking-wider text-neutral-700">
-                      Email Address <span className="text-rose-500">*</span>
+                    <label htmlFor="contact-email" className="block text-xs font-bold uppercase tracking-wider text-neutral-700">
+                      Email Address <span className="text-rose-600">*</span>
                     </label>
                     <input
+                      id="contact-email"
                       type="email"
                       name="email"
                       placeholder="name@domain.com"
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 text-xs sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none focus:border-gold focus:bg-white transition-all text-neutral-900"
+                      className="w-full px-4 py-3 text-base sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none focus:border-gold focus:bg-white transition-all text-neutral-900"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold uppercase tracking-wider text-neutral-700">
-                      Phone Number <span className="text-rose-500">*</span>
+                    <label htmlFor="contact-phone" className="block text-xs font-bold uppercase tracking-wider text-neutral-700">
+                      Phone Number <span className="text-rose-600">*</span>
                     </label>
                     <input
+                      id="contact-phone"
                       type="tel"
                       name="phone"
                       placeholder="+234 803 000 0000"
                       value={formData.phone}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 text-xs sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none focus:border-gold focus:bg-white transition-all text-neutral-900"
+                      className="w-full px-4 py-3 text-base sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none focus:border-gold focus:bg-white transition-all text-neutral-900"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold uppercase tracking-wider text-neutral-700">
+                    <label htmlFor="contact-whatsapp" className="block text-xs font-bold uppercase tracking-wider text-neutral-700">
                       WhatsApp Number (Optional)
                     </label>
                     <input
+                      id="contact-whatsapp"
                       type="tel"
                       name="whatsapp"
                       placeholder="+234 803 000 0000"
                       value={formData.whatsapp}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 text-xs sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none focus:border-gold focus:bg-white transition-all text-neutral-900"
+                      className="w-full px-4 py-3 text-base sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none focus:border-gold focus:bg-white transition-all text-neutral-900"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold uppercase tracking-wider text-neutral-700">
+                    <label htmlFor="contact-budget" className="block text-xs font-bold uppercase tracking-wider text-neutral-700">
                       Investment Budget (Optional)
                     </label>
                     <input
+                      id="contact-budget"
                       type="text"
                       name="budgetRange"
                       placeholder="e.g. ₦50M – ₦150M"
                       value={formData.budgetRange}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 text-xs sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none focus:border-gold focus:bg-white transition-all text-neutral-900"
+                      className="w-full px-4 py-3 text-base sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none focus:border-gold focus:bg-white transition-all text-neutral-900"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold uppercase tracking-wider text-neutral-700">
+                    <label htmlFor="contact-location" className="block text-xs font-bold uppercase tracking-wider text-neutral-700">
                       Preferred Location (Optional)
                     </label>
                     <input
+                      id="contact-location"
                       type="text"
                       name="preferredLocation"
                       placeholder="e.g. Independence Layout, GRA"
                       value={formData.preferredLocation}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 text-xs sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none focus:border-gold focus:bg-white transition-all text-neutral-900"
+                      className="w-full px-4 py-3 text-base sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none focus:border-gold focus:bg-white transition-all text-neutral-900"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold uppercase tracking-wider text-neutral-700">
-                    Your Requirements & Questions
+                  <label htmlFor="contact-message" className="block text-xs font-bold uppercase tracking-wider text-neutral-700">
+                    Your Requirements &amp; Questions
                   </label>
                   <textarea
+                    id="contact-message"
                     name="message"
                     rows={4}
                     placeholder="Tell us about the property type, land size, construction specifications, or specific viewing dates..."
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 text-xs sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none focus:border-gold focus:bg-white transition-all text-neutral-900 resize-y"
+                    className="w-full px-4 py-3 text-base sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none focus:border-gold focus:bg-white transition-all text-neutral-900 resize-y"
                   />
                 </div>
 
@@ -363,7 +371,7 @@ export default function Contact() {
                   type="submit"
                   disabled={createEnquiry.isPending}
                   className={cn(
-                    'inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-obsidian bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow transition-all duration-300 hover:scale-[1.02] w-full sm:w-auto',
+                    'inline-flex items-center justify-center gap-2 min-h-[44px] px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-obsidian bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow transition-all duration-200 hover:scale-[1.02] active:scale-[0.97] w-full sm:w-auto',
                     createEnquiry.isPending ? 'opacity-70 cursor-wait' : 'cursor-pointer'
                   )}
                 >

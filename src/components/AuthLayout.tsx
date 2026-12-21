@@ -38,6 +38,7 @@ import { useLocation, useNavigate, Link } from "react-router";
 import { AuthLayoutSkeleton } from "./AuthLayoutSkeleton";
 import { Button } from "./ui/button";
 import { MobileTabBar } from "./MobileTabBar";
+import { BrandLogo } from "./BrandLogo";
 import { cn } from "@/lib/utils";
 
 interface MenuItem {
@@ -90,13 +91,8 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
 
         <div className="flex flex-col items-center gap-6 p-8 max-w-md w-full relative z-10">
           <div className="flex flex-col items-center gap-4 text-center">
-            <div className="w-16 h-16 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center shadow-luxury backdrop-blur-xl mb-1">
-              <img
-                src="/images/MCD_Logo.png"
-                alt="MCD"
-                className="h-9 w-auto brightness-0 invert"
-                onError={(e) => { e.currentTarget.style.display = "none"; }}
-              />
+            <div className="px-5 py-3 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center shadow-luxury backdrop-blur-xl mb-1">
+              <BrandLogo variant="light" compact />
             </div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase border border-gold/40 text-gold bg-gold/10">
               <Sparkles className="w-3 h-3 text-gold" />

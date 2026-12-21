@@ -34,6 +34,7 @@ const trpcClient = trpc.createClient({
           ...(init ?? {}),
           credentials: "include",
           headers: existingHeaders,
+          signal: init?.signal ?? AbortSignal.timeout(12_000),
         });
       },
     }),

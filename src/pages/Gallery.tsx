@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from "react";
 import { Helmet } from "react-helmet-async";
 import { trpc } from "@/providers/trpc";
 import { Skeleton } from "@/components/ui/skeleton";
+import { QueryErrorState } from "@/components/QueryErrorState";
 import { cn } from "@/lib/utils";
 import {
   X,
@@ -46,12 +47,22 @@ function Lightbox({
     };
   }, [handleKeyDown]);
 
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+
   if (images.length === 0) return null;
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-between bg-black/95 backdrop-blur-2xl p-4 sm:p-8 animate-in fade-in duration-300"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-between bg-black/95 backdrop-blur-2xl p-4 sm:p-8 animate-in fade-in duration-200"
       onClick={onClose}
+      onTouchStart={(e) => setTouchStartX(e.touches[0].clientX)}
+      onTouchEnd={(e) => {
+        if (touchStartX === null || images.length < 2) return;
+        const delta = e.changedTouches[0].clientX - touchStartX;
+        if (delta > 50) onPrev();
+        else if (delta < -50) onNext();
+        setTouchStartX(null);
+      }}
     >
       {/* Lightbox Header Bar */}
       <div
@@ -140,7 +151,7 @@ export default function Gallery() {
   const [lightboxImages, setLightboxImages] = useState<string[]>([]);
   const [activeAlbumTitle, setActiveAlbumTitle] = useState<string>("");
 
-  const { data, isLoading, isError } = trpc.gallery.list.useQuery({
+  const { data, isLoading, isError, refetch, isFetching } = trpc.gallery.list.useQuery({
     status: "published",
   });
   const albums = data?.items ?? [];
@@ -185,17 +196,12 @@ export default function Gallery() {
 
   if (isError) {
     return (
-      <div className="min-h-[50vh] flex items-center justify-center bg-[hsl(40,20%,98%)] p-6">
-        <div className="text-center bg-white p-8 rounded-3xl border border-border shadow-luxury max-w-md">
-          <p className="text-lg font-bold text-neutral-900 mb-2">Unable to load gallery</p>
-          <p className="text-xs text-neutral-500 mb-5">Please check your connection and try again.</p>
-          <button
-            onClick={() => window.location.reload()}
-            className="px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-obsidian bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow"
-          >
-            Retry Connection
-          </button>
-        </div>
+      <div className="min-h-[60vh] flex items-center justify-center bg-[hsl(40,20%,98%)] p-6 pt-32">
+        <QueryErrorState
+          title="Unable to load gallery"
+          onRetry={() => refetch()}
+          isRetrying={isFetching}
+        />
       </div>
     );
   }
@@ -203,14 +209,15 @@ export default function Gallery() {
   return (
     <>
       <Helmet>
-        <title>Visual Gallery & Architectural Portfolio | Mcdavidson Technologies</title>
+        <title>Visual Gallery &amp; Architectural Portfolio | Mcdavidson Technologies Limited</title>
         <meta
           name="description"
           content="Explore high-definition architectural photography, completed luxury estates, construction phases, and structural milestones."
         />
+        <link rel="canonical" href="https://mcdavidsontechnologies.com/gallery" />
         <meta
           property="og:title"
-          content="Gallery | Mcdavidson Technologies"
+          content="Gallery | Mcdavidson Technologies Limited"
         />
         <meta property="og:type" content="website" />
       </Helmet>
@@ -258,10 +265,10 @@ export default function Gallery() {
                 aria-label={`Filter by ${cat}`}
                 aria-pressed={selectedCategory === cat}
                 className={cn(
-                  "px-5 py-2 text-xs font-bold tracking-wider uppercase rounded-full cursor-pointer transition-all duration-300 shrink-0",
+                  "min-h-[44px] px-5 py-2 text-xs font-bold tracking-wider uppercase rounded-full cursor-pointer transition-all duration-200 shrink-0",
                   selectedCategory === cat
                     ? "bg-obsidian text-white shadow-md border border-obsidian"
-                    : "bg-neutral-100 hover:bg-neutral-200/80 text-neutral-600 border border-transparent"
+                    : "bg-neutral-100 hover:bg-neutral-200/80 text-neutral-700 border border-transparent"
                 )}
               >
                 {cat}
@@ -273,12 +280,12 @@ export default function Gallery() {
 
       {/* ─── Gallery Showcase Grid ───────────────── */}
       <section className="bg-[hsl(40,20%,98%)] px-4 sm:px-8 py-14 sm:py-20 min-h-[60vh]">
-        <div className="max-w-[1400px] mx-auto space-y-16">
+        <div className="max-w-7xl mx-auto space-y-16">
           {isLoading ? (
             Array.from({ length: 3 }).map((_, i) => (
               <div key={i} className="space-y-4 cms-card p-6">
-                <Skeleton className="h-7 w-64 rounded-lg" />
-                <Skeleton className="h-4 w-96 rounded" />
+                <Skeleton className="h-7 w-full max-w-64 rounded-lg" />
+                <Skeleton className="h-4 w-full max-w-96 rounded" />
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 pt-2">
                   {Array.from({ length: 4 }).map((_, j) => (
                     <Skeleton key={j} className="aspect-[4/3] w-full rounded-2xl" />

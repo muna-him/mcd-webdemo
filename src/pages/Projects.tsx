@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { Helmet } from 'react-helmet-async'
 import { trpc } from '@/providers/trpc'
 import { Skeleton } from '@/components/ui/skeleton'
+import { QueryErrorState } from '@/components/QueryErrorState'
 import {
   Building2,
   Sparkles,
@@ -40,12 +41,26 @@ const formatSize = (p: { landSize: number | null; propertySize: number | null })
 }
 
 export default function Projects() {
-  const [selectedType, setSelectedType] = useState('All')
-  const [selectedLocation, setSelectedLocation] = useState('All Locations')
-  const [selectedPrice, setSelectedPrice] = useState(0)
-  const [searchQuery, setSearchQuery] = useState('')
+  const [searchParams] = useSearchParams()
+  const initialLocation = searchParams.get('location') || ''
+  const initialType = searchParams.get('type') === 'land' ? 'land' : 'All'
+  const initialPriceParam = Number(searchParams.get('price') || 0)
+  const initialPriceIdx = initialPriceParam > 0 && initialPriceParam <= 50000000
+    ? 1
+    : initialPriceParam > 50000000 && initialPriceParam <= 100000000
+      ? 2
+      : initialPriceParam > 100000000 && initialPriceParam <= 200000000
+        ? 3
+        : initialPriceParam > 200000000
+          ? 4
+          : 0
 
-  const { data, isLoading, isError } = trpc.property.list.useQuery()
+  const [selectedType, setSelectedType] = useState(initialType)
+  const [selectedLocation, setSelectedLocation] = useState('All Locations')
+  const [selectedPrice, setSelectedPrice] = useState(initialPriceIdx)
+  const [searchQuery, setSearchQuery] = useState(initialLocation)
+
+  const { data, isLoading, isError, refetch, isFetching } = trpc.property.list.useQuery()
   const properties = data?.items
   const allProperties = useMemo(() => properties ?? [], [properties])
 
@@ -82,17 +97,12 @@ export default function Projects() {
 
   if (isError) {
     return (
-      <div className="min-h-[50vh] flex items-center justify-center bg-[hsl(40,20%,98%)] p-6">
-        <div className="text-center bg-white p-8 rounded-3xl border border-border shadow-luxury max-w-md">
-          <p className="text-lg font-bold text-neutral-900 mb-2">Unable to load properties</p>
-          <p className="text-xs text-neutral-500 mb-5">Please check your connection and try again.</p>
-          <button
-            onClick={() => window.location.reload()}
-            className="px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-obsidian bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow"
-          >
-            Retry Connection
-          </button>
-        </div>
+      <div className="min-h-[60vh] flex items-center justify-center bg-[hsl(40,20%,98%)] p-6 pt-32">
+        <QueryErrorState
+          title="Unable to load properties"
+          onRetry={() => refetch()}
+          isRetrying={isFetching}
+        />
       </div>
     )
   }
@@ -100,12 +110,13 @@ export default function Projects() {
   return (
     <>
       <Helmet>
-        <title>Curated Properties & Estates | Mcdavidson Technologies</title>
+        <title>Curated Properties &amp; Estates | Mcdavidson Technologies Limited</title>
         <meta
           name="description"
           content="Browse verified luxury duplexes, contemporary apartments, prime residential land, and commercial developments across Nigeria."
         />
-        <meta property="og:title" content="Curated Properties | Mcdavidson Technologies" />
+        <link rel="canonical" href="https://mcdavidsontechnologies.com/projects" />
+        <meta property="og:title" content="Curated Properties | Mcdavidson Technologies Limited" />
         <meta property="og:type" content="website" />
       </Helmet>
 
@@ -149,7 +160,7 @@ export default function Projects() {
               aria-label="Search properties"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none focus:border-gold focus:bg-white transition-all"
+              className="w-full min-h-[44px] pl-10 pr-4 py-2.5 text-base sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none focus:border-gold focus:bg-white transition-all"
             />
           </div>
 
@@ -158,7 +169,7 @@ export default function Projects() {
             value={selectedType}
             onChange={(e) => setSelectedType(e.target.value)}
             aria-label="Filter by property type"
-            className="py-2.5 px-3.5 text-xs sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none font-medium text-neutral-800 focus:border-gold focus:bg-white transition-all cursor-pointer"
+            className="min-h-[44px] py-2.5 px-3.5 text-base sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none font-medium text-neutral-800 focus:border-gold focus:bg-white transition-all cursor-pointer"
           >
             {propertyTypes.map((t) => (
               <option key={t} value={t}>
@@ -172,7 +183,7 @@ export default function Projects() {
             value={selectedLocation}
             onChange={(e) => setSelectedLocation(e.target.value)}
             aria-label="Filter by location"
-            className="py-2.5 px-3.5 text-xs sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none font-medium text-neutral-800 focus:border-gold focus:bg-white transition-all cursor-pointer"
+            className="min-h-[44px] py-2.5 px-3.5 text-base sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none font-medium text-neutral-800 focus:border-gold focus:bg-white transition-all cursor-pointer"
           >
             {locations.map((l) => (
               <option key={l} value={l}>
@@ -186,7 +197,7 @@ export default function Projects() {
             value={selectedPrice}
             onChange={(e) => setSelectedPrice(Number(e.target.value))}
             aria-label="Filter by price range"
-            className="py-2.5 px-3.5 text-xs sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none font-medium text-neutral-800 focus:border-gold focus:bg-white transition-all cursor-pointer"
+            className="min-h-[44px] py-2.5 px-3.5 text-base sm:text-sm bg-neutral-100/80 border border-neutral-200/80 rounded-xl outline-none font-medium text-neutral-800 focus:border-gold focus:bg-white transition-all cursor-pointer"
           >
             {priceRanges.map((r, i) => (
               <option key={i} value={i}>
@@ -197,6 +208,7 @@ export default function Projects() {
 
           {/* Reset Action */}
           <button
+            type="button"
             onClick={() => {
               setSelectedType('All')
               setSelectedLocation('All Locations')
@@ -204,7 +216,7 @@ export default function Projects() {
               setSearchQuery('')
             }}
             aria-label="Reset all filters"
-            className="inline-flex items-center gap-1.5 py-2.5 px-4 text-xs font-bold uppercase tracking-wider text-neutral-600 hover:text-neutral-900 bg-neutral-100 hover:bg-neutral-200 rounded-xl transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 min-h-[44px] py-2.5 px-4 text-xs font-bold uppercase tracking-wider text-neutral-700 hover:text-neutral-900 bg-neutral-100 hover:bg-neutral-200 rounded-xl transition-colors cursor-pointer shrink-0"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset</span>
@@ -348,13 +360,15 @@ function PropertyCard({
           </div>
         </div>
 
-        {/* Content Body */}
+          {/* Content Body */}
         <div className="p-5 flex flex-col flex-1 justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="flex items-center gap-1.5 text-xs text-neutral-400 font-medium">
-              <MapPin className="w-3.5 h-3.5 text-gold shrink-0" />
+            <div className="flex items-center gap-1.5 text-xs text-neutral-600 font-medium">
+              <MapPin className="w-3.5 h-3.5 text-[#8A691E] shrink-0" aria-hidden="true" />
               <span className="truncate">
-                {property.city}, {property.state}
+                {property.city.toLowerCase() === property.state.toLowerCase()
+                  ? `${property.city} State`
+                  : `${property.city}, ${property.state}`}
               </span>
             </div>
             <h3 className="text-base sm:text-lg font-bold text-neutral-900 tracking-tight group-hover:text-primary transition-colors line-clamp-1">
@@ -364,26 +378,27 @@ function PropertyCard({
 
           {/* Details & Price Strip */}
           <div className="pt-3.5 border-t border-border/80 flex items-center justify-between gap-2">
-            <p className="text-lg font-extrabold text-neutral-900 tracking-tight">
+            <p className="text-lg font-extrabold text-neutral-900 tracking-tight tabular-nums">
               {formatPrice(property.price)}
             </p>
 
-            <div className="flex items-center gap-3 text-xs font-semibold text-neutral-500">
+            <div className="flex items-center gap-3 text-xs font-semibold text-neutral-600">
               {(property.bedrooms ?? 0) > 0 && (
                 <span className="flex items-center gap-1">
-                  <Bed className="w-3.5 h-3.5 text-neutral-400" />
+                  <Bed className="w-3.5 h-3.5 text-neutral-500" aria-hidden="true" />
                   {property.bedrooms}
                 </span>
               )}
               {formatSize(property) && (
                 <span className="flex items-center gap-1">
-                  <Maximize className="w-3.5 h-3.5 text-neutral-400" />
+                  <Maximize className="w-3.5 h-3.5 text-neutral-500" aria-hidden="true" />
                   {formatSize(property)}
                 </span>
               )}
             </div>
           </div>
         </div>
+        <div className="h-[2px] w-0 group-hover:w-full transition-all duration-300 bg-gradient-to-r from-[#C5A355] to-[#F0D080]" />
       </div>
     </Link>
   )

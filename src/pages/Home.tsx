@@ -6,9 +6,9 @@ import { cn } from '@/lib/utils'
 import { BRAND, CONTACT } from '@/const'
 import { trpc } from '@/providers/trpc'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Button } from '@/components/ui/button'
 import { PropertyMatchmaker } from '@/components/PropertyMatchmaker'
 import { SearchWidget } from '@/components/SearchWidget'
+import { QueryErrorState } from '@/components/QueryErrorState'
 import { useReveal } from '@/hooks/useReveal'
 import { useParallax } from '@/hooks/useParallax'
 import {
@@ -64,30 +64,24 @@ const whyCards = [
   { number: '06', icon: TrendingUp,  title: 'Local Expertise',       desc: 'Deep roots in Enugu, Delta, Abuja, and Lagos—we know every neighborhood.' },
 ]
 
-/* ─── Live Activity Ticker ───────────────────────────── */
-const TICKER_EVENTS = [
-  { icon: '🔥', text: 'A 4-Bed Villa in Independence Layout was just reserved' },
-  { icon: '✅', text: 'Title verified: Prime Land in GRA – Full C of O confirmed' },
-  { icon: '💬', text: 'New enquiry for Trans-Ekulu terrace from a Lagos investor' },
-  { icon: '🎉', text: 'Abuja duplex successfully handed over to client' },
-  { icon: '📍', text: 'New listing: 500m² commercial plot in New Haven just added' },
-  { icon: '🌍', text: 'UK-based client secured 3-bed apartment via virtual tour' },
+/* ─── Verified Highlights Strip ──────────────────────── */
+const HIGHLIGHTS = [
+  { text: 'Verified C of O & Governor’s Consent titles' },
+  { text: 'Active across Enugu, Abuja, Lagos & Delta' },
+  { text: 'End-to-end civil engineering & turnkey delivery' },
 ]
 
 function ActivityTicker() {
-  const items = [...TICKER_EVENTS, ...TICKER_EVENTS] // doubled for seamless loop
   return (
     <div
-      aria-hidden="true"
-      className="w-full overflow-hidden py-3 border-y"
-      style={{ background: 'rgba(6,21,45,0.95)', borderColor: 'rgba(197,163,85,0.2)' }}
+      className="w-full py-3.5 border-y px-4 sm:px-6 lg:px-8"
+      style={{ background: 'rgba(8,13,22,0.96)', borderColor: 'rgba(197,163,85,0.2)' }}
     >
-      <div className="flex gap-12 animate-ticker whitespace-nowrap" style={{ width: 'max-content' }}>
-        {items.map((item, i) => (
-          <span key={i} className="inline-flex items-center gap-3 text-xs font-medium">
-            <span>{item.icon}</span>
-            <span style={{ color: 'rgba(255,255,255,0.6)' }}>{item.text}</span>
-            <span style={{ color: 'rgba(197,163,85,0.5)', margin: '0 4px' }}>·</span>
+      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs font-medium text-white/80">
+        {HIGHLIGHTS.map((item, i) => (
+          <span key={i} className="inline-flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C5A355] shrink-0" aria-hidden="true" />
+            <span>{item.text}</span>
           </span>
         ))}
       </div>
@@ -97,39 +91,40 @@ function ActivityTicker() {
 
 /* ─── Animated Counter ───────────────────────────────── */
 function AnimatedCounter({ value, suffix }: { value: number; suffix: string }) {
-  const [display, setDisplay] = useState(0)
+  const startValue = Math.max(1, Math.round(value * 0.7))
+  const [display, setDisplay] = useState(value)
   const ref = useRef<HTMLSpanElement>(null)
   const started = useRef(false)
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const el = ref.current
-    if (!el) return
+    if (!el || typeof IntersectionObserver === 'undefined') return
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && !started.current) {
           started.current = true
-          const duration = 1800
+          const duration = 700
           const start = performance.now()
           const tick = (now: number) => {
             const pct = Math.min((now - start) / duration, 1)
-            // ease-out-expo
-            const eased = pct === 1 ? 1 : 1 - Math.pow(2, -10 * pct)
-            setDisplay(Math.round(eased * value))
+            const eased = pct === 1 ? 1 : 1 - Math.pow(2, -8 * pct)
+            setDisplay(Math.round(startValue + (value - startValue) * eased))
             if (pct < 1) requestAnimationFrame(tick)
           }
           requestAnimationFrame(tick)
           observer.disconnect()
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.25 }
     )
     observer.observe(el)
     return () => observer.disconnect()
-  }, [value])
+  }, [value, startValue])
 
   return (
-    <span ref={ref}>
-      {display}{suffix}
+    <span ref={ref} className="tabular-nums">
+      {display.toLocaleString()}{suffix}
     </span>
   )
 }
@@ -198,10 +193,12 @@ function PropertyCard({ property }: { property: DbProperty }) {
           {/* Content */}
           <div className="p-5 flex flex-col flex-1 justify-between gap-4">
             <div className="space-y-1.5">
-              <div className="flex items-center gap-1.5 text-xs text-neutral-400 font-medium">
-                <MapPin className="w-3.5 h-3.5 text-gold shrink-0" />
+              <div className="flex items-center gap-1.5 text-xs text-neutral-600 font-medium">
+                <MapPin className="w-3.5 h-3.5 text-[#8A691E] shrink-0" aria-hidden="true" />
                 <span className="truncate">
-                  {property.city}, {property.state}
+                  {property.city.toLowerCase() === property.state.toLowerCase()
+                    ? `${property.city} State`
+                    : `${property.city}, ${property.state}`}
                 </span>
               </div>
               <h3 className="text-base sm:text-lg font-bold text-neutral-900 tracking-tight group-hover:text-primary transition-colors line-clamp-1">
@@ -211,25 +208,26 @@ function PropertyCard({ property }: { property: DbProperty }) {
 
             {/* Price & Specs */}
             <div className="pt-3.5 border-t border-border/80 flex items-center justify-between gap-2">
-              <p className="text-lg font-extrabold text-neutral-900 tracking-tight">
+              <p className="text-lg font-extrabold text-neutral-900 tracking-tight tabular-nums">
                 {formatPrice(property.price)}
               </p>
-              <div className="flex items-center gap-3 text-xs font-semibold text-neutral-500">
+              <div className="flex items-center gap-3 text-xs font-semibold text-neutral-600">
                 {(property.bedrooms ?? 0) > 0 && (
                   <span className="flex items-center gap-1">
-                    <BedDouble className="w-3.5 h-3.5 text-neutral-400" />
+                    <BedDouble className="w-3.5 h-3.5 text-neutral-500" aria-hidden="true" />
                     {property.bedrooms}
                   </span>
                 )}
                 {formatSize(property) && (
                   <span className="flex items-center gap-1">
-                    <Ruler className="w-3.5 h-3.5 text-neutral-400" />
+                    <Ruler className="w-3.5 h-3.5 text-neutral-500" aria-hidden="true" />
                     {formatSize(property)}
                   </span>
                 )}
               </div>
             </div>
           </div>
+          <div className="h-[2px] w-0 group-hover:w-full transition-all duration-300 bg-gradient-to-r from-[#C5A355] to-[#F0D080]" />
         </div>
       </Link>
 
@@ -307,14 +305,60 @@ export default function Home() {
   const videoRef    = useRef<HTMLVideoElement>(null)
   const contentRef  = useRef<HTMLDivElement>(null)
   const parallaxRef = useParallax(0.4)
+  const [posterOnly] = useState(() => {
+    if (typeof window === 'undefined') return false
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+    return Boolean(reducedMotion || conn?.saveData)
+  })
+  const [videoPlaying, setVideoPlaying] = useState(false)
+  const [videoError, setVideoError] = useState(false)
 
-  const { data: featuredProperties, isLoading: featuredLoading, isError: featuredError } = trpc.property.featured.useQuery()
+  const {
+    data: featuredProperties,
+    isLoading: featuredLoading,
+    isError: featuredError,
+    refetch: refetchFeatured,
+    isFetching: featuredFetching,
+  } = trpc.property.featured.useQuery()
 
-  // Autoplay video
+  // Play muted inline video on mount and on first user touch if autoplay is blocked; pause when off-screen
   useEffect(() => {
     const video = videoRef.current
-    if (video) video.play().catch(() => {})
-  }, [])
+    if (!video || posterOnly || videoError) return
+
+    video.muted = true
+    video.defaultMuted = true
+    video.playsInline = true
+
+    const attemptPlay = () => {
+      video.muted = true
+      video.play().catch(() => {})
+    }
+
+    attemptPlay()
+    window.addEventListener('touchstart', attemptPlay, { once: true, passive: true })
+
+    let observer: IntersectionObserver | undefined
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            attemptPlay()
+          } else {
+            video.pause()
+          }
+        },
+        { threshold: 0.05 }
+      )
+      observer.observe(video)
+    }
+
+    return () => {
+      window.removeEventListener('touchstart', attemptPlay)
+      observer?.disconnect()
+    }
+  }, [posterOnly, videoError])
 
   // Hero text entrance
   useEffect(() => {
@@ -333,79 +377,123 @@ export default function Home() {
   return (
     <>
       <Helmet>
-        <title>Real Estate & Construction | Mcdavidson Technologies</title>
-        <meta name="description" content="Africa's most trusted name in real estate, construction, and property development. Verified listings, transparent pricing, exceptional service." />
-        <meta property="og:title" content="Real Estate & Construction | Mcdavidson Technologies" />
-        <meta property="og:description" content="Africa's most trusted name in real estate, construction, and property development." />
+        <title>Real Estate, Construction & Engineering | Mcdavidson Technologies Limited</title>
+        <meta name="description" content="Mcdavidson Technologies Limited — verified real estate, civil construction, engineering, architectural painting, chemical manufacturing, consultancy, and agribusiness across Nigeria." />
+        <link rel="canonical" href="https://mcdavidsontechnologies.com/" />
+        <meta property="og:title" content="Real Estate, Construction & Engineering | Mcdavidson Technologies Limited" />
+        <meta property="og:description" content="Verified properties, civil construction, engineering, and manufacturing across Nigeria." />
         <meta property="og:type" content="website" />
+        <script type="application/ld+json">{JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Organization',
+          name: 'Mcdavidson Technologies Limited',
+          url: 'https://mcdavidsontechnologies.com',
+          logo: 'https://mcdavidsontechnologies.com/images/MCD_Logo_nobg.png',
+          email: 'mcdavidson2000@gmail.com',
+          telephone: '+2348037077366',
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: '38/39 Ozormichael Drive, Independence Layout',
+            addressLocality: 'Enugu',
+            addressCountry: 'NG',
+          },
+        })}</script>
       </Helmet>
 
       {/* ─── Floating CTA ──────────────────────────── */}
-      <div className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 flex flex-col gap-2.5 sm:gap-3">
+      <div
+        className="fixed z-40 flex flex-col items-end gap-2.5 sm:gap-3"
+        style={{
+          bottom: 'max(1.25rem, env(safe-area-inset-bottom))',
+          right: 'max(1.25rem, env(safe-area-inset-right))',
+        }}
+      >
         <a
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           id="floating-whatsapp-cta"
           aria-label="Chat on WhatsApp"
-          className="group w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center no-underline text-white transition-all duration-300 hover:scale-110 hover:shadow-xl animate-float"
-          style={{ background: 'linear-gradient(135deg, #16a34a, #22c55e)', boxShadow: '0 8px 32px rgba(22,163,74,0.5)' }}
+          className="group w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center no-underline text-white transition-all duration-300 hover:scale-110 hover:shadow-xl"
+          style={{ background: 'linear-gradient(135deg, #16a34a, #22c55e)', boxShadow: '0 8px 32px rgba(22,163,74,0.45)' }}
           title="Chat on WhatsApp"
         >
           <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={2} />
         </a>
-        <Button
-          size="sm"
-          className="rounded-full shadow-xl shadow-primary/25 hover:scale-105 transition-transform text-xs sm:text-sm py-2 px-4 sm:py-2.5 sm:px-5"
-          asChild
+        <Link
+          to="/contact"
+          id="floating-book-tour-cta"
+          className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase no-underline text-[#080D16] bg-gradient-to-r from-[#C5A355] to-[#F0D080] shadow-gold-glow transition-transform duration-300 hover:scale-105"
         >
-          <Link to="/contact">Book Tour</Link>
-        </Button>
+          Book Tour
+        </Link>
       </div>
 
       {/* ─── Hero Section ──────────────────────────── */}
-      <section ref={heroRef} className="relative w-full min-h-[100svh] sm:min-h-screen py-24 sm:py-0 overflow-hidden bg-obsidian flex items-center justify-center">
-        {/* Video + parallax */}
+      <section ref={heroRef} className="relative w-full min-h-[100svh] sm:min-h-screen pt-28 pb-16 sm:pt-32 sm:pb-20 overflow-hidden bg-obsidian flex items-center justify-center">
+        {/* Video / Poster + parallax */}
         <div ref={parallaxRef} className="absolute inset-0 w-full h-[120%] -top-[10%]">
-          <video
-            ref={videoRef}
-            src="/videos/hero-video.mp4"
-            muted loop playsInline
-            className="w-full h-full object-cover"
+          <img
+            src="/images/hero-bg.webp"
+            alt="Verified real estate and civil construction by Mcdavidson Technologies Limited"
+            width={1280}
+            height={732}
+            fetchPriority="high"
+            className="absolute inset-0 w-full h-full object-cover"
           />
-          {/* Multi-layer gradient overlay for cinematic depth */}
+          {!posterOnly && !videoError && (
+            <video
+              ref={videoRef}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster="/images/hero-bg.webp"
+              onPlaying={() => setVideoPlaying(true)}
+              onError={() => setVideoError(true)}
+              onStalled={() => {
+                if (videoRef.current && videoRef.current.readyState < 2) setVideoError(true)
+              }}
+              className={cn(
+                'relative w-full h-full object-cover transition-opacity duration-500',
+                videoPlaying ? 'opacity-100' : 'opacity-0'
+              )}
+            >
+              <source src="/videos/hero-video-mobile.webm" type="video/webm" media="(max-width: 767px)" />
+              <source src="/videos/hero-video-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
+              <source src="/videos/hero-video.webm" type="video/webm" />
+              <source src="/videos/hero-video.mp4" type="video/mp4" />
+            </video>
+          )}
+          {/* Multi-layer gradient overlay for crisp text legibility */}
           <div className="absolute inset-0" style={{
-            background: 'linear-gradient(160deg, rgba(6,21,45,0.75) 0%, rgba(6,21,45,0.3) 45%, rgba(6,21,45,0.65) 100%)'
+            background: 'linear-gradient(160deg, rgba(8,13,22,0.82) 0%, rgba(8,13,22,0.48) 45%, rgba(8,13,22,0.84) 100%)'
           }} />
-          {/* Subtle grain texture */}
-          <div className="absolute inset-0 opacity-30"
-            style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'n\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.75\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23n)\' opacity=\'0.06\'/%3E%3C/svg%3E")', backgroundSize: '200px' }}
-          />
         </div>
 
         {/* Hero Content */}
         <div
           ref={contentRef}
-          className="relative z-[2] w-full flex flex-col items-center text-center justify-center gap-6 sm:gap-8 px-4 sm:px-6 md:px-8 lg:px-12 max-w-6xl mx-auto py-12 sm:py-20"
+          className="relative z-[2] w-full flex flex-col items-center text-center justify-center gap-6 sm:gap-7 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-10 sm:py-16"
         >
           {/* Headline */}
-          <h1 className="text-[clamp(32px,6.5vw,100px)] font-bold tracking-[-0.04em] leading-[1.02] text-white max-w-[1000px]">
-            Your Dream<br />
+          <h1 className="text-[clamp(34px,5.5vw,72px)] font-extrabold tracking-[-0.04em] leading-[1.04] text-white max-w-4xl">
+            Verified{' '}
             <span style={{
-              background: 'linear-gradient(135deg, #C5A355 0%, #F0D080 45%, #E8C876 55%, #C5A355 100%)',
+              background: 'linear-gradient(135deg, #C5A355 0%, #F0D080 50%, #C5A355 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
-              backgroundSize: '200% auto',
-              animation: 'shine 4s linear infinite',
             }}>
-              Property
-            </span>{' '}Awaits
+              Real Estate
+            </span>{' '}
+            &amp; Civil Construction
           </h1>
 
           {/* Sub */}
-          <p className="text-[clamp(14px,1.2vw,18px)] font-light leading-[1.65] text-white/70 max-w-[620px] px-2">
-            Mcdavidson Technologies — Africa's most trusted name in real estate,<br className="hidden md:block" /> construction, and property development.
+          <p className="text-base sm:text-lg font-normal leading-[1.65] text-white/85 max-w-[65ch] px-2">
+            Mcdavidson Technologies Limited — delivering verified property developments, structural engineering, architectural painting, chemical manufacturing, consultancy, and agribusiness across Nigeria.
           </p>
 
           {/* Search Widget */}
@@ -464,18 +552,17 @@ export default function Home() {
       <PropertyMatchmaker />
 
       {/* ─── About Preview ───────────────────────────── */}
-      <section className="bg-white py-16 sm:py-24 lg:py-[120px] px-4 sm:px-6 md:px-8 lg:px-12 overflow-hidden">
-        <div className="reveal-section max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <section className="bg-white py-16 md:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div className="reveal-section max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div>
-            <p className="text-[11px] font-bold tracking-[0.28em] uppercase mb-4 sm:mb-5"
-              style={{ color: 'hsl(38 65% 52%)' }}>About Us</p>
-            <h2 className="text-[clamp(28px,4vw,54px)] font-bold tracking-[-0.04em] leading-[1.08] text-neutral-900 mb-6 sm:mb-7">
-              Building Africa's Future,<br /> One Property at a Time
+            <p className="eyebrow-light mb-4 sm:mb-5">About Us</p>
+            <h2 className="text-[clamp(28px,4vw,48px)] font-bold tracking-[-0.03em] leading-[1.08] text-neutral-900 mb-6 sm:mb-7">
+              Building Africa&apos;s Future,<br /> One Property at a Time
             </h2>
-            <p className="text-base sm:text-lg leading-[1.75] sm:leading-[1.85] text-neutral-500 mb-4 sm:mb-5">
+            <p className="text-base sm:text-lg leading-[1.7] text-neutral-600 mb-4 sm:mb-5 max-w-[65ch]">
               Since {BRAND.founded}, Mcdavidson Technologies Limited has been at the forefront of real estate development in Nigeria. From luxury residential estates to commercial complexes, we deliver projects that stand the test of time.
             </p>
-            <p className="text-base sm:text-lg leading-[1.75] sm:leading-[1.85] text-neutral-500 mb-8 sm:mb-10">
+            <p className="text-base sm:text-lg leading-[1.7] text-neutral-600 mb-8 sm:mb-10 max-w-[65ch]">
               Our commitment to integrity, quality construction, and timely delivery has made us the trusted choice for families, investors, and businesses across Enugu, Delta, Abuja, and Lagos.
             </p>
 
@@ -502,65 +589,72 @@ export default function Home() {
 
           {/* Image with floating badge */}
           <div className="relative mt-6 lg:mt-0">
-            <div className="absolute inset-0 rounded-2xl sm:rounded-3xl -rotate-2 transition-transform duration-500 hover:rotate-0"
-              style={{ background: 'linear-gradient(135deg, hsl(38 65% 52% / 0.12), hsl(221 83% 53% / 0.08))' }} />
-            <img
-              src="/images/construction.jpg"
-              alt="Mcdavidson Construction"
-              loading="lazy"
-              className="relative w-full h-auto block rounded-2xl sm:rounded-3xl shadow-luxury z-10"
-            />
+            <div className="relative aspect-[4/3] w-full rounded-2xl sm:rounded-3xl shadow-luxury z-10 overflow-hidden bg-gradient-to-br from-obsidian to-obsidian-mid">
+              <img
+                src="/images/construction.jpg"
+                alt="Mcdavidson Construction"
+                width={800}
+                height={600}
+                decoding="async"
+                onError={(e) => { e.currentTarget.style.display = 'none' }}
+                className="w-full h-full object-cover block"
+              />
+            </div>
             {/* Floating stat card */}
-            <div className="absolute -bottom-4 -left-3 sm:-bottom-7 sm:-left-7 bg-white shadow-luxury py-3 px-4 sm:py-5 sm:px-7 rounded-xl sm:rounded-2xl z-20 border border-neutral-100">
-              <p className="text-2xl sm:text-4xl font-bold" style={{
-                background: 'linear-gradient(135deg, #C5A355, #F0D080)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}>17+</p>
-              <p className="text-[10px] sm:text-xs font-bold text-neutral-400 tracking-[0.12em] uppercase mt-0.5 sm:mt-1">Years of Excellence</p>
+            <div className="absolute bottom-3 left-3 sm:-bottom-6 sm:left-6 bg-white shadow-luxury py-2.5 px-4 sm:py-4 sm:px-6 rounded-xl sm:rounded-2xl z-20 border border-neutral-100">
+              <p className="text-2xl sm:text-4xl font-bold text-[#8A691E] tabular-nums">17+</p>
+              <p className="text-xs font-bold text-neutral-600 tracking-[0.12em] uppercase mt-0.5 sm:mt-1">Years of Excellence</p>
             </div>
             {/* Second floating card */}
-            <div className="absolute -top-3 -right-3 sm:-top-5 sm:-right-5 bg-obsidian shadow-obsidian-deep py-2.5 px-4 sm:py-4 sm:px-6 rounded-xl sm:rounded-2xl z-20">
-              <p className="text-lg sm:text-xl font-bold text-white">1000+</p>
-              <p className="text-[9px] sm:text-[10px] font-semibold text-white/50 tracking-[0.12em] uppercase mt-0.5 sm:mt-1">Happy Clients</p>
+            <div className="absolute top-3 right-3 sm:-top-5 sm:right-6 bg-obsidian shadow-obsidian-deep py-2.5 px-4 sm:py-4 sm:px-6 rounded-xl sm:rounded-2xl z-20">
+              <p className="text-lg sm:text-xl font-bold text-white tabular-nums">1,000+</p>
+              <p className="text-[10px] font-semibold text-white/75 tracking-[0.12em] uppercase mt-0.5 sm:mt-1">Happy Clients</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* ─── Featured Properties ──────────────────────── */}
-      <section className="py-16 sm:py-24 lg:py-[120px] px-4 sm:px-6 md:px-8 lg:px-12 overflow-hidden"
+      <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden"
         style={{ background: 'hsl(40 20% 97%)' }}>
-        <div className="max-w-[1560px] mx-auto">
+        <div className="max-w-7xl mx-auto">
           <div className="reveal-section flex justify-between items-end mb-10 sm:mb-14 flex-wrap gap-4">
             <div>
-              <p className="text-[11px] font-bold tracking-[0.28em] uppercase mb-3 sm:mb-4" style={{ color: 'hsl(38 65% 52%)' }}>
+              <p className="eyebrow-light mb-3 sm:mb-4">
                 Handpicked
               </p>
-              <h2 className="text-[clamp(30px,5vw,64px)] font-bold tracking-[-0.04em] leading-[1.05] text-neutral-900">
+              <h2 className="text-[clamp(28px,4.5vw,56px)] font-bold tracking-[-0.035em] leading-[1.08] text-neutral-900">
                 Featured Properties
               </h2>
-              <p className="text-neutral-400 text-xs sm:text-sm mt-2 sm:mt-3 font-medium">
+              <p className="text-neutral-600 text-sm sm:text-base mt-2 sm:mt-3 font-medium">
                 Curated listings across our prime locations — all verified.
               </p>
             </div>
             <Link
               to="/projects"
-              className="inline-flex items-center gap-2 text-xs sm:text-[13px] tracking-[0.12em] text-primary uppercase no-underline font-bold group"
+              className="inline-flex items-center gap-2 min-h-[44px] px-2 text-xs sm:text-[13px] tracking-[0.12em] text-primary uppercase no-underline font-bold group"
             >
-              View All <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              View All <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
+          <div className={cn(
+            'grid gap-6 sm:gap-7',
+            !featuredLoading && !featuredError && (featuredProperties?.length ?? 0) === 1
+              ? 'grid-cols-1 max-w-md mx-auto'
+              : !featuredLoading && !featuredError && (featuredProperties?.length ?? 0) === 2
+                ? 'grid-cols-1 sm:grid-cols-2 max-w-4xl mx-auto'
+                : !featuredLoading && !featuredError && (featuredProperties?.length ?? 0) === 3
+                  ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+                  : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+          )}>
             {featuredError ? (
-              <div className="col-span-full min-h-[40vh] flex items-center justify-center">
-                <div className="text-center">
-                  <p className="text-lg font-medium text-gray-900 mb-2">Unable to load content</p>
-                  <p className="text-gray-600 mb-4">Please check your connection and try again.</p>
-                  <button onClick={() => window.location.reload()} className="text-primary underline hover:no-underline">Retry</button>
-                </div>
+              <div className="col-span-full py-10">
+                <QueryErrorState
+                  title="Unable to load featured properties"
+                  onRetry={() => refetchFeatured()}
+                  isRetrying={featuredFetching}
+                />
               </div>
             ) : featuredLoading ? (
               Array.from({ length: 4 }).map((_, i) => (
@@ -623,11 +717,11 @@ export default function Home() {
       </section>
 
       {/* ─── Why Choose Us ────────────────────────────── */}
-      <section className="bg-white py-16 sm:py-24 lg:py-[120px] px-4 sm:px-6 md:px-8 lg:px-12">
-        <div className="max-w-[1400px] mx-auto">
+      <section className="bg-white py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
           <div className="reveal-section text-center mb-10 sm:mb-16">
-            <p className="text-[11px] font-bold tracking-[0.28em] uppercase mb-3 sm:mb-5" style={{ color: 'hsl(38 65% 52%)' }}>Why Us</p>
-            <h2 className="text-[clamp(30px,5vw,60px)] font-bold tracking-[-0.04em] leading-none text-neutral-900">
+            <p className="eyebrow-light mb-3 sm:mb-5">Why Us</p>
+            <h2 className="text-[clamp(28px,4.5vw,56px)] font-bold tracking-[-0.035em] leading-none text-neutral-900">
               Why Choose Mcdavidson
             </h2>
           </div>

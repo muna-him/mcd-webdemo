@@ -3,21 +3,23 @@ import { Routes, Route } from 'react-router'
 import Layout from '@/components/Layout'
 import AuthLayout from '@/components/AuthLayout'
 import { Skeleton } from '@/components/ui/skeleton'
+import Home from '@/pages/Home'
+import About from '@/pages/About'
+import Services from '@/pages/Services'
+import Projects from '@/pages/Projects'
+import PropertyDetail from '@/pages/PropertyDetail'
+import Contact from '@/pages/Contact'
+import Blog from '@/pages/Blog'
+import BlogPost from '@/pages/BlogPost'
+import FAQ from '@/pages/FAQ'
+import Careers from '@/pages/Careers'
+import Testimonials from '@/pages/Testimonials'
+import Gallery from '@/pages/Gallery'
+import Privacy from '@/pages/Privacy'
+import Terms from '@/pages/Terms'
+import NotFound from '@/pages/NotFound'
 
-const Home = lazy(() => import('@/pages/Home'))
-const About = lazy(() => import('@/pages/About'))
-const Services = lazy(() => import('@/pages/Services'))
-const Projects = lazy(() => import('@/pages/Projects'))
-const PropertyDetail = lazy(() => import('@/pages/PropertyDetail'))
-const Contact = lazy(() => import('@/pages/Contact'))
-const Blog = lazy(() => import('@/pages/Blog'))
-const BlogPost = lazy(() => import('@/pages/BlogPost'))
-const FAQ = lazy(() => import('@/pages/FAQ'))
-const Careers = lazy(() => import('@/pages/Careers'))
-const Testimonials = lazy(() => import('@/pages/Testimonials'))
-const Gallery = lazy(() => import('@/pages/Gallery'))
 const Login = lazy(() => import('@/pages/Login'))
-const NotFound = lazy(() => import('@/pages/NotFound'))
 const AdminDashboard = lazy(() => import('@/pages/admin/Dashboard'))
 const AdminUsers = lazy(() => import('@/pages/admin/Users'))
 const AdminActivityLogs = lazy(() => import('@/pages/admin/ActivityLogs'))
@@ -33,11 +35,11 @@ const AdminGallery = lazy(() => import('@/pages/admin/GalleryAdmin'))
 
 function PageLoader() {
   return (
-    <div className="flex items-center justify-center min-h-[60vh]">
+    <div className="flex items-center justify-center min-h-[75vh] bg-obsidian px-4">
       <div className="space-y-4 w-full max-w-md">
-        <Skeleton className="h-8 w-3/4" />
-        <Skeleton className="h-4 w-1/2" />
-        <Skeleton className="h-64 w-full" />
+        <Skeleton className="h-8 w-3/4 bg-white/10" />
+        <Skeleton className="h-4 w-1/2 bg-white/10" />
+        <Skeleton className="h-56 w-full rounded-2xl bg-white/10" />
       </div>
     </div>
   )
@@ -64,30 +66,24 @@ function App() {
         <Route path="/admin/jobs" element={<AdminRoute><AdminJobs /></AdminRoute>} />
         <Route path="/admin/leads" element={<AdminRoute><AdminLeads /></AdminRoute>} />
         <Route path="/admin/gallery" element={<AdminRoute><AdminGallery /></AdminRoute>} />
-        <Route
-          path="*"
-          element={
-            <Layout>
-              <Suspense fallback={<PageLoader />}>
-                <Routes>
-                  <Route path="/" element={<Home />} />
-                  <Route path="/about" element={<About />} />
-                  <Route path="/services" element={<Services />} />
-                  <Route path="/projects" element={<Projects />} />
-                  <Route path="/projects/:slug" element={<PropertyDetail />} />
-                  <Route path="/contact" element={<Contact />} />
-                  <Route path="/blog" element={<Blog />} />
-                  <Route path="/blog/:slug" element={<BlogPost />} />
-                  <Route path="/faq" element={<FAQ />} />
-                  <Route path="/careers" element={<Careers />} />
-                  <Route path="/testimonials" element={<Testimonials />} />
-                  <Route path="/gallery" element={<Gallery />} />
-                  <Route path="*" element={<NotFound />} />
-                </Routes>
-              </Suspense>
-            </Layout>
-          }
-        />
+
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:slug" element={<PropertyDetail />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/faq" element={<FAQ />} />
+          <Route path="/careers" element={<Careers />} />
+          <Route path="/testimonials" element={<Testimonials />} />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
       </Routes>
     </Suspense>
   )

@@ -69,8 +69,13 @@ export function PropertyMatchmaker() {
 
   const handleSubmit = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
+    const phoneDigits = answers.phone.replace(/\D/g, '');
     if (!answers.fullName.trim() || !answers.phone.trim() || !answers.email.trim()) {
       setError('Please fill in your name, phone/WhatsApp, and email address.');
+      return;
+    }
+    if (!/^[+\d\s\-()]{7,20}$/.test(answers.phone.trim()) || phoneDigits.length < 7) {
+      setError('Please enter a valid WhatsApp or phone number (at least 7 digits).');
       return;
     }
     setError(null);
@@ -284,14 +289,15 @@ export function PropertyMatchmaker() {
           {step === 2 && !submitted && (
             <div key="step2" className="animate-slide-up-fade">
               <StepHeading>Which location interests you?</StepHeading>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {LOCATION_OPTIONS.map(({ id, label, state }) => (
                   <button
                     key={id}
                     id={`pm-location-${id}`}
-                    onClick={() => handleSelect('location', `${label}, ${state}`)}
+                    type="button"
+                    onClick={() => handleSelect('location', label)}
                     className={cn(
-                      'relative flex flex-col items-start gap-1 rounded-xl sm:rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 border transition-all duration-250 cursor-pointer text-left w-full',
+                      'relative flex flex-col items-start gap-1 rounded-xl sm:rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 border transition-all duration-250 cursor-pointer text-left w-full min-h-[44px]',
                       'hover:border-amber-400/50 hover:bg-white/8',
                       answers.location.startsWith(label)
                         ? 'border-amber-400/50 bg-white/8'
@@ -301,11 +307,11 @@ export function PropertyMatchmaker() {
                     <div className="flex items-center gap-2">
                       <MapPin className={cn(
                         'w-4 h-4 shrink-0',
-                        answers.location.startsWith(label) ? 'text-amber-400' : 'text-white/40'
-                      )} strokeWidth={1.5} />
-                      <p className={cn('text-sm font-semibold', answers.location.startsWith(label) ? 'text-white' : 'text-white/75')}>{label}</p>
+                        answers.location.startsWith(label) ? 'text-amber-400' : 'text-white/50'
+                      )} strokeWidth={1.5} aria-hidden="true" />
+                      <p className={cn('text-sm font-semibold', answers.location.startsWith(label) ? 'text-white' : 'text-white/85')}>{label}</p>
                     </div>
-                    <p className="text-xs text-white/35 pl-6">{state}</p>
+                    <p className="text-xs text-white/55 pl-6">{state}</p>
                   </button>
                 ))}
               </div>
@@ -370,13 +376,14 @@ export function PropertyMatchmaker() {
               <div className="flex flex-col gap-3.5 max-w-md mx-auto">
                 {/* Full Name */}
                 <div className="relative">
-                  <User className="w-4 h-4 text-amber-400/70 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <User className="w-4 h-4 text-amber-400/70 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
                   <input
                     id="pm-name-input"
                     type="text"
                     required
+                    aria-label="Your Full Name"
                     placeholder="Your Full Name *"
-                    className="w-full rounded-xl pl-11 pr-4 py-3.5 text-white placeholder:text-white/40 outline-none text-sm sm:text-base border border-white/20 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all shadow-inner"
+                    className="w-full rounded-xl pl-11 pr-4 py-3.5 text-white placeholder:text-white/50 outline-none text-base border border-white/20 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all shadow-inner"
                     style={{ backgroundColor: 'rgba(255, 255, 255, 0.08)', color: '#ffffff' }}
                     value={answers.fullName}
                     onChange={e => setAnswers(prev => ({ ...prev, fullName: e.target.value }))}
@@ -385,13 +392,16 @@ export function PropertyMatchmaker() {
 
                 {/* WhatsApp / Phone */}
                 <div className="relative">
-                  <Phone className="w-4 h-4 text-amber-400/70 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Phone className="w-4 h-4 text-amber-400/70 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
                   <input
                     id="pm-phone-input"
                     type="tel"
                     required
+                    pattern="[+\d\s\-()]{7,20}"
+                    title="Enter a valid phone number (7 to 20 digits)"
+                    aria-label="WhatsApp or Phone Number"
                     placeholder="WhatsApp / Phone Number *"
-                    className="w-full rounded-xl pl-11 pr-4 py-3.5 text-white placeholder:text-white/40 outline-none text-sm sm:text-base border border-white/20 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all shadow-inner"
+                    className="w-full rounded-xl pl-11 pr-4 py-3.5 text-white placeholder:text-white/50 outline-none text-base border border-white/20 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all shadow-inner"
                     style={{ backgroundColor: 'rgba(255, 255, 255, 0.08)', color: '#ffffff' }}
                     value={answers.phone}
                     onChange={e => setAnswers(prev => ({ ...prev, phone: e.target.value }))}
@@ -400,13 +410,14 @@ export function PropertyMatchmaker() {
 
                 {/* Email */}
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-amber-400/70 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Mail className="w-4 h-4 text-amber-400/70 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
                   <input
                     id="pm-email-input"
                     type="email"
                     required
+                    aria-label="Email Address"
                     placeholder="Email Address *"
-                    className="w-full rounded-xl pl-11 pr-4 py-3.5 text-white placeholder:text-white/40 outline-none text-sm sm:text-base border border-white/20 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all shadow-inner"
+                    className="w-full rounded-xl pl-11 pr-4 py-3.5 text-white placeholder:text-white/50 outline-none text-base border border-white/20 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all shadow-inner"
                     style={{ backgroundColor: 'rgba(255, 255, 255, 0.08)', color: '#ffffff' }}
                     value={answers.email}
                     onChange={e => setAnswers(prev => ({ ...prev, email: e.target.value }))}
