@@ -11,12 +11,10 @@ export default function Privacy() {
         <link rel="canonical" href="https://mcdavidsontechnologies.com/privacy" />
       </Helmet>
 
-      <section className="relative w-full bg-obsidian pt-32 pb-16 px-4 sm:px-6 lg:px-8">
+      <section className="relative w-full bg-[#080D16] pt-[calc(var(--header-h)+2.5rem)] pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
-          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border border-gold/40 text-gold bg-gold/10 mb-4">
-            Draft — To be reviewed by the company
-          </span>
-          <h1 className="text-[clamp(32px,4.5vw,56px)] font-bold tracking-tight text-white">
+          <p className="eyebrow-dark mb-3">Legal</p>
+          <h1 className="text-white">
             Privacy Policy
           </h1>
           <p className="text-sm sm:text-base text-white/75 mt-3">
@@ -27,9 +25,6 @@ export default function Privacy() {
 
       <section className="bg-[hsl(40,20%,98%)] py-16 md:py-24 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto cms-card p-6 sm:p-10 space-y-6 text-neutral-700 text-base leading-relaxed">
-          <p className="text-sm font-semibold text-[#8A691E] bg-gold/10 border border-gold/30 rounded-xl px-4 py-3">
-            Notice: This is a standard template draft and is pending formal legal review and approval by {BRAND.fullName}.
-          </p>
 
           <div className="space-y-2">
             <h2 className="text-xl font-bold text-neutral-900">1. Information We Collect</h2>
