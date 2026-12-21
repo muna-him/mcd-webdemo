@@ -512,7 +512,7 @@ export default function Home() {
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-white/75 hover:text-white text-xs sm:text-sm font-medium tracking-wide no-underline transition-colors"
             >
-              <MessageCircle className="w-4 h-4" /> WhatsApp Concierge
+              <MessageCircle className="w-4 h-4" aria-hidden="true" /> Message on WhatsApp
             </a>
           </div>
         </div>

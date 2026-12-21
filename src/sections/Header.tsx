@@ -186,8 +186,8 @@ export default function Header() {
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2.5 w-full py-4 rounded-full bg-gradient-to-r from-[#16a34a] to-[#22c55e] text-white font-bold tracking-wider uppercase text-xs no-underline shadow-md active:scale-[0.98] transition-all"
               >
-                <MessageCircle className="w-4 h-4" strokeWidth={2.5} />
-                WhatsApp Concierge
+                <MessageCircle className="w-4 h-4" strokeWidth={2.5} aria-hidden="true" />
+                Message on WhatsApp
               </a>
 
               <div className="text-center text-xs text-neutral-500 space-y-1">
