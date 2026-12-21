@@ -432,7 +432,7 @@ export default function Home() {
       </div>
 
       {/* ─── Hero Section ──────────────────────────── */}
-      <section ref={heroRef} className="relative w-full min-h-[100svh] pt-[calc(var(--header-h)+2rem)] pb-16 sm:pb-20 overflow-hidden bg-[#080D16] flex items-center justify-center">
+      <section ref={heroRef} className="relative w-full min-h-[100svh] pt-[var(--header-h)] pb-8 sm:pb-10 overflow-hidden bg-[#080D16] flex items-center justify-center">
         {/* Video / Poster + parallax */}
         <div ref={parallaxRef} className="absolute inset-0 w-full h-[120%] -top-[10%]">
           <img
@@ -474,28 +474,28 @@ export default function Home() {
           )}
           {/* Smooth gradient fading cleanly into #080D16 base before section edge */}
           <div className="absolute inset-0" style={{
-            background: 'linear-gradient(to bottom, rgba(8,13,22,0.58) 0%, rgba(8,13,22,0.42) 55%, #080D16 100%)'
+            background: 'linear-gradient(to bottom, rgba(8,13,22,0.50) 0%, rgba(8,13,22,0.28) 45%, rgba(8,13,22,0.72) 88%, #080D16 100%)'
           }} />
         </div>
 
         {/* Hero Content */}
         <div
           ref={contentRef}
-          className="relative z-[2] w-full flex flex-col items-center text-center justify-center gap-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-8 sm:py-12"
+          className="relative z-[2] w-full flex flex-col items-center text-center justify-center gap-4 sm:gap-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-4 sm:py-6"
         >
           {/* Headline */}
-          <h1 className="text-white max-w-5xl text-[clamp(2.5rem,1.9rem+3.8vw,5.25rem)] leading-[1.04] tracking-[-0.02em]">
+          <h1 className="text-white max-w-5xl text-[clamp(2.5rem,1.9rem+3.8vw,5.25rem)] leading-[1.02] tracking-[-0.02em]">
             Your Dream<br />
             <span className="text-[#E5C57B]">Property</span> Awaits
           </h1>
 
           {/* Sub */}
-          <p className="text-base sm:text-[17px] font-normal leading-[1.65] text-white/85 max-w-[65ch] px-2">
+          <p className="text-sm sm:text-base font-normal leading-[1.6] text-white/80 max-w-[62ch] px-2">
             Mcdavidson Technologies — Africa&apos;s most trusted name in real estate,<br className="hidden md:block" /> construction, and property development.
           </p>
 
           {/* Search Widget */}
-          <div className="w-full max-w-4xl mt-2 sm:mt-4">
+          <div className="w-full max-w-4xl mt-1 sm:mt-2">
             <SearchWidget />
           </div>
 
