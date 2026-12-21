@@ -73,7 +73,7 @@ export function TestimonialForm({ data, onSuccess }: TestimonialFormProps) {
   const createMutation = trpc.testimonial.create.useMutation({
     onSuccess: () => {
       toast.success("Testimonial created successfully");
-      utils.testimonial.list.invalidate();
+      utils.testimonial.invalidate();
       form.reset();
       onSuccess?.();
     },
@@ -85,7 +85,7 @@ export function TestimonialForm({ data, onSuccess }: TestimonialFormProps) {
   const updateMutation = trpc.testimonial.update.useMutation({
     onSuccess: () => {
       toast.success("Testimonial updated successfully");
-      utils.testimonial.list.invalidate();
+      utils.testimonial.invalidate();
       onSuccess?.();
     },
     onError: (err) => {

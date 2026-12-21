@@ -69,6 +69,9 @@ const formSchema = z.object({
   bedrooms: z.coerce.number().optional(),
   bathrooms: z.coerce.number().optional(),
   toilets: z.coerce.number().optional(),
+  propertySize: z.coerce.number().optional(),
+  landSize: z.coerce.number().optional(),
+  videoUrl: z.string().optional(),
   description: z.string().min(1, "Description is required"),
   mainImage: z.string().min(1, "Main image is required"),
   imageGallery: z.array(z.string()).optional(),
@@ -103,6 +106,9 @@ export function PropertyForm({ data, onSuccess }: PropertyFormProps) {
       bedrooms: undefined,
       bathrooms: undefined,
       toilets: undefined,
+      propertySize: undefined,
+      landSize: undefined,
+      videoUrl: "",
       description: "",
       mainImage: "",
       imageGallery: [],
@@ -127,6 +133,9 @@ export function PropertyForm({ data, onSuccess }: PropertyFormProps) {
         bedrooms: data.bedrooms ?? undefined,
         bathrooms: data.bathrooms ?? undefined,
         toilets: data.toilets ?? undefined,
+        propertySize: data.propertySize ?? undefined,
+        landSize: data.landSize ?? undefined,
+        videoUrl: data.videoUrl ?? "",
         description: data.description,
         mainImage: data.mainImage,
         imageGallery: data.imageGallery ?? [],
@@ -142,7 +151,7 @@ export function PropertyForm({ data, onSuccess }: PropertyFormProps) {
   const createMutation = trpc.property.create.useMutation({
     onSuccess: () => {
       toast.success("Property created successfully");
-      utils.property.list.invalidate();
+      utils.property.invalidate();
       form.reset();
       onSuccess?.();
     },
@@ -154,7 +163,7 @@ export function PropertyForm({ data, onSuccess }: PropertyFormProps) {
   const updateMutation = trpc.property.update.useMutation({
     onSuccess: () => {
       toast.success("Property updated successfully");
-      utils.property.list.invalidate();
+      utils.property.invalidate();
       onSuccess?.();
     },
     onError: (err) => {
@@ -176,6 +185,9 @@ export function PropertyForm({ data, onSuccess }: PropertyFormProps) {
       bedrooms: values.bedrooms,
       bathrooms: values.bathrooms,
       toilets: values.toilets,
+      propertySize: values.propertySize,
+      landSize: values.landSize,
+      videoUrl: values.videoUrl || undefined,
       description: values.description,
       mainImage: values.mainImage,
       imageGallery: values.imageGallery,
@@ -397,6 +409,63 @@ export function PropertyForm({ data, onSuccess }: PropertyFormProps) {
               )}
             />
           </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <FormField
+              control={form.control}
+              name="propertySize"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Property Size (sqm)</FormLabel>
+                  <FormControl>
+                    <Input
+                      type="number"
+                      placeholder="e.g. 320"
+                      {...field}
+                      value={String(field.value ?? "")}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="landSize"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Land Size (sqm)</FormLabel>
+                  <FormControl>
+                    <Input
+                      type="number"
+                      placeholder="e.g. 500"
+                      {...field}
+                      value={String(field.value ?? "")}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+
+          <FormField
+            control={form.control}
+            name="videoUrl"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Video Tour URL (Optional)</FormLabel>
+                <FormControl>
+                  <Input
+                    type="url"
+                    placeholder="https://youtube.com/watch?v=... or Vimeo link"
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
 
           <FormField
             control={form.control}

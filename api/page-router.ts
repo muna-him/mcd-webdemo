@@ -2,7 +2,7 @@ import { z } from "zod";
 import { createRouter, adminQuery, publicQuery, handleDbError } from "./middleware";
 import { getDb } from "./queries/connection";
 import { pages } from "@db/schema";
-import { desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 
 export const pageRouter = createRouter({
   list: adminQuery
@@ -50,7 +50,7 @@ export const pageRouter = createRouter({
       const result = await db
         .select()
         .from(pages)
-        .where(eq(pages.slug, input.slug))
+        .where(and(eq(pages.slug, input.slug), eq(pages.status, "published")))
         .limit(1);
       return result[0] ?? null;
       } catch (error) {

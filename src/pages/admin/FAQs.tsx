@@ -21,7 +21,7 @@ export default function AdminFAQs() {
   const deleteMutation = trpc.faq.delete.useMutation({
     onSuccess: () => {
       toast.success("FAQ item deleted");
-      utils.faq.list.invalidate();
+      utils.faq.invalidate();
       setDeleteId(null);
     },
     onError: (err) => {

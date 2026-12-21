@@ -69,7 +69,7 @@ export function BlogPostForm({ data, onSuccess }: BlogPostFormProps) {
   const createMutation = trpc.blog.create.useMutation({
     onSuccess: () => {
       toast.success("Blog post created successfully");
-      utils.blog.list.invalidate();
+      utils.blog.invalidate();
       form.reset();
       onSuccess?.();
     },
@@ -81,7 +81,7 @@ export function BlogPostForm({ data, onSuccess }: BlogPostFormProps) {
   const updateMutation = trpc.blog.update.useMutation({
     onSuccess: () => {
       toast.success("Blog post updated successfully");
-      utils.blog.list.invalidate();
+      utils.blog.invalidate();
       onSuccess?.();
     },
     onError: (err) => {

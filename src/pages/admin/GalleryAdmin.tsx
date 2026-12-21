@@ -21,7 +21,7 @@ export default function AdminGallery() {
   const deleteMutation = trpc.gallery.delete.useMutation({
     onSuccess: () => {
       toast.success("Gallery album removed");
-      utils.gallery.list.invalidate();
+      utils.gallery.invalidate();
       setDeleteId(null);
     },
     onError: (err) => {

@@ -23,9 +23,10 @@ function shouldLoadSupabase(): boolean {
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 30_000,
+      staleTime: 0,
+      refetchOnMount: "always",
+      refetchOnWindowFocus: true,
       retry: 1,
-      refetchOnWindowFocus: false,
     },
   },
 });

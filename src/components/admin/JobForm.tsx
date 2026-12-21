@@ -89,7 +89,7 @@ export function JobForm({ data, onSuccess }: JobFormProps) {
   const createMutation = trpc.job.create.useMutation({
     onSuccess: () => {
       toast.success("Job listing created successfully");
-      utils.job.list.invalidate();
+      utils.job.invalidate();
       form.reset();
       onSuccess?.();
     },
@@ -101,7 +101,7 @@ export function JobForm({ data, onSuccess }: JobFormProps) {
   const updateMutation = trpc.job.update.useMutation({
     onSuccess: () => {
       toast.success("Job listing updated successfully");
-      utils.job.list.invalidate();
+      utils.job.invalidate();
       onSuccess?.();
     },
     onError: (err) => {

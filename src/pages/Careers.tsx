@@ -33,7 +33,7 @@ const benefits = [
 ]
 
 export default function Careers() {
-  const { data, isLoading, isError, refetch, isFetching } = trpc.job.list.useQuery()
+  const { data, isLoading, isError, refetch, isFetching } = trpc.job.list.useQuery({ active: true })
   const jobs = data?.items ?? []
 
   return (

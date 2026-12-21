@@ -21,7 +21,7 @@ export default function AdminJobs() {
   const deleteMutation = trpc.job.delete.useMutation({
     onSuccess: () => {
       toast.success("Job position removed");
-      utils.job.list.invalidate();
+      utils.job.invalidate();
       setDeleteId(null);
     },
     onError: (err) => {

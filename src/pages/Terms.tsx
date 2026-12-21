@@ -1,13 +1,20 @@
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router'
 import { BRAND, CONTACT } from '@/const'
+import { trpc } from '@/providers/trpc'
 
 export default function Terms() {
+  const { data: cmsPage } = trpc.page.getBySlug.useQuery({ slug: 'terms' })
+  const cmsParagraphs = (cmsPage?.content ?? '')
+    .split(/\n\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+
   return (
     <>
       <Helmet>
-        <title>Terms of Service | Mcdavidson Technologies Limited</title>
-        <meta name="description" content="Terms of Service for Mcdavidson Technologies Limited." />
+        <title>{cmsPage?.title || 'Terms of Service'} | Mcdavidson Technologies Limited</title>
+        <meta name="description" content={cmsPage?.excerpt || 'Terms of Service for Mcdavidson Technologies Limited.'} />
         <link rel="canonical" href="https://mcdavidsontechnologies.com/terms" />
       </Helmet>
 
@@ -15,7 +22,7 @@ export default function Terms() {
         <div className="max-w-4xl mx-auto">
           <p className="eyebrow-dark mb-3">Legal</p>
           <h1 className="text-white">
-            Terms of Service
+            {cmsPage?.title || 'Terms of Service'}
           </h1>
           <p className="text-sm sm:text-base text-white/75 mt-3">
             Effective Date: {new Date().getFullYear()} &middot; {BRAND.fullName}
@@ -25,6 +32,12 @@ export default function Terms() {
 
       <section className="bg-[hsl(40,20%,98%)] py-16 md:py-24 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto cms-card p-6 sm:p-10 space-y-6 text-neutral-700 text-base leading-relaxed">
+          {cmsParagraphs.length > 0 ? (
+            cmsParagraphs.map((paragraph, i) => (
+              <p key={i} className="whitespace-pre-line">{paragraph}</p>
+            ))
+          ) : (
+            <>
 
           <div className="space-y-2">
             <h2 className="text-xl font-bold text-neutral-900">1. Website Use &amp; Property Information</h2>
@@ -57,6 +70,8 @@ export default function Terms() {
               or reach us via the <Link to="/contact" className="text-primary underline hover:no-underline">Contact page</Link>.
             </p>
           </div>
+            </>
+          )}
         </div>
       </section>
     </>

@@ -218,19 +218,11 @@ app.use("/api/trpc/*", async (c) => {
     createContext,
   });
 
-  // Cache public read-only tRPC GET queries at CDN edge to prevent cold-start stalls
-  const isPublicGet =
-    c.req.method === "GET" &&
-    !c.req.header("authorization") &&
-    !c.req.path.includes("auth.") &&
-    !c.req.path.includes("user.") &&
-    !c.req.path.includes("enquiry.") &&
-    !c.req.path.includes("activityLog.") &&
-    !c.req.path.includes("media.");
-
-  if (isPublicGet && response.status === 200 && !response.headers.has("Cache-Control")) {
+  // Never serve stale CMS data from CDN or browser caches after admin edits
+  if (c.req.path.startsWith("/api/trpc/")) {
     const headers = new Headers(response.headers);
-    headers.set("Cache-Control", "public, max-age=30, s-maxage=120, stale-while-revalidate=300");
+    headers.set("Cache-Control", "no-store, no-cache, must-revalidate");
+    headers.set("CDN-Cache-Control", "no-store");
     return new Response(response.body, {
       status: response.status,
       statusText: response.statusText,

@@ -37,7 +37,7 @@ export default function AdminMedia() {
   const deleteMutation = trpc.media.delete.useMutation({
     onSuccess: () => {
       toast.success("Media asset deleted");
-      utils.media.list.invalidate();
+      utils.media.invalidate();
       setDeleteId(null);
     },
     onError: (err) => {
@@ -48,7 +48,7 @@ export default function AdminMedia() {
   const createMutation = trpc.media.create.useMutation({
     onSuccess: () => {
       toast.success("Media uploaded successfully");
-      utils.media.list.invalidate();
+      utils.media.invalidate();
     },
     onError: (err) => {
       toast.error(err.message || "Failed to save media");
@@ -58,7 +58,7 @@ export default function AdminMedia() {
   const updateAltMutation = trpc.media.updateAlt.useMutation({
     onSuccess: () => {
       toast.success("Alt description updated");
-      utils.media.list.invalidate();
+      utils.media.invalidate();
       setEditingItem(null);
     },
     onError: (err) => {

@@ -23,7 +23,7 @@ export default function AdminBlog() {
   const deleteMutation = trpc.blog.delete.useMutation({
     onSuccess: () => {
       toast.success("Blog article deleted");
-      utils.blog.list.invalidate();
+      utils.blog.invalidate();
       setDeleteId(null);
     },
     onError: (err) => {

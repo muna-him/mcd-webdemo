@@ -22,7 +22,7 @@ export default function AdminLeads() {
   const deleteMutation = trpc.enquiry.delete.useMutation({
     onSuccess: () => {
       toast.success("Lead record removed");
-      utils.enquiry.list.invalidate();
+      utils.enquiry.invalidate();
       setDeleteId(null);
     },
     onError: (err) => {

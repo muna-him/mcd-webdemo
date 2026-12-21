@@ -24,7 +24,7 @@ export default function AdminProperties() {
   const deleteMutation = trpc.property.delete.useMutation({
     onSuccess: () => {
       toast.success("Property deleted");
-      utils.property.list.invalidate();
+      utils.property.invalidate();
       setDeleteId(null);
     },
     onError: (err) => {

@@ -88,7 +88,7 @@ export function GalleryForm({ data, onSuccess }: GalleryFormProps) {
   const createMutation = trpc.gallery.create.useMutation({
     onSuccess: () => {
       toast.success("Gallery album created successfully");
-      utils.gallery.list.invalidate();
+      utils.gallery.invalidate();
       form.reset();
       onSuccess?.();
     },
@@ -100,7 +100,7 @@ export function GalleryForm({ data, onSuccess }: GalleryFormProps) {
   const updateMutation = trpc.gallery.update.useMutation({
     onSuccess: () => {
       toast.success("Gallery album updated successfully");
-      utils.gallery.list.invalidate();
+      utils.gallery.invalidate();
       onSuccess?.();
     },
     onError: (err) => {

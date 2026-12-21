@@ -18,6 +18,7 @@ const Testimonials = lazy(() => import('@/pages/Testimonials'))
 const Gallery = lazy(() => import('@/pages/Gallery'))
 const Privacy = lazy(() => import('@/pages/Privacy'))
 const Terms = lazy(() => import('@/pages/Terms'))
+const CmsPage = lazy(() => import('@/pages/CmsPage'))
 const NotFound = lazy(() => import('@/pages/NotFound'))
 
 const Login = lazy(() => import('@/pages/Login'))
@@ -83,6 +84,7 @@ function App() {
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
+          <Route path="/:slug" element={<CmsPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

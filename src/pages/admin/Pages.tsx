@@ -21,7 +21,7 @@ export default function AdminPages() {
   const deleteMutation = trpc.page.delete.useMutation({
     onSuccess: () => {
       toast.success("Static page deleted");
-      utils.page.list.invalidate();
+      utils.page.invalidate();
       setDeleteId(null);
     },
     onError: (err) => {

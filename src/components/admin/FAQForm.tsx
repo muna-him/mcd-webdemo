@@ -59,7 +59,7 @@ export function FAQForm({ data, onSuccess }: FAQFormProps) {
   const createMutation = trpc.faq.create.useMutation({
     onSuccess: () => {
       toast.success("FAQ created successfully");
-      utils.faq.list.invalidate();
+      utils.faq.invalidate();
       form.reset();
       onSuccess?.();
     },
@@ -71,7 +71,7 @@ export function FAQForm({ data, onSuccess }: FAQFormProps) {
   const updateMutation = trpc.faq.update.useMutation({
     onSuccess: () => {
       toast.success("FAQ updated successfully");
-      utils.faq.list.invalidate();
+      utils.faq.invalidate();
       onSuccess?.();
     },
     onError: (err) => {

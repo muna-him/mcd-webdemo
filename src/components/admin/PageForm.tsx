@@ -82,7 +82,7 @@ export function PageForm({ data, onSuccess }: PageFormProps) {
   const createMutation = trpc.page.create.useMutation({
     onSuccess: () => {
       toast.success("Page created successfully");
-      utils.page.list.invalidate();
+      utils.page.invalidate();
       form.reset();
       onSuccess?.();
     },
@@ -94,7 +94,7 @@ export function PageForm({ data, onSuccess }: PageFormProps) {
   const updateMutation = trpc.page.update.useMutation({
     onSuccess: () => {
       toast.success("Page updated successfully");
-      utils.page.list.invalidate();
+      utils.page.invalidate();
       onSuccess?.();
     },
     onError: (err) => {

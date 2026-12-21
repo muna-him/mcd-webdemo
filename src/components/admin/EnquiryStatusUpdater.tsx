@@ -38,7 +38,7 @@ export function EnquiryStatusUpdater({
   const updateStatus = trpc.enquiry.updateStatus.useMutation({
     onSuccess: () => {
       toast.success("Lead status updated");
-      utils.enquiry.list.invalidate();
+      utils.enquiry.invalidate();
       onSuccess?.();
     },
     onError: (err) => {

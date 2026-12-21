@@ -21,7 +21,7 @@ export default function AdminTestimonials() {
   const deleteMutation = trpc.testimonial.delete.useMutation({
     onSuccess: () => {
       toast.success("Client testimonial deleted");
-      utils.testimonial.list.invalidate();
+      utils.testimonial.invalidate();
       setDeleteId(null);
     },
     onError: (err) => {
