@@ -91,12 +91,7 @@ export default function Contact() {
         <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column: Direct Communication Channels */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-3xl bg-obsidian p-8 sm:p-10 text-white relative overflow-hidden shadow-luxury space-y-8">
-              <div
-                aria-hidden
-                className="absolute -right-20 -bottom-20 w-64 h-64 rounded-full pointer-events-none"
-                style={{ background: "radial-gradient(circle, rgba(197,163,85,0.15) 0%, transparent 70%)" }}
-              />
+            <div className="rounded-xl bg-obsidian p-8 sm:p-10 text-white relative border border-white/10 space-y-8">
 
               <div>
                 <span className="badge-gold text-[10px] uppercase font-bold">
