@@ -55,6 +55,9 @@ export default function Footer() {
               {BRAND.fullName} — Building Africa&apos;s future through real estate,
               construction, and engineering excellence since {BRAND.founded}.
             </p>
+            <p className="text-xs italic text-gold/90 font-medium tracking-wide">
+              &ldquo;{BRAND.tagline}&rdquo;
+            </p>
             {/* Verified Titles badge (CAC badge hidden until RC number is supplied) */}
             <div className="flex items-center gap-4 mt-4 pt-4 border-t border-white/8">
               <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-white/60 font-bold">
@@ -179,20 +182,13 @@ export default function Footer() {
 
         {/* ─── Bottom Bar ────────────────────────── */}
         <div className="flex justify-between items-center pt-6 flex-wrap gap-4">
-          <div className="space-y-1">
-            <p className="text-xs text-white/60 font-medium">
-              &copy; {new Date().getFullYear()} {BRAND.fullName}. All rights reserved.
-            </p>
-            <p className="text-[11px] text-white/45 italic">
-              &ldquo;{BRAND.tagline}&rdquo;
-            </p>
-          </div>
+          <p className="text-xs text-white/60 font-medium">
+            &copy; {new Date().getFullYear()} {BRAND.fullName}. All rights reserved.
+          </p>
           <div className="flex flex-wrap gap-x-5 gap-y-2 items-center">
             <FooterLink to="/faq">FAQ</FooterLink>
             <FooterLink to="/careers">Careers</FooterLink>
             <FooterLink to="/testimonials">Testimonials</FooterLink>
-            <FooterLink to="/privacy">Privacy Policy</FooterLink>
-            <FooterLink to="/terms">Terms of Service</FooterLink>
             <FooterLink to="/login">Admin Portal</FooterLink>
           </div>
         </div>
