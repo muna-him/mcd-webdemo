@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { Helmet } from "react-helmet-async";
 import { trpc } from "@/providers/trpc";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -48,11 +49,14 @@ function Lightbox({
 
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
-  if (images.length === 0) return null;
+  if (images.length === 0 || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-between bg-black/95 backdrop-blur-2xl p-4 sm:p-8 animate-in fade-in duration-200"
+      role="dialog"
+      aria-modal="true"
+      aria-label={albumTitle || "Gallery image viewer"}
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-between bg-black/95 backdrop-blur-2xl p-4 sm:p-8"
       onClick={onClose}
       onTouchStart={(e) => setTouchStartX(e.touches[0].clientX)}
       onTouchEnd={(e) => {
@@ -77,7 +81,7 @@ function Lightbox({
 
         <button
           onClick={onClose}
-          className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-transform hover:scale-105 cursor-pointer"
+          className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-transform hover:scale-105 cursor-pointer"
           aria-label="Close viewer"
         >
           <X className="size-5" />
@@ -102,11 +106,17 @@ function Lightbox({
           </button>
         )}
 
-        <div className="relative flex items-center justify-center max-w-[92vw] max-h-[82vh] overflow-hidden rounded-3xl border border-white/15 shadow-2xl bg-black/80 p-1 sm:p-2">
+        <div className="relative flex items-center justify-center max-w-[92vw] max-h-[82vh] overflow-hidden rounded-2xl border border-white/15 shadow-2xl bg-black/80 p-1 sm:p-2">
           <img
+            key={images[currentIndex]}
             src={images[currentIndex]}
             alt={`Gallery view ${currentIndex + 1}`}
-            className="max-w-full max-h-[80vh] w-auto h-auto object-contain rounded-2xl animate-in zoom-in-95 duration-300"
+            width={1200}
+            height={800}
+            onError={(e) => {
+              e.currentTarget.src = "/images/hero-bg.webp";
+            }}
+            className="max-w-full max-h-[78vh] w-auto h-auto object-contain rounded-xl"
           />
         </div>
 
@@ -137,7 +147,8 @@ function Lightbox({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
