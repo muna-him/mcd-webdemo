@@ -53,14 +53,6 @@ const FILTER_LABELS: Record<string, string> = {
   instant: 'Quick Allocation',
 }
 
-function priceToBucket(raw: number): number {
-  if (raw > 0 && raw <= 50000000) return 1
-  if (raw > 50000000 && raw <= 100000000) return 2
-  if (raw > 100000000 && raw <= 200000000) return 3
-  if (raw > 200000000) return 4
-  return 0
-}
-
 function normalizeTypeParam(raw: string | null): string {
   if (!raw || raw === 'All' || raw === 'residential') return 'All'
   return raw
@@ -71,7 +63,8 @@ export default function Projects() {
   const initialLocation = searchParams.get('location') || ''
   const initialType = normalizeTypeParam(searchParams.get('type'))
   const initialStatus = searchParams.get('status') || 'All'
-  const initialPriceIdx = priceToBucket(Number(searchParams.get('price') || 0))
+  const initialPriceRaw = Number(searchParams.get('price') || 0)
+  const initialMaxPrice = initialPriceRaw > 0 ? initialPriceRaw : null
   const initialFilters = (searchParams.get('filters') || '')
     .split(',')
     .map(f => f.trim())
@@ -80,7 +73,8 @@ export default function Projects() {
   const [selectedType, setSelectedType] = useState(initialType)
   const [selectedStatus, setSelectedStatus] = useState(initialStatus)
   const [selectedLocation, setSelectedLocation] = useState('All Locations')
-  const [selectedPrice, setSelectedPrice] = useState(initialPriceIdx)
+  const [selectedPrice, setSelectedPrice] = useState(0)
+  const [maxPriceParam, setMaxPriceParam] = useState<number | null>(initialMaxPrice)
   const [activeFilterTags, setActiveFilterTags] = useState<string[]>(initialFilters)
   const [searchQuery, setSearchQuery] = useState(initialLocation)
 
@@ -92,7 +86,9 @@ export default function Projects() {
     setSearchQuery(searchParams.get('location') || '')
     setSelectedType(normalizeTypeParam(searchParams.get('type')))
     setSelectedStatus(searchParams.get('status') || 'All')
-    setSelectedPrice(priceToBucket(Number(searchParams.get('price') || 0)))
+    const rawPrice = Number(searchParams.get('price') || 0)
+    setMaxPriceParam(rawPrice > 0 ? rawPrice : null)
+    setSelectedPrice(0)
     setActiveFilterTags(
       (searchParams.get('filters') || '')
         .split(',')
@@ -120,6 +116,7 @@ export default function Projects() {
     if (selectedType !== 'All' && p.propertyType !== selectedType) return false
     if (selectedStatus !== 'All' && p.listingStatus !== selectedStatus) return false
     if (selectedLocation !== 'All Locations' && p.city !== selectedLocation) return false
+    if (maxPriceParam !== null && Number(p.price) > maxPriceParam) return false
     if (selectedPrice > 0) {
       const range = priceRanges[selectedPrice]
       const price = Number(p.price)
@@ -238,11 +235,28 @@ export default function Projects() {
             </Select>
           </div>
 
+          {/* Status Filter */}
+          <div className="min-w-0 w-full sm:w-auto sm:min-w-[140px]">
+            <Select value={selectedStatus} onValueChange={setSelectedStatus}>
+              <SelectTrigger aria-label="Filter by listing status" variant="light">
+                <SelectValue placeholder="All Status" />
+              </SelectTrigger>
+              <SelectContent variant="light">
+                <SelectItem value="All">All Status</SelectItem>
+                <SelectItem value="for_sale">For Sale</SelectItem>
+                <SelectItem value="for_rent">For Rent</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
           {/* Price Filter */}
           <div className="min-w-0 w-full sm:w-auto sm:min-w-[170px]">
             <Select
               value={String(selectedPrice)}
-              onValueChange={(val) => setSelectedPrice(Number(val))}
+              onValueChange={(val) => {
+                setSelectedPrice(Number(val))
+                setMaxPriceParam(null)
+              }}
             >
               <SelectTrigger aria-label="Filter by price range" variant="light">
                 <SelectValue placeholder="All Price Ranges" />
@@ -265,6 +279,7 @@ export default function Projects() {
               setSelectedStatus('All')
               setSelectedLocation('All Locations')
               setSelectedPrice(0)
+              setMaxPriceParam(null)
               setActiveFilterTags([])
               setSearchQuery('')
               setSearchParams({}, { replace: true })
@@ -302,6 +317,15 @@ export default function Projects() {
                   className="inline-flex items-center gap-1.5 min-h-[32px] px-3 py-1 rounded-md text-xs font-semibold bg-[#C5A355]/15 text-[#8A691E] border border-[#C5A355]/30 cursor-pointer"
                 >
                   {formatStatus(selectedStatus)} ×
+                </button>
+              )}
+              {maxPriceParam !== null && (
+                <button
+                  type="button"
+                  onClick={() => setMaxPriceParam(null)}
+                  className="inline-flex items-center gap-1.5 min-h-[32px] px-3 py-1 rounded-md text-xs font-semibold bg-[#C5A355]/15 text-[#8A691E] border border-[#C5A355]/30 cursor-pointer tabular-nums"
+                >
+                  Max {formatPrice(maxPriceParam)} ×
                 </button>
               )}
               {activeFilterTags.map(tag => (

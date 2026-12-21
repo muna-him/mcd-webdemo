@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { useParams, Link } from 'react-router'
 import { Helmet } from 'react-helmet-async'
 import { CONTACT } from '@/const'
@@ -8,7 +9,7 @@ import { cn } from '@/lib/utils'
 import {
   MapPin, BedDouble, Bath, Square, ShieldCheck,
   PlayCircle, Map, ChevronLeft, ChevronRight,
-  MessageCircle, Phone, Mail, X, Check,
+  MessageCircle, Phone, Mail, X, Check, Maximize2,
   ArrowLeft, FileText, GripHorizontal, Star,
 } from 'lucide-react'
 
@@ -110,59 +111,212 @@ function BeforeAfterSlider({
 /* ─── Image Gallery ──────────────────────────────────── */
 function ImageGallery({ images, title }: { images: string[]; title: string }) {
   const [current, setCurrent] = useState(0)
-  const prev = () => setCurrent(i => (i - 1 + images.length) % images.length)
-  const next = () => setCurrent(i => (i + 1) % images.length)
+  const [lightboxOpen, setLightboxOpen] = useState(false)
+  const [touchStartX, setTouchStartX] = useState<number | null>(null)
+
+  const prev = useCallback(() => setCurrent(i => (i - 1 + images.length) % images.length), [images.length])
+  const next = useCallback(() => setCurrent(i => (i + 1) % images.length), [images.length])
+
+  useEffect(() => {
+    if (!lightboxOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxOpen(false)
+      if (e.key === 'ArrowLeft' && images.length > 1) prev()
+      if (e.key === 'ArrowRight' && images.length > 1) next()
+    }
+    window.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [lightboxOpen, images.length, prev, next])
 
   return (
-    <div className="relative w-full rounded-2xl overflow-hidden group bg-neutral-900" style={{ aspectRatio: '16/9' }}>
-      {images.map((src, i) => (
-        <div
-          key={src}
-          className={cn(
-            'absolute inset-0 w-full h-full transition-all duration-700',
-            i === current ? 'opacity-100 scale-100 z-10' : 'opacity-0 scale-105 z-0 pointer-events-none'
-          )}
-        >
-          <img
-            src={src}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover blur-lg scale-110 opacity-40 pointer-events-none"
-          />
-          <img
-            src={src}
-            alt={`${title} - image ${i + 1}`}
-            loading={i === 0 ? 'eager' : 'lazy'}
-            onError={(e) => {
-              e.currentTarget.src = '/images/hero-bg.jpg'
-            }}
-            className="relative z-10 w-full h-full object-cover object-center"
-          />
-        </div>
-      ))}
-      {images.length > 1 && (
-        <>
-          <button onClick={prev} aria-label="Previous image"
-            className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110"
-            style={{ background: 'rgba(255,255,255,0.95)', boxShadow: '0 4px 20px rgba(0,0,0,0.2)' }}>
-            <ChevronLeft className="w-5 h-5 text-neutral-700" />
-          </button>
-          <button onClick={next} aria-label="Next image"
-            className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110"
-            style={{ background: 'rgba(255,255,255,0.95)', boxShadow: '0 4px 20px rgba(0,0,0,0.2)' }}>
-            <ChevronRight className="w-5 h-5 text-neutral-700" />
-          </button>
-          {/* Dots */}
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-            {images.map((_, i) => (
-              <button key={i} onClick={() => setCurrent(i)} aria-label={`Go to image ${i + 1}`}
-                className={cn(
-                  'rounded-full transition-all duration-300',
-                  i === current ? 'w-6 h-2 bg-white' : 'w-2 h-2 bg-white/50 hover:bg-white/80'
-                )} />
-            ))}
+    <div>
+      {/* Main Viewer */}
+      <div
+        className="relative w-full rounded-xl overflow-hidden bg-neutral-900"
+        style={{ aspectRatio: '16/9' }}
+        onTouchStart={(e) => setTouchStartX(e.touches[0].clientX)}
+        onTouchEnd={(e) => {
+          if (touchStartX === null || images.length < 2) return
+          const delta = e.changedTouches[0].clientX - touchStartX
+          if (delta > 50) prev()
+          else if (delta < -50) next()
+          setTouchStartX(null)
+        }}
+      >
+        {images.map((src, i) => (
+          <div
+            key={`${src}-${i}`}
+            className={cn(
+              'absolute inset-0 w-full h-full transition-opacity duration-300',
+              i === current ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+            )}
+          >
+            <img
+              src={src}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover blur-lg scale-110 opacity-40 pointer-events-none"
+            />
+            <img
+              src={src}
+              alt={`${title} - photo ${i + 1} of ${images.length}`}
+              width={1200}
+              height={675}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              onClick={() => setLightboxOpen(true)}
+              onError={(e) => {
+                e.currentTarget.src = '/images/hero-bg.webp'
+              }}
+              className="relative z-10 w-full h-full object-cover object-center cursor-zoom-in"
+            />
           </div>
-        </>
+        ))}
+
+        {/* Photo counter & Expand button */}
+        <div className="absolute top-3 right-3 z-20 flex items-center gap-2">
+          <span className="px-2.5 py-1 rounded-md text-xs font-semibold tabular-nums bg-[#080D16]/75 text-white border border-white/15">
+            {current + 1} / {images.length}
+          </span>
+          <button
+            type="button"
+            onClick={() => setLightboxOpen(true)}
+            aria-label="Expand photo fullscreen"
+            className="w-11 h-11 rounded-full bg-[#080D16]/75 hover:bg-[#C5A355] text-white hover:text-[#080D16] border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <Maximize2 className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        {images.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={prev}
+              aria-label="Previous image"
+              className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/95 hover:bg-white text-[#080D16] flex items-center justify-center shadow-md transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Next image"
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/95 hover:bg-white text-[#080D16] flex items-center justify-center shadow-md transition-colors cursor-pointer"
+            >
+              <ChevronRight className="w-5 h-5" aria-hidden="true" />
+            </button>
+          </>
+        )}
+      </div>
+
+      {/* Thumbnail Strip (shown whenever there are multiple photos) */}
+      {images.length > 1 && (
+        <div
+          className="flex gap-2.5 mt-3 overflow-x-auto pb-1"
+          role="tablist"
+          aria-label="Property photos"
+        >
+          {images.map((src, i) => (
+            <button
+              key={`thumb-${src}-${i}`}
+              type="button"
+              role="tab"
+              aria-selected={i === current}
+              aria-label={`View photo ${i + 1}`}
+              onClick={() => setCurrent(i)}
+              className={cn(
+                'relative shrink-0 w-24 h-16 rounded-lg overflow-hidden border-2 transition-colors cursor-pointer bg-neutral-900',
+                i === current ? 'border-[#C5A355]' : 'border-transparent opacity-70 hover:opacity-100'
+              )}
+            >
+              <img
+                src={src}
+                alt={`${title} thumbnail ${i + 1}`}
+                width={96}
+                height={64}
+                loading="lazy"
+                onError={(e) => {
+                  e.currentTarget.src = '/images/hero-bg.webp'
+                }}
+                className="w-full h-full object-cover object-center"
+              />
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Fullscreen Portal Lightbox */}
+      {lightboxOpen && typeof document !== 'undefined' && createPortal(
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${title} photo viewer`}
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-between bg-black/95 p-4 sm:p-8"
+          onClick={() => setLightboxOpen(false)}
+          onTouchStart={(e) => setTouchStartX(e.touches[0].clientX)}
+          onTouchEnd={(e) => {
+            if (touchStartX === null || images.length < 2) return
+            const delta = e.changedTouches[0].clientX - touchStartX
+            if (delta > 50) prev()
+            else if (delta < -50) next()
+            setTouchStartX(null)
+          }}
+        >
+          <div className="w-full max-w-6xl flex items-center justify-between gap-4" onClick={(e) => e.stopPropagation()}>
+            <p className="text-sm font-semibold text-white truncate">{title}</p>
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(false)}
+              aria-label="Close photo viewer"
+              className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center cursor-pointer shrink-0"
+            >
+              <X className="w-5 h-5" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="relative flex items-center justify-center w-full max-w-6xl my-auto" onClick={(e) => e.stopPropagation()}>
+            {images.length > 1 && (
+              <button
+                type="button"
+                onClick={prev}
+                aria-label="Previous photo"
+                className="absolute left-2 sm:left-4 z-10 w-11 h-11 rounded-full bg-black/70 hover:bg-[#C5A355] text-white hover:text-[#080D16] border border-white/20 flex items-center justify-center cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+              </button>
+            )}
+            <img
+              key={`lb-${images[current]}`}
+              src={images[current]}
+              alt={`${title} - photo ${current + 1}`}
+              width={1200}
+              height={675}
+              onError={(e) => {
+                e.currentTarget.src = '/images/hero-bg.webp'
+              }}
+              className="max-w-[92vw] max-h-[78vh] w-auto h-auto object-contain rounded-xl"
+            />
+            {images.length > 1 && (
+              <button
+                type="button"
+                onClick={next}
+                aria-label="Next photo"
+                className="absolute right-2 sm:right-4 z-10 w-11 h-11 rounded-full bg-black/70 hover:bg-[#C5A355] text-white hover:text-[#080D16] border border-white/20 flex items-center justify-center cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+
+          <p className="text-xs font-semibold text-white/80 tabular-nums" onClick={(e) => e.stopPropagation()}>
+            {current + 1} / {images.length} Photos
+          </p>
+        </div>,
+        document.body
       )}
     </div>
   )
@@ -215,46 +369,60 @@ function WhatsAppDrawer({
   open: boolean
   onClose: () => void
 }) {
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [open, onClose])
+
+  if (!open || typeof document === 'undefined') return null
+
   const msg = encodeURIComponent(
     `Hello Mcdavidson! I'm interested in *${property.title}* and would like to schedule a private viewing. Link: ${window.location.href}`
   )
   const url = `https://wa.me/234${CONTACT.whatsapp[0].replace(/^0/, '')}?text=${msg}`
 
-  return (
+  return createPortal(
     <>
       {/* Backdrop */}
       <div
-        className={cn('fixed inset-0 z-40 bg-black/40 backdrop-blur-sm transition-opacity duration-300', open ? 'opacity-100' : 'opacity-0 pointer-events-none')}
+        className="fixed inset-0 z-[var(--z-modal,60)] bg-black/50 backdrop-blur-sm"
         onClick={onClose}
-        aria-hidden
+        aria-hidden="true"
       />
       {/* Drawer */}
       <div
         role="dialog"
+        aria-modal="true"
         aria-label="Book a private viewing"
-        className={cn(
-          'fixed bottom-0 left-0 right-0 z-50 rounded-t-3xl transition-transform duration-500 ease-out',
-          open ? 'translate-y-0' : 'translate-y-full'
-        )}
-        style={{ background: 'hsl(220 47% 6%)', boxShadow: '0 -24px 80px rgba(0,0,0,0.5)' }}
+        className="fixed bottom-0 left-0 right-0 z-[var(--z-modal,60)] rounded-t-2xl bg-[#080D16] border-t border-white/10"
       >
         {/* Handle */}
         <div className="flex justify-center pt-4 pb-2">
           <div className="w-12 h-1.5 rounded-full bg-white/20" />
         </div>
 
-        <div className="px-6 md:px-10 pb-10 pt-4">
-          <button onClick={onClose} aria-label="Close"
-            className="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/8 flex items-center justify-center text-white/60 hover:text-white transition-colors">
-            <X className="w-4 h-4" />
+        <div className="relative px-6 md:px-10 pt-4 pb-[max(2.5rem,env(safe-area-inset-bottom))] max-w-xl mx-auto">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="absolute top-0 right-4 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
 
-          <p className="text-xs font-bold tracking-widest uppercase mb-2" style={{ color: 'hsl(38 65% 60%)' }}>
-            VIP Concierge
-          </p>
+          <p className="eyebrow-dark mb-2">Private Viewing</p>
           <h3 className="text-xl font-bold text-white mb-1 tracking-tight">Book a Private Viewing</h3>
-          <p className="text-sm text-white/45 mb-8">
-            A dedicated agent will arrange your viewing of <span className="text-white/75">{property.title}</span> at your convenience.
+          <p className="text-sm text-white/70 mb-6">
+            An advisor will arrange your viewing of <span className="text-white">{property.title}</span> at your convenience.
           </p>
 
           <a
@@ -262,24 +430,27 @@ function WhatsAppDrawer({
             target="_blank"
             rel="noopener noreferrer"
             id="whatsapp-drawer-cta"
-            className="flex items-center justify-center gap-3 w-full py-4 rounded-2xl font-bold text-sm tracking-widest uppercase no-underline text-white mb-4 transition-all duration-300 hover:scale-[1.02]"
-            style={{ background: 'linear-gradient(135deg, #16a34a, #22c55e)', boxShadow: '0 8px 32px rgba(22,163,74,0.45)' }}
+            className="flex items-center justify-center gap-2.5 w-full min-h-[48px] py-3.5 px-5 rounded-lg font-semibold text-sm tracking-[0.04em] uppercase no-underline text-white bg-[#16a34a] hover:bg-[#15803d] mb-4 transition-colors"
           >
-            <MessageCircle className="w-5 h-5" strokeWidth={2} />
-            Open WhatsApp Chat
+            <MessageCircle className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+            Message on WhatsApp
           </a>
 
           <div className="flex gap-4 justify-center flex-wrap">
             {CONTACT.phones.slice(0, 2).map(phone => (
-              <a key={phone} href={`tel:+234${phone}`}
-                className="inline-flex items-center gap-2 text-sm text-white/55 hover:text-white no-underline transition-colors">
-                <Phone className="w-4 h-4" /> +234 {phone}
+              <a
+                key={phone}
+                href={`tel:+234${phone}`}
+                className="inline-flex items-center gap-2 min-h-[44px] text-sm text-white/75 hover:text-white no-underline transition-colors"
+              >
+                <Phone className="w-4 h-4" aria-hidden="true" /> +234 {phone}
               </a>
             ))}
           </div>
         </div>
       </div>
-    </>
+    </>,
+    document.body
   )
 }
 
@@ -426,12 +597,16 @@ export default function PropertyDetail() {
   const descriptionParagraphs = property.description.split(/\n\n+/).filter((p: string) => p.trim())
   const location = [property.fullAddress, property.city, property.state].filter(Boolean).join(', ')
 
-  // Build image array: mainImage + any gallery images
-  const allImages = [
-    property.mainImage,
-    ...(Array.isArray(property.imageGallery) ? property.imageGallery : []),
-    ...(Array.isArray((property as any).images) ? (property as any).images : []),
-  ].filter(Boolean) as string[]
+  // Build deduplicated image array: mainImage + any gallery images
+  const allImages = Array.from(
+    new Set(
+      [
+        property.mainImage,
+        ...(Array.isArray(property.imageGallery) ? property.imageGallery : []),
+        ...(Array.isArray((property as any).images) ? (property as any).images : []),
+      ].filter(Boolean) as string[]
+    )
+  )
 
   const hasVideo = Boolean((property as any).videoUrl)
   const visibleTabs = hasVideo ? MEDIA_TABS : MEDIA_TABS.filter((t) => t.id !== 'video')

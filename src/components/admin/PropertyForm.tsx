@@ -438,13 +438,16 @@ export function PropertyForm({ data, onSuccess }: PropertyFormProps) {
             name="imageGallery"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Image Gallery</FormLabel>
+                <FormLabel>Property Photo Gallery (Current State &amp; Interior Views)</FormLabel>
                 <FormControl>
                   <MediaGalleryUploader
                     value={field.value ?? []}
                     onChange={field.onChange}
                   />
                 </FormControl>
+                <p className="text-xs text-muted-foreground">
+                  Upload multiple photos (up to 4.5MB each). All photos display in the listing&apos;s gallery strip and fullscreen viewer.
+                </p>
                 <FormMessage />
               </FormItem>
             )}
