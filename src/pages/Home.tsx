@@ -474,7 +474,7 @@ export default function Home() {
           )}
           {/* Smooth gradient fading cleanly into #080D16 base before section edge */}
           <div className="absolute inset-0" style={{
-            background: 'linear-gradient(to bottom, rgba(8,13,22,0.78) 0%, rgba(8,13,22,0.52) 45%, #080D16 100%)'
+            background: 'linear-gradient(to bottom, rgba(8,13,22,0.58) 0%, rgba(8,13,22,0.42) 55%, #080D16 100%)'
           }} />
         </div>
 
@@ -485,12 +485,13 @@ export default function Home() {
         >
           {/* Headline */}
           <h1 className="text-white max-w-4xl">
-            Verified <span className="text-[#C5A355]">Real Estate</span> &amp; Civil Construction
+            Your Dream<br />
+            <span className="text-[#E5C57B]">Property</span> Awaits
           </h1>
 
           {/* Sub */}
           <p className="text-base sm:text-[17px] font-normal leading-[1.65] text-white/85 max-w-[65ch] px-2">
-            Mcdavidson Technologies Limited builds homes, commercial complexes, and civil infrastructure, alongside verified property sales, architectural painting, chemical manufacturing, consultancy, and agribusiness across Nigeria.
+            Mcdavidson Technologies — Africa&apos;s most trusted name in real estate,<br className="hidden md:block" /> construction, and property development.
           </p>
 
           {/* Search Widget */}
