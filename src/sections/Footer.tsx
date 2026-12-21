@@ -38,7 +38,7 @@ export default function Footer() {
       </div>
 
       {/* ─── Main Content Grid ───────────────────── */}
-      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-14 pb-24">
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-14 pb-8 sm:pb-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 lg:gap-x-12 gap-y-10 pb-12 border-b border-white/8">
           {/* Brand Column */}
           <div className="flex flex-col">
@@ -178,7 +178,7 @@ export default function Footer() {
         </div>
 
         {/* ─── Bottom Bar ────────────────────────── */}
-        <div className="flex justify-between items-center pt-8 flex-wrap gap-4">
+        <div className="flex justify-between items-center pt-6 flex-wrap gap-4">
           <div className="space-y-1">
             <p className="text-xs text-white/60 font-medium">
               &copy; {new Date().getFullYear()} {BRAND.fullName}. All rights reserved.
